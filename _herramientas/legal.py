@@ -65,7 +65,7 @@ page('privacidad','Política de privacidad','''
 <h2>Alumnado y menores</h2>
 <p>Los juegos están pensados para usarse en clase guiados por el docente. No recogen nombres ni datos del alumnado. Si un juego guarda el progreso, lo hace solo en el propio navegador del dispositivo (ver <a href="/legal/cookies/">Cookies</a>) y nunca se envía a ningún servidor.</p>
 <h2>Tus derechos</h2>
-<p>Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos escribiendo a {EMAIL}. Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>''')
+<p>Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos escribiéndome por {EMAIL}. Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>''')
 
 page('cookies','Política de cookies','''
 <h2>Esta web no usa cookies</h2>
