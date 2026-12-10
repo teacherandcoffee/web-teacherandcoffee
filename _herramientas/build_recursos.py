@@ -1,5 +1,6 @@
 # Genera public/recursos/index.html (material descargable) con el mismo diseño que la portada y /juegos/.
 # Ejecutar DESPUÉS de build_juegos.py (toma de allí el CSS de las tarjetas).
+from PIL import Image
 import re,os
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public')
 home=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
@@ -10,6 +11,7 @@ head=re.sub(r'<meta name="description"[^>]*>','<meta name="description" content=
 head=re.sub(r'<meta property="og:title"[^>]*>','<meta property="og:title" content="Recursos para tu aula · Teacher &amp; Coffee">',head)
 head=re.sub(r'<meta property="og:description"[^>]*>','<meta property="og:description" content="Recursos para descargar y usar en clase.">',head)
 hdr=home[home.index('<header class="pn"'):home.index('</header>')+9].replace('href="#inicio"','href="../"').replace('href="#','href="../#')
+hdr=hdr.replace('class="pn-l" href="/recursos/"','class="pn-l" href="/recursos/" aria-current="page"')
 foot=home[home.index('<footer>'):home.index('</footer>')+9]
 contact=home[home.index('  <!-- CONTACTO -->'):home.index('</main>')].replace('href="#','href="../#')
 scr=home[home.index('<script>',home.index('</footer>')):]
@@ -19,22 +21,22 @@ gcss=jue[jue.index('<style>\n/* ===== Página de juegos'):jue.index('</style>',j
 A='../assets/banco/'
 # (id, título, nivel, descripción, archivo, enlace extra)
 R=[
- ('05_christmas_bingo','Christmas Picture Bingo','Infantil y Primaria','Bingo de Navidad en blanco y negro para colorear: cartones de 2, 4, 6 u 8 por folio, hoja del profe con 3 niveles y versión para la pizarra que canta las palabras.','05_christmas_bingo/Christmas_Bingo_teacherandcoffee_.zip',('Jugar en la pizarra','../juegos/christmas-bingo/')),
- ('31_verb_trio','Verb Trio','Primaria y ESO','El juego de cartas de los verbos irregulares: 60 verbos, 4 packs y 6 formas de jugar, con guía, solucionario y versión ahorro de tinta.','31_verb_trio/Verb_Trio_teacherandcoffee_.pdf',None),
- ('04_ascensor_mates','Mi ascensor de mates','Primaria','Plantillas en A4 y a medio tamaño con números y signos recortables para trabajar la suma y la resta de forma manipulativa.','04_ascensor_mates/Mi_ascensor_teacherandcoffee_.pdf',None),
- ('28_the_ophelia_file','The Ophelia File','5.º y 6.º Primaria','Misterio cooperativo en inglés: cinco roles, tres sobres y un diario por recuperar. En 3 niveles: A1, A2 y B1.','28_the_ophelia_file/The_Ophelia_File_3_niveles_teacherandcoffee_.zip',None),
- ('27_the_missing_spell','The Missing Spell','Primaria','Write the Room de Halloween: 10 adivinanzas repartidas por el aula esconden las letras del hechizo perdido. Tres niveles y final con baile.','27_the_missing_spell/The_Missing_Spell_teacherandcoffee_.pdf',None),
- ('23_frank_halloween_key','Frank and the Halloween Key','Primaria','Un cuento ilustrado en inglés: la aventura de Frank y sus amigos para encontrar la llave de Halloween.','23_frank_halloween_key/Frank_and_the_Halloween_Key_teacherandcoffee_.pdf',None),
- ('29_grammar_keyring','Grammar Keyring','Primaria y ESO','54 fichas resumen de gramática inglesa para llevar en un llavero: to be, have got, plurales, this/that, posesivos y mucho más.','29_grammar_keyring/Grammar_Keyring_teacherandcoffee_.pdf',None),
- ('30_my_english_helper','My English Helper','Primaria y ESO','24 tarjetas en llavero con las frases para pedir ayuda y hablar en inglés en clase.','30_my_english_helper/My_English_Helper_teacherandcoffee_.zip',None),
- ('10b_write_the_room_feelings_gratis','Write the Room · Feelings','Primaria y ESO','Actividad de movimiento: pistas por el aula, mensaje secreto, tarjetas en 3 niveles, ficha a color y en blanco y negro y hoja del profe.','10b_write_the_room_feelings_gratis/Write_the_Room_Feelings_teacherandcoffee_.pdf',None),
- ('22_halloween_popup','Tarjeta pop-up de Halloween','Primaria','Manualidad 3D: recortan, pliegan y montan un castillo con sus personajes. Con guía visual para el docente y plantillas en A4.','22_halloween_popup/Halloween_PopUp_teacherandcoffee_.pdf',None),
- ('25_halloween_attendance_bus','Halloween School Bus','Infantil y Primaria','Panel "Who\'s here today?" para pasar lista: un autobús de Halloween con 12 o 24 ventanas.','25_halloween_attendance_bus/Halloween_Attendance_Bus_teacherandcoffee_.pdf',None),
- ('26_mandalas_halloween','Mandalas de Halloween','Infantil y Primaria','Cuadernillo de 18 mandalas de Halloween para colorear.','26_mandalas_halloween/Mandalas_Halloween_teacherandcoffee_.pdf',None),
- ('01_infografias_ia','Infografías con IA','Todas las etapas','Plantilla para ChatGPT: la subes una vez y escribes /infografia asignatura, curso, tema para crear una infografía de una página.','01_infografias_ia/teacherandcoffee_infografia_ia.txt',None),
- ('02_juegos_con_comandos_ia','Juegos de clase con IA','Infantil, Primaria y ESO','Una plantilla con 5 comandos (/tablero, /quienesquien, /tabu, /domino, /bingo) para crear juegos de cualquier tema listos para imprimir.','02_juegos_con_comandos_ia/teacherandcoffee_juegos_ia.txt',None),
- ('06_calendario_adviento','Calendario de adviento de retos','Primaria y ESO','15 mini retos de speaking de 2 minutos, uno por día de clase hasta las vacaciones. Tres diseños en blanco y negro para colorear, en versión Primaria y ESO.','06_calendario_adviento/Calendario_de_adviento_teacherandcoffee_.zip',None),
- ('07_dados_navidad_3d','Dados de Navidad 3D','Primaria y ESO','Colorean, recortan y montan su dado, y después a hablar en inglés: Talking Dice, Story Dice y un dado en blanco.','07_dados_navidad_3d/Dados_de_Navidad_3D_teacherandcoffee_.zip',None)]
+ ('05_christmas_bingo','Christmas Picture Bingo','Infantil y Primaria','El bingo que nunca falla en diciembre: cartones de 2, 4, 6 u 8 por folio para colorear, hoja del profesorado con 3 niveles y una versión para la pizarra que canta las palabras por ti.','05_christmas_bingo/Christmas_Bingo_teacherandcoffee_.zip',('Jugar en la pizarra','../juegos/christmas-bingo/')),
+ ('31_verb_trio','Verb Trio','Primaria y ESO','Los verbos irregulares, por fin divertidos. Un juego de cartas con 60 verbos, 4 packs y 6 formas de jugar, con guía, solucionario y versión ahorro de tinta.','31_verb_trio/Verb_Trio_teacherandcoffee_.pdf',None),
+ ('04_ascensor_mates','Mi ascensor de mates','Primaria','Sube y baja con los números: plantillas en A4 y a medio tamaño con números y signos recortables para que la suma y la resta se toquen con las manos.','04_ascensor_mates/Mi_ascensor_teacherandcoffee_.pdf',None),
+ ('28_the_ophelia_file','The Ophelia File','5.º y 6.º de Primaria','Un diario desaparecido, cinco roles y tres sobres por abrir: tu clase se convierte en un equipo de detectives que investiga en inglés. En 3 niveles: A1, A2 y B1.','28_the_ophelia_file/The_Ophelia_File_3_niveles_teacherandcoffee_.zip',None),
+ ('27_the_missing_spell','The Missing Spell','Primaria','¡Alguien ha perdido el hechizo de Halloween! Diez adivinanzas escondidas por el aula guardan sus letras. Tres niveles y un final con baile incluido.','27_the_missing_spell/The_Missing_Spell_teacherandcoffee_.pdf',None),
+ ('23_frank_halloween_key','Frank and the Halloween Key','Primaria','Frank y sus amigos tienen una misión: encontrar la llave de Halloween. Un cuento ilustrado en inglés para leer en clase y dejarse llevar por la aventura.','23_frank_halloween_key/Frank_and_the_Halloween_Key_teacherandcoffee_.pdf',None),
+ ('29_grammar_keyring','Grammar Keyring','Primaria y ESO','La gramática básica de inglés, colgada de un llavero: 54 fichas resumen con to be, have got, plurales, posesivos y mucho más, siempre a mano.','29_grammar_keyring/Grammar_Keyring_teacherandcoffee_.pdf',None),
+ ('30_my_english_helper','My English Helper','Primaria y ESO','Adiós al «¿cómo se dice…?». 24 tarjetas en llavero con las frases clave para pedir ayuda y hablar en inglés en clase.','30_my_english_helper/My_English_Helper_teacherandcoffee_.zip',None),
+ ('10b_write_the_room_feelings','Write the Room · Feelings','Primaria y ESO','Toda la clase en movimiento: pistas por el aula, un mensaje secreto y las emociones en inglés. Tarjetas en 3 niveles, ficha a color y en blanco y negro, y hoja del profesorado.','10b_write_the_room_feelings/Write_the_Room_Feelings_teacherandcoffee_.pdf',None),
+ ('22_halloween_popup','Tarjeta pop-up de Halloween','Primaria','Un castillo encantado que sale del papel al abrir la tarjeta. Recortan, pliegan y montan, con guía visual para el profesorado y plantillas en A4.','22_halloween_popup/Halloween_PopUp_teacherandcoffee_.pdf',None),
+ ('25_halloween_attendance_bus','Halloween School Bus','Infantil y Primaria','Who\'s here today? Un autobús de Halloween con 12 o 24 ventanas para pasar lista y empezar el día en inglés.','25_halloween_attendance_bus/Halloween_Attendance_Bus_teacherandcoffee_.pdf',None),
+ ('26_mandalas_halloween','Mandalas de Halloween','Infantil y Primaria','Cuadernillo de 18 mandalas de Halloween para colorear: el plan perfecto para bajar revoluciones después del recreo.','26_mandalas_halloween/Mandalas_Halloween_teacherandcoffee_.pdf',None),
+ ('01_infografias_ia','Infografías con IA','Todas las etapas','Escribe /infografia con la asignatura, el curso y el tema, y obtén una infografía de una página. Subes la plantilla una vez a ChatGPT y te sirve siempre.','01_infografias_ia/teacherandcoffee_infografia_ia.txt',None),
+ ('02_juegos_con_comandos_ia','Juegos de clase con IA','Infantil, Primaria y ESO','Cinco comandos, juegos sin fin: /tablero, /quienesquien, /tabu, /domino y /bingo para crear juegos de cualquier tema, listos para imprimir.','02_juegos_con_comandos_ia/teacherandcoffee_juegos_ia.txt',None),
+ ('06_calendario_adviento','Calendario de Adviento de retos','Primaria y ESO','Un reto de speaking de 2 minutos cada día de clase hasta las vacaciones: 15 minirretos y tres diseños en blanco y negro para colorear, en versión Primaria y ESO.','06_calendario_adviento/Calendario_de_adviento_teacherandcoffee_.zip',None),
+ ('07_dados_navidad_3d','Dados de Navidad 3D','Primaria y ESO','Colorean, recortan, montan su dado… ¡y a hablar en inglés! Talking Dice, Story Dice y un dado en blanco para inventar el vuestro.','07_dados_navidad_3d/Dados_de_Navidad_3D_teacherandcoffee_.zip',None)]
 # Filtros: (etapas, asignatura, tipo)  ·  asignatura "todas" = sirve para cualquiera
 META={'05_christmas_bingo':('infantil primaria','ingles','juego'),
 '06_calendario_adviento':('primaria eso','ingles','juego'),
@@ -42,7 +44,7 @@ META={'05_christmas_bingo':('infantil primaria','ingles','juego'),
 '29_grammar_keyring':('primaria eso','ingles','aula'),
 '30_my_english_helper':('primaria eso','ingles','aula'),
 '31_verb_trio':('primaria eso','ingles','juego'),
-'10b_write_the_room_feelings_gratis':('primaria eso','ingles','juego'),
+'10b_write_the_room_feelings':('primaria eso','ingles','juego'),
 '04_ascensor_mates':('primaria','mates','aula'),
 '27_the_missing_spell':('primaria','ingles','juego'),
 '28_the_ophelia_file':('primaria','ingles','juego'),
@@ -55,11 +57,12 @@ META={'05_christmas_bingo':('infantil primaria','ingles','juego'),
 def card(i,t,lvl,d,f,extra):
     e,a,ty=META[i]
     n=len([x for x in os.listdir(os.path.join(ROOT,'assets','banco',i)) if re.match(r'p\d+\.jpg$',x)])
-    imgs=''.join(f'<img src="{A}{i}/p{k}.jpg" alt="{t}: vista {k}" loading="lazy">' for k in range(1,n+1))
+    dims=[Image.open(os.path.join(ROOT,'assets','banco',i,f'p{k}.jpg')).size for k in range(1,n+1)]
+    imgs=''.join(f'<img src="{A}{i}/p{k}.jpg" alt="{t}: vista {k}" width="{dims[k-1][0]}" height="{dims[k-1][1]}" loading="lazy" decoding="async">' for k in range(1,n+1))
     nav='' if n<2 else '<button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots">'+'<i></i>'*n+'</span>'
     lab='Descargar PDF' if f.endswith('.pdf') else ('Descargar plantilla' if f.endswith('.txt') else 'Descargar')
     btns=f'<a class="gx-btn" href="{A}{f}" download>{lab} <span class="arw">↓</span></a>'
-    if extra: btns+=f'<a class="rd-l" href="{extra[1]}">{extra[0]}</a>'
+    if extra: d+=f' <a class="rd-in" href="{extra[1]}">{extra[0]} →</a>'
     return f'''        <div class="gx-card rd" data-e="{e}" data-a="{a}" data-t="{ty}">
           <div class="rg"><div class="rg-t">{imgs}</div>{nav}</div>
           <span class="gx-info"><span class="gx-lvl">{lvl}</span><span class="gx-t">{t}</span><span class="gx-d">{d}</span><span class="rd-btns">{btns}</span></span>
@@ -83,6 +86,8 @@ CSS='''<style>
 .rd-btns .gx-btn:hover{background:#2a1f6e}
 .rd-l{display:inline-flex;align-items:center;font-size:14px;font-weight:800;color:#6236d6;background:#efe7ff;padding:8px 14px;border-radius:999px;text-decoration:none;transition:background .2s}
 .rd-l:hover{background:#e0d3ff}
+.rd-in{color:#6236d6;font-weight:800;text-decoration:none;white-space:nowrap}.rd-in:hover{text-decoration:underline}
+.rg-b{width:44px;height:44px;margin-top:-22px}
 .rd-filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:26px 0 6px;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 20px 40px -30px rgba(42,31,110,.45)}
 .rd-filtros label{display:flex;flex-direction:column;gap:5px;flex:1;min-width:170px}
 .rd-filtros span{font-size:13px;font-weight:800;color:#5b5486}
@@ -106,7 +111,7 @@ main=f'''<main id="inicio">
       </div>
       <div class="hx-me" aria-hidden="false">
         {hero_photo}
-        <img class="hx-photo" src="../assets/jose-juegos.png" alt="José, de Teacher &amp; Coffee" width="1156" height="1000">
+        <img class="hx-photo" src="../assets/jose-juegos.webp" alt="José, de Teacher &amp; Coffee" width="1156" height="1000">
       </div>
     </div>
   </section>
@@ -114,7 +119,7 @@ main=f'''<main id="inicio">
   <section id="juegos" class="descargas-wrap">
     <div class="wrap" id="descargas">
       <h2>Elige un <span class="accent">recurso</span></h2>
-      <p class="gx-sub">Usa los filtros para encontrar lo que necesitas. ¿Buscas juegos para la pizarra? Están en <a href="../juegos/" style="color:#6236d6;font-weight:800">Juegos</a>.</p>
+      <p class="gx-sub">Usa los filtros para encontrar lo que necesitas. ¿Buscas juegos para la pizarra? Están en <a href="../juegos/" class="rd-in">Juegos</a>.</p>
       <div class="rd-filtros" role="search" aria-label="Filtrar recursos">
         <label><span>Etapa</span><select id="fE"><option value="">Todas</option><option value="infantil">Infantil</option><option value="primaria">Primaria</option><option value="eso">ESO</option><option value="bach">Bachillerato</option><option value="fp">FP</option></select></label>
         <label><span>Asignatura</span><select id="fA"><option value="">Todas</option><option value="ingles">Inglés</option><option value="mates">Matemáticas</option><option value="plastica">Plástica</option></select></label>

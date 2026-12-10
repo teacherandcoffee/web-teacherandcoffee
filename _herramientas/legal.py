@@ -34,7 +34,7 @@ def page(slug,title,body):
 
 page('aviso-legal','Aviso legal','''
 <h2>Quién está detrás de esta web</h2>
-<p>Esta es una web personal, informativa y gratuita. Estos son los datos para contactar con quien la lleva:</p>
+<p>Esta es una web personal e informativa. Estos son los datos para contactar con quien la lleva:</p>
 <ul><li><b>Titular:</b> {NOMBRE}, de Teacher &amp; Coffee (@teacherandcoffee_).</li>
 {EXTRA}<li><b>Contacto:</b> {EMAIL}</li></ul>
 <h2>Para qué sirve</h2>
@@ -61,14 +61,14 @@ page('privacidad','Política de privacidad','''
 <h2>Cuánto tiempo</h2>
 <p>Los datos técnicos, el tiempo que fije el proveedor de alojamiento para seguridad. Tus mensajes, mientras dure la conversación y después el tiempo necesario por si hubiera alguna responsabilidad legal.</p>
 <h2>Con quién se comparten</h2>
-<p>Con nadie más, salvo el proveedor de alojamiento indicado o si una ley lo exige. No vendo ni cedo datos.</p>
+<p>Con nadie más, salvo el proveedor de alojamiento indicado y, si me escribes, la plataforma que uses para ello (Gmail, de Google, o Instagram, de Meta), o si una ley lo exige. No vendo ni cedo datos.</p>
 <h2>Alumnado y menores</h2>
-<p>Los juegos están pensados para usarse en clase guiados por el docente. No recogen nombres ni datos del alumnado. Si un juego guarda el progreso, lo hace solo en el propio navegador del dispositivo (ver <a href="/legal/cookies/">Cookies</a>) y nunca se envía a ningún servidor.</p>
+<p>Los juegos están pensados para usarse en clase guiados por el profesorado. No recogen nombres ni datos del alumnado. Si un juego guarda el progreso, lo hace solo en el propio navegador del dispositivo (ver <a href="/legal/cookies/">Cookies</a>) y nunca se envía a ningún servidor.</p>
 <h2>Tus derechos</h2>
 <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos escribiéndome a {EMAIL}. Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>''')
 
 page('cookies','Política de cookies','''
-<h2>Esta web no usa cookies</h2>
+<h2>Sin cookies de seguimiento</h2>
 <p>No uso cookies de análisis, de publicidad ni de redes sociales. Por eso no te sale ningún aviso para aceptarlas.</p>
 <h2>Almacenamiento en tu navegador</h2>
 <p>Algunos juegos guardan en tu propio navegador (almacenamiento local) cosas como el progreso, el récord o si el sonido está activado, para que no las pierdas al volver. Esa información se queda en tu dispositivo, no me llega a mí ni a nadie, y solo sirve para que el juego funcione como has elegido. Puedes borrarla cuando quieras desde los ajustes de tu navegador (borrar datos de sitios).</p>
@@ -78,17 +78,17 @@ page('cookies','Política de cookies','''
 <p>Si algún día añado cookies que no sean imprescindibles, lo indicaré aquí y te pediré permiso antes de usarlas.</p>''')
 
 page('condiciones-de-uso','Condiciones de uso','''
-<h2>Uso gratuito en el aula</h2>
-<p>Los juegos y materiales gratuitos de esta web se pueden usar libremente en clase, en centros educativos y en clases particulares, proyectándolos en la pizarra, en el ordenador o en tablets.</p>
+<h2>Uso en el aula</h2>
+<p>Los juegos y materiales de esta web se pueden usar libremente en clase, imprimirlos y fotocopiarlos para tu alumnado, en centros educativos y en clases particulares, proyectándolos en la pizarra, en el ordenador o en tablets.</p>
 <h2>Qué no está permitido</h2>
-<ul><li>Vender, alquilar o cobrar por los juegos o materiales, ni incluirlos en productos o packs de pago.</li>
+<ul><li>Vender, alquilar o cobrar por los juegos o materiales, o incluirlos en productos o packs de pago.</li>
 <li>Subirlos a otras webs, plataformas o redes como si fueran propios, o quitarles el crédito.</li>
 <li>Modificarlos y distribuir esa versión modificada.</li></ul>
 <p>Si quieres compartirlos, comparte el enlace a esta web. Para cualquier otro uso, escríbeme y lo hablamos.</p>
 <h2>Autoría</h2>
-<p>Los textos, el diseño, los juegos y los materiales de esta web son de Teacher &amp; Coffee (@teacherandcoffee_), salvo que se indique otra cosa. Los créditos que aparecen dentro de los juegos y materiales deben mantenerse siempre.</p>
+<p>Los textos, el diseño, los juegos y los materiales de esta web son de Teacher &amp; Coffee (@teacherandcoffee_), salvo que se indique otra cosa dentro de cada juego o material. Los créditos que aparecen dentro de los juegos y materiales deben mantenerse siempre.</p>
 <h2>Uso responsable</h2>
-<p>Los materiales son una ayuda para el docente, que decide cómo y cuándo usarlos y revisa que encajen con su grupo.</p>
+<p>Los materiales son una ayuda para el profesorado, que decide cómo y cuándo usarlos y revisa que encajen con su grupo.</p>
 <h2>Cambios</h2>
 <p>Puedo actualizar estas condiciones cuando cambie la web. La versión válida es siempre la publicada aquí.</p>''')
 print('ok')

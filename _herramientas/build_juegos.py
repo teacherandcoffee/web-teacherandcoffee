@@ -10,6 +10,7 @@ head=re.sub(r'<meta property="og:title"[^>]*>','<meta property="og:title" conten
 head=re.sub(r'<meta property="og:description"[^>]*>','<meta property="og:description" content="Juegos para aprender inglés en Primaria y Secundaria.">',head)
 hdr=home[home.index('<header class="pn"'):home.index('</header>')+9]
 hdr=hdr.replace('href="#inicio"','href="../"').replace('href="#','href="../#')
+hdr=hdr.replace('class="pn-l" href="/juegos/"','class="pn-l" href="/juegos/" aria-current="page"')
 foot=home[home.index('<footer>'):home.index('</footer>')+9]
 contact=home[home.index('  <!-- CONTACTO -->'):home.index('</main>')]
 contact=contact.replace('href="#','href="../#')
@@ -18,15 +19,14 @@ scr=scr[:scr.index('</body>')]
 hero_photo=home[home.index('<svg class="hx-blob"'):home.index('<img class="hx-photo"')].rstrip()
 
 G=[('Inglés',[
- ('word-clash','Word Clash','Primaria y ESO','Combate de criaturas en inglés: acierta las palabras y gana el duelo.'),
- ('thunder-catchers','Thunder Catchers','Primaria y ESO','Atrapa las palabras que caen de la tormenta antes de que se escapen.'),
- ('spell-racers','Spell Racers','Primaria y ESO','Devuelve las letras a las palabras y gana la carrera.'),
- ('galaxy-blasters','Galaxy Blasters','Primaria y ESO','Defiende la galaxia: dispara al dibujo o a la palabra correcta.'),
- ('grammar-arena-2','Grammar Arena · 4 niveles','Primaria y ESO','Starter, Explorer, Champion y Legend: temas de gramática por equipos o en modo clase.'),
- ('grammar-castle','Grammar Castle','Primaria y ESO','Defiende el castillo: cada respuesta bien hecha frena el asedio.'),
- ('gate-runner','Gate Runner','Primaria y ESO','Corre y cruza la puerta con la opción gramatical correcta.'),
- ('sentence-heist','Sentence Heist','Primaria y ESO','Recupera las palabras robadas y vuelve a ordenar las frases.'),
- ('grammar-arena-1','Grammar Arena','ESO y Bachillerato','La primera entrega: practica la gramática compitiendo por equipos.')])]
+ ('word-clash','Word Clash','Primaria y ESO','Dos equipos, dos criaturas y un combate épico donde el arma es el vocabulario. Cada acierto es un golpe. ¿Quién resistirá hasta el final?'),
+ ('thunder-catchers','Thunder Catchers','Primaria y ESO','Se ha desatado la tormenta y llueven palabras en inglés. Atrapa las buenas antes de que toquen el suelo: reflejos, nervios y vocabulario a toda velocidad.'),
+ ('spell-racers','Spell Racers','Primaria y ESO','Motores en marcha: las palabras han perdido sus letras y solo acelera quien las escribe bien. Una carrera en la que el spelling decide quién cruza la meta.'),
+ ('galaxy-blasters','Galaxy Blasters','Primaria y ESO','Una flota alienígena se acerca y solo hay una forma de frenarla: disparar al dibujo o a la palabra correcta. Atención, cadetes: la galaxia está en vuestras manos.'),
+ ('grammar-arena-2','Grammar Arena','Primaria y ESO','Entra en la arena y demuestra quién manda en gramática. De Starter a Legend, cada grupo encuentra su reto, por equipos o con toda la clase a la vez.'),
+ ('grammar-castle','Grammar Castle','Primaria y ESO','El enemigo está a las puertas. Cada respuesta correcta frena el asedio y mantiene en pie las murallas. ¿Aguantará vuestro castillo?'),
+ ('gate-runner','Gate Runner','Primaria y ESO','Corre sin frenar: delante hay varias puertas y solo una esconde la opción gramatical correcta. Piensa rápido, elige bien… y no mires atrás.'),
+ ('sentence-heist','Sentence Heist','Primaria y ESO','¡Golpe en la ciudad! Una banda ha robado las palabras de las frases. Vuestra misión: recuperarlas y devolver cada una a su sitio. Detectives, a trabajar.')])]
 SOON=[]
 def card(slug,t,lvl,d,soon=False):
     tag='div' if soon else 'a'; href='' if soon else f' href="{slug}/"'
@@ -53,7 +53,7 @@ CSS='''<style>
 a.gx-card:hover{transform:translateY(-3px);border-color:#b04fc4}
 .gx-card img{display:block;width:100%;height:auto}
 .gx-info{display:flex;flex-direction:column;align-items:flex-start;padding:16px 18px 20px;flex:1}
-.gx-lvl{font-size:12.5px;font-weight:800;color:#b04fc4;background:#f8e9fb;padding:4px 11px;border-radius:999px}
+.gx-lvl{font-size:13px;font-weight:800;color:#8a2fa0;background:#f8e9fb;padding:4px 11px;border-radius:999px}
 .gx-t{font-size:21px;font-weight:800;color:#2a1f6e;margin-top:10px;letter-spacing:-.01em}
 .gx-d{font-size:15px;line-height:1.5;color:#4a4373;margin-top:6px;flex:1}
 .gx-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#6236d6;color:#fff;font-weight:800;font-size:16px;padding:10px 20px;border-radius:999px}
@@ -84,7 +84,7 @@ main=f'''<main id="inicio">
       </div>
       <div class="hx-me" aria-hidden="false">
         {hero_photo}
-        <img class="hx-photo gx-photo" src="../assets/jose-juegos.png" alt="José, de Teacher &amp; Coffee" width="1156" height="1000">
+        <img class="hx-photo gx-photo" src="../assets/jose-juegos.webp" alt="José, de Teacher &amp; Coffee" width="1156" height="1000">
         <span class="stk stk-nice" aria-hidden="true">¡Funciona<br>en clase!</span>
       </div>
     </div>

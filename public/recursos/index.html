@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Recursos para tu aula · Teacher &amp; Coffee</title>
 <meta property="og:title" content="Recursos para tu aula · Teacher &amp; Coffee">
 <meta property="og:description" content="Recursos para descargar y usar en clase.">
@@ -56,13 +57,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 /* ---------- Hero ---------- */
 .hero{padding:136px 0 56px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(29,36,51,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(29,36,51,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 20%,transparent 75%);pointer-events:none}
+.hero::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background-image:linear-gradient(rgba(29,36,51,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(29,36,51,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 20%,transparent 75%);pointer-events:none}
 .hero::after{content:"";position:absolute;width:720px;height:720px;right:-140px;top:-60px;border-radius:50%;background:radial-gradient(circle,rgba(200,105,58,.16),rgba(61,90,160,.08) 45%,transparent 70%);pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
 .label{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--teal)}
 .label::before{content:"";width:28px;height:2px;background:var(--caramel)}
-h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacing:-.04em;margin-top:20px;text-wrap:balance}
-.hero h1{font-family:'Sora',var(--font);font-weight:600;font-size:clamp(36px,4.3vw,58px);line-height:1.06;letter-spacing:-.045em;margin-top:22px}
+h1{font-weight:800;font-size:64px;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacing:-.04em;margin-top:20px;text-wrap:balance}
+.hero h1{font-family:'Sora',var(--font);font-weight:600;font-size:58px;font-size:clamp(36px,4.3vw,58px);line-height:1.06;letter-spacing:-.045em;margin-top:22px}
 .hero h1 .accent{position:relative;white-space:nowrap}
 .hero h1 .accent::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.09em;border-radius:99px;background:var(--caramel);opacity:.35;transform-origin:left;animation:grow 1.2s .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes grow{from{transform:scaleX(0)}}
@@ -94,7 +95,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 .showcase .tablet{position:relative;background:linear-gradient(150deg,#4a4e57 0%,#1b1d22 22%,#0d0e11 100%);border-radius:36px;padding:18px;box-shadow:0 0 0 1.5px #9aa0aa,0 0 0 3px #24262b,0 60px 90px -40px rgba(29,36,51,.6),0 30px 40px -30px rgba(0,0,0,.45);transform:rotateY(-9deg) rotateX(3deg);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .showcase:hover .tablet{transform:rotateY(-2deg) rotateX(1deg)}
 .showcase .tablet::before{content:"";position:absolute;left:50%;top:7px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3c4a66,#0b0d12 70%);box-shadow:0 0 0 1px #2a2c31}
-.showcase .tablet::after{content:"";position:absolute;inset:18px;border-radius:14px;background:linear-gradient(118deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 28%,transparent 42%);pointer-events:none;z-index:5}
+.showcase .tablet::after{content:"";position:absolute;top:18px;right:18px;bottom:18px;left:18px;border-radius:14px;background:linear-gradient(118deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 28%,transparent 42%);pointer-events:none;z-index:5}
 .showcase .shadowfloor{position:absolute;left:12%;right:8%;bottom:34px;height:30px;border-radius:50%;background:rgba(29,36,51,.28);filter:blur(18px);z-index:-1}
 #hero-screen{border-radius:14px}
 #hero-screen .slide{opacity:1;transform:translateX(104%) scale(.96);transition:transform .9s cubic-bezier(.65,0,.25,1)}
@@ -108,7 +109,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 .prog i.run{animation:prog 5s linear forwards}
 @keyframes prog{to{width:100%}}
 .screen{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;container-type:inline-size;display:block;text-decoration:none}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.slide{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;transition:opacity .6s}
 .slide.on{opacity:1;z-index:1}
 .openhint{position:absolute;right:3cqw;bottom:3cqw;z-index:4;background:rgba(255,255,255,.95);color:var(--ink);font-family:var(--font);font-weight:700;font-size:13px;padding:7px 12px;border-radius:8px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
 .screen:hover .openhint,.screen:focus-visible .openhint{opacity:1;transform:none}
@@ -139,7 +140,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 .chip-ok i{width:20px;height:20px;border-radius:50%;background:#2fb67c;color:#fff;font-style:normal;font-size:12px;display:grid;place-items:center}
 
 /* =========== Pantallas de los juegos (recreaciones) =========== */
-.gm{position:absolute;inset:0;font-family:'Fredoka',sans-serif;color:#fff;overflow:hidden}
+.gm{position:absolute;top:0;right:0;bottom:0;left:0;font-family:'Fredoka',sans-serif;color:#fff;overflow:hidden}
 /* Grammar Arena · partida */
 .ga{background:radial-gradient(circle at 20% 10%,#3b2a8f 0,transparent 45%),radial-gradient(circle at 85% 90%,#4a1e7a 0,transparent 45%),linear-gradient(160deg,#1b1446,#2d1b69)}
 .ga .sb{position:absolute;left:3cqw;right:3cqw;top:3cqw;display:flex;justify-content:space-between;align-items:center}
@@ -201,7 +202,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 .rl .tok{position:absolute;right:-.6cqw;top:-.6cqw;width:3cqw;height:3cqw;border-radius:50%;border:.5cqw solid #fff}
 .rl .side{position:absolute;right:4cqw;top:11cqw;width:22cqw;display:grid;gap:2cqw;justify-items:center}
 .rl .die{width:13cqw;height:13cqw;border-radius:2.6cqw;background:#ffd23f;box-shadow:0 .9cqw 0 #e0a800;position:relative;animation:roll 3.2s ease-in-out infinite}
-.rl .die::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 28%,#1b1446 1.2cqw,transparent 1.3cqw),radial-gradient(circle at 72% 28%,#1b1446 1.2cqw,transparent 1.3cqw),radial-gradient(circle at 28% 72%,#1b1446 1.2cqw,transparent 1.3cqw),radial-gradient(circle at 72% 72%,#1b1446 1.2cqw,transparent 1.3cqw)}
+.rl .die::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(circle at 28% 28%,#1b1446 1.2cqw,transparent 1.3cqw),radial-gradient(circle at 72% 28%,#1b1446 1.2cqw,transparent 1.3cqw),radial-gradient(circle at 28% 72%,#1b1446 1.2cqw,transparent 1.3cqw),radial-gradient(circle at 72% 72%,#1b1446 1.2cqw,transparent 1.3cqw)}
 @keyframes roll{0%,70%,100%{transform:rotate(-8deg)}82%{transform:rotate(190deg) translateY(-2cqw)}}
 .rl .prompt{background:#fff;color:#1b1446;border-radius:2cqw;padding:1.6cqw;font-weight:700;font-size:2.3cqw;text-align:center;line-height:1.2}
 .rl .prompt small{display:block;font-size:1.7cqw;color:#5a3fd1}
@@ -213,7 +214,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 
 /* Christmas Bingo · partida */
 .bg{background:radial-gradient(circle at 85% 0%,#c0392b 0,transparent 45%),linear-gradient(160deg,#0f5b3a,#0b4029)}
-.bg .snow{position:absolute;inset:0;background-image:radial-gradient(.4cqw .4cqw at 10% 20%,#fff,transparent),radial-gradient(.3cqw .3cqw at 40% 60%,#fff,transparent),radial-gradient(.35cqw .35cqw at 70% 30%,#fff,transparent),radial-gradient(.3cqw .3cqw at 90% 80%,#fff,transparent),radial-gradient(.3cqw .3cqw at 25% 85%,#fff,transparent);background-size:50% 50%;animation:fall 6s linear infinite;opacity:.8}
+.bg .snow{position:absolute;top:0;right:0;bottom:0;left:0;background-image:radial-gradient(.4cqw .4cqw at 10% 20%,#fff,transparent),radial-gradient(.3cqw .3cqw at 40% 60%,#fff,transparent),radial-gradient(.35cqw .35cqw at 70% 30%,#fff,transparent),radial-gradient(.3cqw .3cqw at 90% 80%,#fff,transparent),radial-gradient(.3cqw .3cqw at 25% 85%,#fff,transparent);background-size:50% 50%;animation:fall 6s linear infinite;opacity:.8}
 @keyframes fall{to{background-position:0 50cqw}}
 .bg .called{position:absolute;left:5cqw;top:6cqw;width:38cqw;bottom:6cqw;background:#fff;border-radius:3cqw;color:#0f5b3a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;box-shadow:0 1cqw 0 #b9d7c4}
 .bg .called small{font-weight:600;font-size:2.2cqw;color:#5d7f6c;display:flex;align-items:center;gap:1cqw}
@@ -294,7 +295,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 .hx-copy,.hx-visual{position:relative;z-index:1}
 .stk{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none}
 .stk-pill{background:#fff;color:#2a1f3a;border-radius:999px;padding:8px 16px;font-size:14px;transform:rotate(-2deg);box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
-.hx h1{font-family:'Plus Jakarta Sans',var(--font);font-weight:800;font-size:clamp(40px,4.8vw,66px);line-height:1.02;letter-spacing:-.045em;margin-top:22px;color:#fff;text-wrap:balance}
+.hx h1{font-family:'Plus Jakarta Sans',var(--font);font-weight:800;font-size:66px;font-size:clamp(40px,4.8vw,66px);line-height:1.02;letter-spacing:-.045em;margin-top:22px;color:#fff;text-wrap:balance}
 .hx h1 em{font-style:italic;font-weight:700;color:#1f1a3d;background:#ffd23f;padding:0 .18em;border-radius:.18em;display:inline-block;transform:rotate(-1.5deg)}
 .hx-lede{font-size:19px;line-height:1.6;color:rgba(255,255,255,.92);max-width:44ch;margin-top:22px}
 .hx-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
@@ -312,9 +313,9 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 .hx-visual{padding:40px 8px 0}
 .device{position:relative;aspect-ratio:1000/750;transform:rotate(2deg);transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 40px 40px rgba(60,20,0,.35))}
 .hx-visual:hover .device{transform:rotate(0)}
-.dframe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.dframe{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .dscreen{position:absolute;left:3.24%;top:4.51%;width:93.67%;height:91.18%;border-radius:2.2%/3%;overflow:hidden;container-type:inline-size;background:#1b1446}
-#hero-screen .slide{position:absolute;inset:0;display:block;text-decoration:none;opacity:1;transform:translateX(104%);transition:transform .9s cubic-bezier(.65,0,.25,1)}
+#hero-screen .slide{position:absolute;top:0;right:0;bottom:0;left:0;display:block;text-decoration:none;opacity:1;transform:translateX(104%);transition:transform .9s cubic-bezier(.65,0,.25,1)}
 #hero-screen .slide.on{transform:none;z-index:1}
 #hero-screen .slide.prev{transform:translateX(-104%)}
 #hero-screen .openhint{z-index:4}
@@ -370,6 +371,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 .pn-menu{list-style:none;display:flex;gap:4px;align-items:center}
 .pn-l{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15.5px;color:#1f1a3d;padding:10px 16px;border-radius:999px;text-decoration:none;transition:background .2s}
 .pn-l:hover,.dd.open .pn-l{background:#f1eefb}
+.pn-l[aria-current="page"]{background:#efe7ff;color:#6236d6}
 .chev{font-size:11px;transition:transform .25s}
 .dd{position:relative}
 .dd.open .chev{transform:rotate(180deg)}
@@ -425,16 +427,16 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 .kt{overflow:hidden;white-space:nowrap;border-bottom:1px solid #e6e1f5}
 .ktr{display:inline-flex;align-items:center;gap:22px;padding:8px 0;animation:kt 32s linear infinite}
 .k2 .ktr{animation-direction:reverse;animation-duration:40s}
-.kw{font-family:'Plus Jakarta Sans',var(--font);font-weight:800;font-size:clamp(44px,6.5vw,92px);letter-spacing:-.05em;color:#1f1a3d;line-height:1}
+.kw{font-family:'Plus Jakarta Sans',var(--font);font-weight:800;font-size:92px;font-size:clamp(44px,6.5vw,92px);letter-spacing:-.05em;color:#1f1a3d;line-height:1}
 .k2 .kw{font-style:italic;font-weight:700;color:#6236d6}
-.kp{display:inline-grid;place-items:center;width:clamp(90px,11vw,170px);height:clamp(48px,5.6vw,84px);border-radius:999px;font-size:clamp(24px,3vw,44px);font-weight:800}
+.kp{display:inline-grid;place-items:center;width:clamp(90px,11vw,170px);height:clamp(48px,5.6vw,84px);border-radius:999px;font-size:44px;font-size:clamp(24px,3vw,44px);font-weight:800}
 @keyframes kt{to{transform:translateX(-50%)}}
 
 
 /* portada centrada */
 .hx-card{grid-template-columns:1fr!important;justify-items:center;text-align:center;padding-bottom:88px!important}
 .hx-copy{max-width:860px;display:flex;flex-direction:column;align-items:center}
-.hx h1{font-size:clamp(42px,6vw,80px)!important;max-width:15ch}
+.hx h1{font-size:80px;font-size:clamp(42px,6vw,80px)!important;max-width:15ch}
 .hx-lede{margin-left:auto;margin-right:auto;max-width:56ch!important}
 .hx-ctas,.hx-meta{justify-content:center}
 .hx-card .stk-ig{left:6%;top:30%;bottom:auto}
@@ -460,7 +462,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 
 /* portada v2: más compacta, sin amarillo en botones */
 .hx-card{padding-top:128px!important;padding-bottom:48px!important}
-.hx h1{font-size:clamp(40px,5.4vw,72px)!important}
+.hx h1{font-size:72px;font-size:clamp(40px,5.4vw,72px)!important}
 .hx-lede{font-size:20px!important;margin-top:16px!important}
 .hx-ctas{margin-top:24px!important}
 .pbtn.light{background:#fff!important;color:#2a1f6e!important}
@@ -480,12 +482,12 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 @media (max-width:640px){.hx-form{flex-wrap:wrap;align-items:center}.hf-ico{order:0}.hf-txt{flex:1;min-width:0}.hf-btn{margin-left:0;width:100%;text-align:center;order:2}.hx-meta{flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center;gap:8px!important}.hx-meta li{font-size:10.5px!important;white-space:nowrap;letter-spacing:-.01em}}
 /* palabras más pequeñas */
 .kin{padding:22px 0 0!important}
-.kw{font-size:clamp(30px,3.6vw,52px)!important}
-.kp{width:clamp(64px,6.5vw,100px)!important;height:clamp(34px,3.4vw,52px)!important;font-size:clamp(18px,2vw,28px)!important}
+.kw{font-size:52px;font-size:clamp(30px,3.6vw,52px)!important}
+.kp{width:clamp(64px,6.5vw,100px)!important;height:clamp(34px,3.4vw,52px)!important;font-size:28px;font-size:clamp(18px,2vw,28px)!important}
 .ktr{gap:16px!important;padding:4px 0!important}
 /* tres caminos compactos */
 .paths{padding:36px 0 8px!important}
-.paths h2{font-size:clamp(24px,2.6vw,32px)!important}
+.paths h2{font-size:32px;font-size:clamp(24px,2.6vw,32px)!important}
 .pgrid{gap:14px!important;margin-top:18px!important}
 .pcard{min-height:0!important;padding:18px 20px!important;gap:6px!important;border-radius:20px!important;flex-direction:row!important;align-items:center;flex-wrap:wrap}
 .pcard .pico{position:static!important;width:44px!important;height:44px!important;font-size:22px!important;border-radius:12px!important;flex:none}
@@ -539,7 +541,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 
 /* Qué encontrarás: siempre en una fila y estrecho */
 .paths{padding:28px 0 4px!important}
-.paths h2{font-size:clamp(20px,2.2vw,26px)!important;margin:0!important}
+.paths h2{font-size:26px;font-size:clamp(20px,2.2vw,26px)!important;margin:0!important}
 .pgrid{grid-template-columns:repeat(3,1fr)!important;gap:10px!important;margin-top:12px!important}
 .pcard{padding:12px 14px!important;border-radius:16px!important;gap:4px 10px!important}
 .pcard .pico{width:34px!important;height:34px!important;font-size:18px!important;border-radius:10px!important}
@@ -568,7 +570,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 
 /* formación compacta */
 #formacion{padding:56px 0!important}
-.fhead h2{font-size:clamp(26px,3vw,38px)!important;margin:0!important}
+.fhead h2{font-size:38px;font-size:clamp(26px,3vw,38px)!important;margin:0!important}
 .fsub{margin-top:6px;font-size:15px;color:var(--muted);font-weight:600}
 .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
 .fc{background:#fff;border-radius:18px;padding:18px 18px 20px;border-top:5px solid #6236d6;transition:transform .25s,box-shadow .25s}
@@ -604,7 +606,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 
 /* cómo trabajo: una fila compacta */
 #principios{padding:40px 0!important;background:#fff!important}
-.mini-h{font-size:clamp(22px,2.4vw,28px)!important;margin:0 0 14px!important}
+.mini-h{font-size:28px;font-size:clamp(22px,2.4vw,28px)!important;margin:0 0 14px!important}
 .prow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .pp{border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;transition:transform .25s}
 .pp:hover{transform:translateY(-3px)}
@@ -620,7 +622,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 .me-ph{position:relative;margin-bottom:90px;color:#fff;font-weight:800;text-align:center;font-size:14px}
 .me-ph small{font-weight:600;opacity:.8}
 .me-photo img{position:relative;max-height:280px;width:auto}
-.me-txt h2{font-size:clamp(26px,3vw,38px)!important;margin:0!important}
+.me-txt h2{font-size:38px;font-size:clamp(26px,3vw,38px)!important;margin:0!important}
 .me-txt p{font-size:16px;color:var(--muted);margin-top:10px;max-width:62ch}
 .me-facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .me-facts li{background:#fff;border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}
@@ -630,7 +632,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 /* contacto morado compacto */
 #contacto{padding:24px 0 48px!important;background:#fff!important}
 .cbx{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:28px 32px;border-radius:28px;color:#fff;background:radial-gradient(circle at 90% 100%,#b04fc4 0%,transparent 45%),linear-gradient(135deg,#5a32cf,#6d2fc6 55%,#8a35bf)}
-.cbx h2{color:#fff;font-size:clamp(26px,3vw,36px)!important;margin:0!important}
+.cbx h2{color:#fff;font-size:36px;font-size:clamp(26px,3vw,36px)!important;margin:0!important}
 .cbx p{color:rgba(255,255,255,.88);margin-top:6px;font-size:16px;max-width:52ch}
 .cbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#2a1f6e;text-decoration:none;font-weight:800;font-size:15px;padding:13px 20px;border-radius:999px;white-space:nowrap;transition:transform .2s}
 .cbtn:hover{transform:translateY(-2px)}
@@ -667,7 +669,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 
 /* ===== portada: texto a un lado, José al otro ===== */
 .hx-card{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;justify-items:stretch!important;text-align:left!important;align-items:end!important;padding-bottom:0!important;gap:24px!important}
-.hx-card::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(255,150,220,.38) 0%,rgba(196,107,224,.22) 35%,transparent 62%);clip-path:polygon(62% 0,100% 0,100% 100%,42% 100%);pointer-events:none;z-index:0}
+.hx-card::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(200deg,rgba(255,150,220,.38) 0%,rgba(196,107,224,.22) 35%,transparent 62%);clip-path:polygon(62% 0,100% 0,100% 100%,42% 100%);pointer-events:none;z-index:0}
 .hx-copy{align-items:flex-start!important;align-self:center;padding-bottom:56px;position:relative;z-index:2}
 .hx h1{max-width:13ch!important}
 .hx-lede{margin-left:0!important}
@@ -719,7 +721,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 /* ---------- Secciones ---------- */
 section{padding:88px 0;scroll-margin-top:84px;position:relative}
 #recursos{padding-top:64px}
-h2{font-weight:800;font-size:clamp(32px,3.9vw,50px);line-height:1.08;letter-spacing:-.035em;margin-top:14px;text-wrap:balance}
+h2{font-weight:800;font-size:50px;font-size:clamp(32px,3.9vw,50px);line-height:1.08;letter-spacing:-.035em;margin-top:14px;text-wrap:balance}
 .sub{color:var(--muted);font-size:18px;max-width:58ch;margin-top:16px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:36px}
 
@@ -887,7 +889,7 @@ footer a{font-weight:700;text-decoration:none;color:var(--teal)}
   .igring{width:64px;height:64px}
   .showcase{padding-top:84px}
   .showcase .tablet{transform:none;padding:12px;border-radius:26px}
-  .showcase .tablet::after{inset:12px}
+  .showcase .tablet::after{top:12px;right:12px;bottom:12px;left:12px}
   .tagline{left:8px}
   .float{display:none}
 }
@@ -911,7 +913,7 @@ footer a{font-weight:700;text-decoration:none;color:var(--teal)}
 .prow.two{grid-template-columns:repeat(2,1fr)!important}
 @media (max-width:1000px){.fgrid{grid-template-columns:repeat(2,1fr)!important}.fc.c5{grid-column:1/-1}}
 .me{display:grid!important;grid-template-columns:1fr 300px!important;grid-template-areas:"h ph" "t ph" "f ph";column-gap:40px!important;row-gap:0!important;align-items:start!important}
-.me-h{grid-area:h;font-size:clamp(26px,3vw,38px)!important;margin:0!important;align-self:end}
+.me-h{grid-area:h;font-size:38px;font-size:clamp(26px,3vw,38px)!important;margin:0!important;align-self:end}
 .me-txt{grid-area:t}.me-facts{grid-area:f;align-self:start}
 .me-photo{grid-area:ph;width:300px!important;height:340px!important;margin:0!important;align-self:center}
 .me-blob{inset:auto 0 0 0!important;height:62%!important;border-radius:50% 50% 24px 24px/70% 70% 24px 24px!important;background:linear-gradient(90deg,#6236d6,#9a3fd0 55%,#d65fb8)!important}
@@ -948,7 +950,7 @@ footer a{font-weight:700;text-decoration:none;color:var(--teal)}
 .fenf-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffb3e6}
 .fenf ol{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;z-index:1}
 .fenf li{display:flex;flex-direction:column;gap:4px;padding-left:14px;border-left:2px solid rgba(255,255,255,.28)}
-.fenf b{font-size:clamp(17px,1.6vw,21px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.fenf b{font-size:21px;font-size:clamp(17px,1.6vw,21px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
 .fenf li span{font-size:13.5px;color:rgba(255,255,255,.78);line-height:1.4}
 @media (max-width:1000px){.fgrid{grid-template-columns:repeat(2,1fr)!important}.fenf{grid-column:span 1}.fenf ol{grid-template-columns:1fr;gap:10px}}
 @media (max-width:560px){
@@ -1074,12 +1076,12 @@ footer a{font-weight:700;text-decoration:none;color:var(--teal)}
   .bkm-info h3{font-size:20px}
   .bkm-d{font-size:14px}
 }
-.bkm{position:fixed;inset:0;margin:auto;height:fit-content}
+.bkm{position:fixed;top:0;right:0;bottom:0;left:0;margin:auto;height:fit-content}
 @media (max-width:760px){.bkm{margin:auto 0 0;bottom:0;top:auto;left:0;right:0}}
 
 /* ===== Recursos (portada) ===== */
 #recursos.rx{background:#f6f3ff}
-.rx h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#2a1f6e}
+.rx h2{font-size:44px;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#2a1f6e}
 .rx .accent{color:#6236d6}
 .rx-sub{font-size:18px;color:#5b5486;margin-top:10px;max-width:60ch}
 .rx-feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;margin-top:32px;background:#fff;border-radius:28px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 24px 50px -30px rgba(42,31,110,.45);border:2px solid #fff;transition:transform .25s,border-color .25s}
@@ -1091,7 +1093,7 @@ footer a{font-weight:700;text-decoration:none;color:var(--teal)}
 .rx-pics img:nth-child(3){left:12%;bottom:7%;transform:rotate(-1deg);z-index:1}
 .rx-txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:36px 38px}
 .rx-tag{display:inline-block;background:#f8e9fb;color:#b04fc4;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px}
-.rx-h{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.15;margin-top:14px;color:#2a1f6e;letter-spacing:-.02em}
+.rx-h{display:block;font-size:32px;font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.15;margin-top:14px;color:#2a1f6e;letter-spacing:-.02em}
 .rx-p{display:block;font-size:17px;line-height:1.55;color:#4a4373;margin-top:10px}
 .rx-btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:#6236d6;color:#fff;font-weight:800;font-size:17px;padding:13px 22px;border-radius:999px}
 .rx-feat:hover .rx-btn{background:#2a1f6e}
@@ -1151,7 +1153,7 @@ footer .ft-legal a{font-weight:600;color:var(--muted)}
 a.gx-card:hover{transform:translateY(-3px);border-color:#b04fc4}
 .gx-card img{display:block;width:100%;height:auto}
 .gx-info{display:flex;flex-direction:column;align-items:flex-start;padding:16px 18px 20px;flex:1}
-.gx-lvl{font-size:12.5px;font-weight:800;color:#b04fc4;background:#f8e9fb;padding:4px 11px;border-radius:999px}
+.gx-lvl{font-size:13px;font-weight:800;color:#8a2fa0;background:#f8e9fb;padding:4px 11px;border-radius:999px}
 .gx-t{font-size:21px;font-weight:800;color:#2a1f6e;margin-top:10px;letter-spacing:-.01em}
 .gx-d{font-size:15px;line-height:1.5;color:#4a4373;margin-top:6px;flex:1}
 .gx-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#6236d6;color:#fff;font-weight:800;font-size:16px;padding:10px 20px;border-radius:999px}
@@ -1180,6 +1182,8 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
 .rd-btns .gx-btn:hover{background:#2a1f6e}
 .rd-l{display:inline-flex;align-items:center;font-size:14px;font-weight:800;color:#6236d6;background:#efe7ff;padding:8px 14px;border-radius:999px;text-decoration:none;transition:background .2s}
 .rd-l:hover{background:#e0d3ff}
+.rd-in{color:#6236d6;font-weight:800;text-decoration:none;white-space:nowrap}.rd-in:hover{text-decoration:underline}
+.rg-b{width:44px;height:44px;margin-top:-22px}
 .rd-filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:26px 0 6px;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 20px 40px -30px rgba(42,31,110,.45)}
 .rd-filtros label{display:flex;flex-direction:column;gap:5px;flex:1;min-width:170px}
 .rd-filtros span{font-size:13px;font-weight:800;color:#5b5486}
@@ -1198,7 +1202,7 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
     <a class="brand pn-brand" href="../" aria-label="Teacher &amp; Coffee, inicio"><svg class="cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h18v7a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z" fill="#efe7ff" stroke="currentColor" stroke-width="2.2"/><path d="M8 16h12" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M23 14h2.5a3.5 3.5 0 0 1 0 7H23" fill="none" stroke="currentColor" stroke-width="2.2"/><path class="st s1" d="M11 9c-1.4-2 1.4-3 0-5" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"/><path class="st s2" d="M16 9c-1.4-2 1.4-3 0-5" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"/></svg><span>Teacher <em>&amp;</em> Coffee</span></a>
     <ul class="pn-menu">
       <li><a class="pn-l" href="../#sobre-mi">Sobre mí</a></li>
-      <li><a class="pn-l" href="/recursos/">Recursos</a></li>
+      <li><a class="pn-l" href="/recursos/" aria-current="page">Recursos</a></li>
       <li><a class="pn-l" href="/juegos/">Juegos</a></li>
       <li><a class="pn-l" href="../#formacion">Formación</a></li>
     </ul>
@@ -1214,7 +1218,7 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
     <a class="big" href="/juegos/">Juegos</a>
     <a class="big" href="../#formacion">Formación</a>
     <a class="big" href="../#contacto">Contacto</a>
-    <div class="pn-sheet-foot"><a class="pn-ig" href="https://www.instagram.com/teacherandcoffee_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a class="pn-cta" href="../#contacto">Pedir formación <span>↗</span></a></div>
+    <div class="pn-sheet-foot"><a class="pn-ig" href="https://www.instagram.com/teacherandcoffee_/" target="_blank" rel="noopener" aria-label="Instagram @teacherandcoffee_"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a class="pn-cta" href="../#contacto">Pedir formación <span>↗</span></a></div>
   </div>
 </header>
 
@@ -1231,7 +1235,7 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
       <div class="hx-me" aria-hidden="false">
         <svg class="hx-blob" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="blobg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ad8" stop-opacity=".55"/><stop offset=".55" stop-color="#c46be0" stop-opacity=".45"/><stop offset="1" stop-color="#7b3fe0" stop-opacity=".15"/></linearGradient></defs><path d="M118 92C190 18 330 -6 432 48s172 166 150 286-66 222-182 252-262 18-338-70S46 166 118 92z" fill="url(#blobg)"/></svg>
         <a class="hx-ig" href="https://www.instagram.com/teacherandcoffee_/" target="_blank" rel="noopener" aria-label="Instagram @teacherandcoffee_"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@teacherandcoffee_</span></a>
-        <img class="hx-photo" src="../assets/jose-juegos.png" alt="José, de Teacher &amp; Coffee" width="1156" height="1000">
+        <img class="hx-photo" src="../assets/jose-juegos.webp" alt="José, de Teacher &amp; Coffee" width="1156" height="1000">
       </div>
     </div>
   </section>
@@ -1239,7 +1243,7 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
   <section id="juegos" class="descargas-wrap">
     <div class="wrap" id="descargas">
       <h2>Elige un <span class="accent">recurso</span></h2>
-      <p class="gx-sub">Usa los filtros para encontrar lo que necesitas. ¿Buscas juegos para la pizarra? Están en <a href="../juegos/" style="color:#6236d6;font-weight:800">Juegos</a>.</p>
+      <p class="gx-sub">Usa los filtros para encontrar lo que necesitas. ¿Buscas juegos para la pizarra? Están en <a href="../juegos/" class="rd-in">Juegos</a>.</p>
       <div class="rd-filtros" role="search" aria-label="Filtrar recursos">
         <label><span>Etapa</span><select id="fE"><option value="">Todas</option><option value="infantil">Infantil</option><option value="primaria">Primaria</option><option value="eso">ESO</option><option value="bach">Bachillerato</option><option value="fp">FP</option></select></label>
         <label><span>Asignatura</span><select id="fA"><option value="">Todas</option><option value="ingles">Inglés</option><option value="mates">Matemáticas</option><option value="plastica">Plástica</option></select></label>
@@ -1249,68 +1253,68 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
       <p class="rd-n" id="fN" aria-live="polite"></p>
       <div class="gx-grid rd-grid">
         <div class="gx-card rd" data-e="infantil primaria" data-a="ingles" data-t="juego">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/05_christmas_bingo/p1.jpg" alt="Christmas Picture Bingo: vista 1" loading="lazy"><img src="../assets/banco/05_christmas_bingo/p2.jpg" alt="Christmas Picture Bingo: vista 2" loading="lazy"><img src="../assets/banco/05_christmas_bingo/p3.jpg" alt="Christmas Picture Bingo: vista 3" loading="lazy"><img src="../assets/banco/05_christmas_bingo/p4.jpg" alt="Christmas Picture Bingo: vista 4" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Infantil y Primaria</span><span class="gx-t">Christmas Picture Bingo</span><span class="gx-d">Bingo de Navidad en blanco y negro para colorear: cartones de 2, 4, 6 u 8 por folio, hoja del profe con 3 niveles y versión para la pizarra que canta las palabras.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/05_christmas_bingo/Christmas_Bingo_teacherandcoffee_.zip" download>Descargar <span class="arw">↓</span></a><a class="rd-l" href="../juegos/christmas-bingo/">Jugar en la pizarra</a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/05_christmas_bingo/p1.jpg" alt="Christmas Picture Bingo: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/05_christmas_bingo/p2.jpg" alt="Christmas Picture Bingo: vista 2" width="720" height="900" loading="lazy" decoding="async"><img src="../assets/banco/05_christmas_bingo/p3.jpg" alt="Christmas Picture Bingo: vista 3" width="636" height="900" loading="lazy" decoding="async"><img src="../assets/banco/05_christmas_bingo/p4.jpg" alt="Christmas Picture Bingo: vista 4" width="636" height="900" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Infantil y Primaria</span><span class="gx-t">Christmas Picture Bingo</span><span class="gx-d">El bingo que nunca falla en diciembre: cartones de 2, 4, 6 u 8 por folio para colorear, hoja del profesorado con 3 niveles y una versión para la pizarra que canta las palabras por ti. <a class="rd-in" href="../juegos/christmas-bingo/">Jugar en la pizarra →</a></span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/05_christmas_bingo/Christmas_Bingo_teacherandcoffee_.zip" download>Descargar <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="primaria eso" data-a="ingles" data-t="juego">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/31_verb_trio/p1.jpg" alt="Verb Trio: vista 1" loading="lazy"><img src="../assets/banco/31_verb_trio/p2.jpg" alt="Verb Trio: vista 2" loading="lazy"><img src="../assets/banco/31_verb_trio/p3.jpg" alt="Verb Trio: vista 3" loading="lazy"><img src="../assets/banco/31_verb_trio/p4.jpg" alt="Verb Trio: vista 4" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Verb Trio</span><span class="gx-d">El juego de cartas de los verbos irregulares: 60 verbos, 4 packs y 6 formas de jugar, con guía, solucionario y versión ahorro de tinta.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/31_verb_trio/Verb_Trio_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/31_verb_trio/p1.jpg" alt="Verb Trio: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/31_verb_trio/p2.jpg" alt="Verb Trio: vista 2" width="636" height="900" loading="lazy" decoding="async"><img src="../assets/banco/31_verb_trio/p3.jpg" alt="Verb Trio: vista 3" width="636" height="900" loading="lazy" decoding="async"><img src="../assets/banco/31_verb_trio/p4.jpg" alt="Verb Trio: vista 4" width="636" height="900" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Verb Trio</span><span class="gx-d">Los verbos irregulares, por fin divertidos. Un juego de cartas con 60 verbos, 4 packs y 6 formas de jugar, con guía, solucionario y versión ahorro de tinta.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/31_verb_trio/Verb_Trio_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="primaria" data-a="mates" data-t="aula">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/04_ascensor_mates/p1.jpg" alt="Mi ascensor de mates: vista 1" loading="lazy"><img src="../assets/banco/04_ascensor_mates/p2.jpg" alt="Mi ascensor de mates: vista 2" loading="lazy"><img src="../assets/banco/04_ascensor_mates/p3.jpg" alt="Mi ascensor de mates: vista 3" loading="lazy"><img src="../assets/banco/04_ascensor_mates/p4.jpg" alt="Mi ascensor de mates: vista 4" loading="lazy"><img src="../assets/banco/04_ascensor_mates/p5.jpg" alt="Mi ascensor de mates: vista 5" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Primaria</span><span class="gx-t">Mi ascensor de mates</span><span class="gx-d">Plantillas en A4 y a medio tamaño con números y signos recortables para trabajar la suma y la resta de forma manipulativa.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/04_ascensor_mates/Mi_ascensor_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/04_ascensor_mates/p1.jpg" alt="Mi ascensor de mates: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/04_ascensor_mates/p2.jpg" alt="Mi ascensor de mates: vista 2" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/04_ascensor_mates/p3.jpg" alt="Mi ascensor de mates: vista 3" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/04_ascensor_mates/p4.jpg" alt="Mi ascensor de mates: vista 4" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/04_ascensor_mates/p5.jpg" alt="Mi ascensor de mates: vista 5" width="637" height="900" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Primaria</span><span class="gx-t">Mi ascensor de mates</span><span class="gx-d">Sube y baja con los números: plantillas en A4 y a medio tamaño con números y signos recortables para que la suma y la resta se toquen con las manos.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/04_ascensor_mates/Mi_ascensor_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="primaria" data-a="ingles" data-t="juego">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/28_the_ophelia_file/p1.jpg" alt="The Ophelia File: vista 1" loading="lazy"><img src="../assets/banco/28_the_ophelia_file/p2.jpg" alt="The Ophelia File: vista 2" loading="lazy"><img src="../assets/banco/28_the_ophelia_file/p3.jpg" alt="The Ophelia File: vista 3" loading="lazy"><img src="../assets/banco/28_the_ophelia_file/p4.jpg" alt="The Ophelia File: vista 4" loading="lazy"><img src="../assets/banco/28_the_ophelia_file/p5.jpg" alt="The Ophelia File: vista 5" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">5.º y 6.º Primaria</span><span class="gx-t">The Ophelia File</span><span class="gx-d">Misterio cooperativo en inglés: cinco roles, tres sobres y un diario por recuperar. En 3 niveles: A1, A2 y B1.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/28_the_ophelia_file/The_Ophelia_File_3_niveles_teacherandcoffee_.zip" download>Descargar <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/28_the_ophelia_file/p1.jpg" alt="The Ophelia File: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/28_the_ophelia_file/p2.jpg" alt="The Ophelia File: vista 2" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/28_the_ophelia_file/p3.jpg" alt="The Ophelia File: vista 3" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/28_the_ophelia_file/p4.jpg" alt="The Ophelia File: vista 4" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/28_the_ophelia_file/p5.jpg" alt="The Ophelia File: vista 5" width="760" height="538" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">5.º y 6.º de Primaria</span><span class="gx-t">The Ophelia File</span><span class="gx-d">Un diario desaparecido, cinco roles y tres sobres por abrir: tu clase se convierte en un equipo de detectives que investiga en inglés. En 3 niveles: A1, A2 y B1.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/28_the_ophelia_file/The_Ophelia_File_3_niveles_teacherandcoffee_.zip" download>Descargar <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="primaria" data-a="ingles" data-t="juego">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/27_the_missing_spell/p1.jpg" alt="The Missing Spell: vista 1" loading="lazy"><img src="../assets/banco/27_the_missing_spell/p2.jpg" alt="The Missing Spell: vista 2" loading="lazy"><img src="../assets/banco/27_the_missing_spell/p3.jpg" alt="The Missing Spell: vista 3" loading="lazy"><img src="../assets/banco/27_the_missing_spell/p4.jpg" alt="The Missing Spell: vista 4" loading="lazy"><img src="../assets/banco/27_the_missing_spell/p5.jpg" alt="The Missing Spell: vista 5" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Primaria</span><span class="gx-t">The Missing Spell</span><span class="gx-d">Write the Room de Halloween: 10 adivinanzas repartidas por el aula esconden las letras del hechizo perdido. Tres niveles y final con baile.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/27_the_missing_spell/The_Missing_Spell_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/27_the_missing_spell/p1.jpg" alt="The Missing Spell: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/27_the_missing_spell/p2.jpg" alt="The Missing Spell: vista 2" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/27_the_missing_spell/p3.jpg" alt="The Missing Spell: vista 3" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/27_the_missing_spell/p4.jpg" alt="The Missing Spell: vista 4" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/27_the_missing_spell/p5.jpg" alt="The Missing Spell: vista 5" width="637" height="900" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Primaria</span><span class="gx-t">The Missing Spell</span><span class="gx-d">¡Alguien ha perdido el hechizo de Halloween! Diez adivinanzas escondidas por el aula guardan sus letras. Tres niveles y un final con baile incluido.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/27_the_missing_spell/The_Missing_Spell_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="primaria" data-a="ingles" data-t="aula">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/23_frank_halloween_key/p1.jpg" alt="Frank and the Halloween Key: vista 1" loading="lazy"><img src="../assets/banco/23_frank_halloween_key/p2.jpg" alt="Frank and the Halloween Key: vista 2" loading="lazy"><img src="../assets/banco/23_frank_halloween_key/p3.jpg" alt="Frank and the Halloween Key: vista 3" loading="lazy"><img src="../assets/banco/23_frank_halloween_key/p4.jpg" alt="Frank and the Halloween Key: vista 4" loading="lazy"><img src="../assets/banco/23_frank_halloween_key/p5.jpg" alt="Frank and the Halloween Key: vista 5" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Primaria</span><span class="gx-t">Frank and the Halloween Key</span><span class="gx-d">Un cuento ilustrado en inglés: la aventura de Frank y sus amigos para encontrar la llave de Halloween.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/23_frank_halloween_key/Frank_and_the_Halloween_Key_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/23_frank_halloween_key/p1.jpg" alt="Frank and the Halloween Key: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/23_frank_halloween_key/p2.jpg" alt="Frank and the Halloween Key: vista 2" width="760" height="538" loading="lazy" decoding="async"><img src="../assets/banco/23_frank_halloween_key/p3.jpg" alt="Frank and the Halloween Key: vista 3" width="760" height="538" loading="lazy" decoding="async"><img src="../assets/banco/23_frank_halloween_key/p4.jpg" alt="Frank and the Halloween Key: vista 4" width="760" height="538" loading="lazy" decoding="async"><img src="../assets/banco/23_frank_halloween_key/p5.jpg" alt="Frank and the Halloween Key: vista 5" width="760" height="538" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Primaria</span><span class="gx-t">Frank and the Halloween Key</span><span class="gx-d">Frank y sus amigos tienen una misión: encontrar la llave de Halloween. Un cuento ilustrado en inglés para leer en clase y dejarse llevar por la aventura.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/23_frank_halloween_key/Frank_and_the_Halloween_Key_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="primaria eso" data-a="ingles" data-t="aula">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/29_grammar_keyring/p1.jpg" alt="Grammar Keyring: vista 1" loading="lazy"><img src="../assets/banco/29_grammar_keyring/p2.jpg" alt="Grammar Keyring: vista 2" loading="lazy"><img src="../assets/banco/29_grammar_keyring/p3.jpg" alt="Grammar Keyring: vista 3" loading="lazy"><img src="../assets/banco/29_grammar_keyring/p4.jpg" alt="Grammar Keyring: vista 4" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Grammar Keyring</span><span class="gx-d">54 fichas resumen de gramática inglesa para llevar en un llavero: to be, have got, plurales, this/that, posesivos y mucho más.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/29_grammar_keyring/Grammar_Keyring_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/29_grammar_keyring/p1.jpg" alt="Grammar Keyring: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/29_grammar_keyring/p2.jpg" alt="Grammar Keyring: vista 2" width="636" height="900" loading="lazy" decoding="async"><img src="../assets/banco/29_grammar_keyring/p3.jpg" alt="Grammar Keyring: vista 3" width="636" height="900" loading="lazy" decoding="async"><img src="../assets/banco/29_grammar_keyring/p4.jpg" alt="Grammar Keyring: vista 4" width="636" height="900" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Grammar Keyring</span><span class="gx-d">La gramática básica de inglés, colgada de un llavero: 54 fichas resumen con to be, have got, plurales, posesivos y mucho más, siempre a mano.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/29_grammar_keyring/Grammar_Keyring_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="primaria eso" data-a="ingles" data-t="aula">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/30_my_english_helper/p1.jpg" alt="My English Helper: vista 1" loading="lazy"><img src="../assets/banco/30_my_english_helper/p2.jpg" alt="My English Helper: vista 2" loading="lazy"><img src="../assets/banco/30_my_english_helper/p3.jpg" alt="My English Helper: vista 3" loading="lazy"><img src="../assets/banco/30_my_english_helper/p4.jpg" alt="My English Helper: vista 4" loading="lazy"><img src="../assets/banco/30_my_english_helper/p5.jpg" alt="My English Helper: vista 5" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">My English Helper</span><span class="gx-d">24 tarjetas en llavero con las frases para pedir ayuda y hablar en inglés en clase.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/30_my_english_helper/My_English_Helper_teacherandcoffee_.zip" download>Descargar <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/30_my_english_helper/p1.jpg" alt="My English Helper: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/30_my_english_helper/p2.jpg" alt="My English Helper: vista 2" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/30_my_english_helper/p3.jpg" alt="My English Helper: vista 3" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/30_my_english_helper/p4.jpg" alt="My English Helper: vista 4" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/30_my_english_helper/p5.jpg" alt="My English Helper: vista 5" width="637" height="900" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">My English Helper</span><span class="gx-d">Adiós al «¿cómo se dice…?». 24 tarjetas en llavero con las frases clave para pedir ayuda y hablar en inglés en clase.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/30_my_english_helper/My_English_Helper_teacherandcoffee_.zip" download>Descargar <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="primaria eso" data-a="ingles" data-t="juego">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/10b_write_the_room_feelings_gratis/p1.jpg" alt="Write the Room · Feelings: vista 1" loading="lazy"><img src="../assets/banco/10b_write_the_room_feelings_gratis/p2.jpg" alt="Write the Room · Feelings: vista 2" loading="lazy"><img src="../assets/banco/10b_write_the_room_feelings_gratis/p3.jpg" alt="Write the Room · Feelings: vista 3" loading="lazy"><img src="../assets/banco/10b_write_the_room_feelings_gratis/p4.jpg" alt="Write the Room · Feelings: vista 4" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Write the Room · Feelings</span><span class="gx-d">Actividad de movimiento: pistas por el aula, mensaje secreto, tarjetas en 3 niveles, ficha a color y en blanco y negro y hoja del profe.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/10b_write_the_room_feelings_gratis/Write_the_Room_Feelings_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/10b_write_the_room_feelings/p1.jpg" alt="Write the Room · Feelings: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/10b_write_the_room_feelings/p2.jpg" alt="Write the Room · Feelings: vista 2" width="636" height="900" loading="lazy" decoding="async"><img src="../assets/banco/10b_write_the_room_feelings/p3.jpg" alt="Write the Room · Feelings: vista 3" width="636" height="900" loading="lazy" decoding="async"><img src="../assets/banco/10b_write_the_room_feelings/p4.jpg" alt="Write the Room · Feelings: vista 4" width="760" height="537" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Write the Room · Feelings</span><span class="gx-d">Toda la clase en movimiento: pistas por el aula, un mensaje secreto y las emociones en inglés. Tarjetas en 3 niveles, ficha a color y en blanco y negro, y hoja del profesorado.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/10b_write_the_room_feelings/Write_the_Room_Feelings_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="primaria" data-a="plastica" data-t="manualidad">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/22_halloween_popup/p1.jpg" alt="Tarjeta pop-up de Halloween: vista 1" loading="lazy"><img src="../assets/banco/22_halloween_popup/p2.jpg" alt="Tarjeta pop-up de Halloween: vista 2" loading="lazy"><img src="../assets/banco/22_halloween_popup/p3.jpg" alt="Tarjeta pop-up de Halloween: vista 3" loading="lazy"><img src="../assets/banco/22_halloween_popup/p4.jpg" alt="Tarjeta pop-up de Halloween: vista 4" loading="lazy"><img src="../assets/banco/22_halloween_popup/p5.jpg" alt="Tarjeta pop-up de Halloween: vista 5" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Primaria</span><span class="gx-t">Tarjeta pop-up de Halloween</span><span class="gx-d">Manualidad 3D: recortan, pliegan y montan un castillo con sus personajes. Con guía visual para el docente y plantillas en A4.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/22_halloween_popup/Halloween_PopUp_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/22_halloween_popup/p1.jpg" alt="Tarjeta pop-up de Halloween: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/22_halloween_popup/p2.jpg" alt="Tarjeta pop-up de Halloween: vista 2" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/22_halloween_popup/p3.jpg" alt="Tarjeta pop-up de Halloween: vista 3" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/22_halloween_popup/p4.jpg" alt="Tarjeta pop-up de Halloween: vista 4" width="637" height="900" loading="lazy" decoding="async"><img src="../assets/banco/22_halloween_popup/p5.jpg" alt="Tarjeta pop-up de Halloween: vista 5" width="637" height="900" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Primaria</span><span class="gx-t">Tarjeta pop-up de Halloween</span><span class="gx-d">Un castillo encantado que sale del papel al abrir la tarjeta. Recortan, pliegan y montan, con guía visual para el profesorado y plantillas en A4.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/22_halloween_popup/Halloween_PopUp_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="infantil primaria" data-a="ingles" data-t="aula">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/25_halloween_attendance_bus/p1.jpg" alt="Halloween School Bus: vista 1" loading="lazy"><img src="../assets/banco/25_halloween_attendance_bus/p2.jpg" alt="Halloween School Bus: vista 2" loading="lazy"><img src="../assets/banco/25_halloween_attendance_bus/p3.jpg" alt="Halloween School Bus: vista 3" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Infantil y Primaria</span><span class="gx-t">Halloween School Bus</span><span class="gx-d">Panel "Who's here today?" para pasar lista: un autobús de Halloween con 12 o 24 ventanas.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/25_halloween_attendance_bus/Halloween_Attendance_Bus_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/25_halloween_attendance_bus/p1.jpg" alt="Halloween School Bus: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/25_halloween_attendance_bus/p2.jpg" alt="Halloween School Bus: vista 2" width="760" height="538" loading="lazy" decoding="async"><img src="../assets/banco/25_halloween_attendance_bus/p3.jpg" alt="Halloween School Bus: vista 3" width="760" height="538" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Infantil y Primaria</span><span class="gx-t">Halloween School Bus</span><span class="gx-d">Who's here today? Un autobús de Halloween con 12 o 24 ventanas para pasar lista y empezar el día en inglés.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/25_halloween_attendance_bus/Halloween_Attendance_Bus_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="infantil primaria" data-a="plastica" data-t="manualidad">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/26_mandalas_halloween/p1.jpg" alt="Mandalas de Halloween: vista 1" loading="lazy"><img src="../assets/banco/26_mandalas_halloween/p2.jpg" alt="Mandalas de Halloween: vista 2" loading="lazy"><img src="../assets/banco/26_mandalas_halloween/p3.jpg" alt="Mandalas de Halloween: vista 3" loading="lazy"><img src="../assets/banco/26_mandalas_halloween/p4.jpg" alt="Mandalas de Halloween: vista 4" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Infantil y Primaria</span><span class="gx-t">Mandalas de Halloween</span><span class="gx-d">Cuadernillo de 18 mandalas de Halloween para colorear.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/26_mandalas_halloween/Mandalas_Halloween_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/26_mandalas_halloween/p1.jpg" alt="Mandalas de Halloween: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/26_mandalas_halloween/p2.jpg" alt="Mandalas de Halloween: vista 2" width="760" height="538" loading="lazy" decoding="async"><img src="../assets/banco/26_mandalas_halloween/p3.jpg" alt="Mandalas de Halloween: vista 3" width="760" height="538" loading="lazy" decoding="async"><img src="../assets/banco/26_mandalas_halloween/p4.jpg" alt="Mandalas de Halloween: vista 4" width="760" height="538" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Infantil y Primaria</span><span class="gx-t">Mandalas de Halloween</span><span class="gx-d">Cuadernillo de 18 mandalas de Halloween para colorear: el plan perfecto para bajar revoluciones después del recreo.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/26_mandalas_halloween/Mandalas_Halloween_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="infantil primaria eso bach fp" data-a="todas" data-t="ia">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/01_infografias_ia/p1.jpg" alt="Infografías con IA: vista 1" loading="lazy"><img src="../assets/banco/01_infografias_ia/p2.jpg" alt="Infografías con IA: vista 2" loading="lazy"><img src="../assets/banco/01_infografias_ia/p3.jpg" alt="Infografías con IA: vista 3" loading="lazy"><img src="../assets/banco/01_infografias_ia/p4.jpg" alt="Infografías con IA: vista 4" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Todas las etapas</span><span class="gx-t">Infografías con IA</span><span class="gx-d">Plantilla para ChatGPT: la subes una vez y escribes /infografia asignatura, curso, tema para crear una infografía de una página.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/01_infografias_ia/teacherandcoffee_infografia_ia.txt" download>Descargar plantilla <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/01_infografias_ia/p1.jpg" alt="Infografías con IA: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/01_infografias_ia/p2.jpg" alt="Infografías con IA: vista 2" width="720" height="900" loading="lazy" decoding="async"><img src="../assets/banco/01_infografias_ia/p3.jpg" alt="Infografías con IA: vista 3" width="600" height="900" loading="lazy" decoding="async"><img src="../assets/banco/01_infografias_ia/p4.jpg" alt="Infografías con IA: vista 4" width="636" height="900" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Todas las etapas</span><span class="gx-t">Infografías con IA</span><span class="gx-d">Escribe /infografia con la asignatura, el curso y el tema, y obtén una infografía de una página. Subes la plantilla una vez a ChatGPT y te sirve siempre.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/01_infografias_ia/teacherandcoffee_infografia_ia.txt" download>Descargar plantilla <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="infantil primaria eso" data-a="todas" data-t="ia">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/02_juegos_con_comandos_ia/p1.jpg" alt="Juegos de clase con IA: vista 1" loading="lazy"><img src="../assets/banco/02_juegos_con_comandos_ia/p2.jpg" alt="Juegos de clase con IA: vista 2" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Infantil, Primaria y ESO</span><span class="gx-t">Juegos de clase con IA</span><span class="gx-d">Una plantilla con 5 comandos (/tablero, /quienesquien, /tabu, /domino, /bingo) para crear juegos de cualquier tema listos para imprimir.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/02_juegos_con_comandos_ia/teacherandcoffee_juegos_ia.txt" download>Descargar plantilla <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/02_juegos_con_comandos_ia/p1.jpg" alt="Juegos de clase con IA: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/02_juegos_con_comandos_ia/p2.jpg" alt="Juegos de clase con IA: vista 2" width="600" height="900" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Infantil, Primaria y ESO</span><span class="gx-t">Juegos de clase con IA</span><span class="gx-d">Cinco comandos, juegos sin fin: /tablero, /quienesquien, /tabu, /domino y /bingo para crear juegos de cualquier tema, listos para imprimir.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/02_juegos_con_comandos_ia/teacherandcoffee_juegos_ia.txt" download>Descargar plantilla <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="primaria eso" data-a="ingles" data-t="juego">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/06_calendario_adviento/p1.jpg" alt="Calendario de adviento de retos: vista 1" loading="lazy"><img src="../assets/banco/06_calendario_adviento/p2.jpg" alt="Calendario de adviento de retos: vista 2" loading="lazy"><img src="../assets/banco/06_calendario_adviento/p3.jpg" alt="Calendario de adviento de retos: vista 3" loading="lazy"><img src="../assets/banco/06_calendario_adviento/p4.jpg" alt="Calendario de adviento de retos: vista 4" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Calendario de adviento de retos</span><span class="gx-d">15 mini retos de speaking de 2 minutos, uno por día de clase hasta las vacaciones. Tres diseños en blanco y negro para colorear, en versión Primaria y ESO.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/06_calendario_adviento/Calendario_de_adviento_teacherandcoffee_.zip" download>Descargar <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/06_calendario_adviento/p1.jpg" alt="Calendario de Adviento de retos: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/06_calendario_adviento/p2.jpg" alt="Calendario de Adviento de retos: vista 2" width="636" height="900" loading="lazy" decoding="async"><img src="../assets/banco/06_calendario_adviento/p3.jpg" alt="Calendario de Adviento de retos: vista 3" width="636" height="900" loading="lazy" decoding="async"><img src="../assets/banco/06_calendario_adviento/p4.jpg" alt="Calendario de Adviento de retos: vista 4" width="636" height="900" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Calendario de Adviento de retos</span><span class="gx-d">Un reto de speaking de 2 minutos cada día de clase hasta las vacaciones: 15 minirretos y tres diseños en blanco y negro para colorear, en versión Primaria y ESO.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/06_calendario_adviento/Calendario_de_adviento_teacherandcoffee_.zip" download>Descargar <span class="arw">↓</span></a></span></span>
         </div>
         <div class="gx-card rd" data-e="primaria eso" data-a="ingles" data-t="juego">
-          <div class="rg"><div class="rg-t"><img src="../assets/banco/07_dados_navidad_3d/p1.jpg" alt="Dados de Navidad 3D: vista 1" loading="lazy"><img src="../assets/banco/07_dados_navidad_3d/p2.jpg" alt="Dados de Navidad 3D: vista 2" loading="lazy"><img src="../assets/banco/07_dados_navidad_3d/p3.jpg" alt="Dados de Navidad 3D: vista 3" loading="lazy"><img src="../assets/banco/07_dados_navidad_3d/p4.jpg" alt="Dados de Navidad 3D: vista 4" loading="lazy"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
-          <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Dados de Navidad 3D</span><span class="gx-d">Colorean, recortan y montan su dado, y después a hablar en inglés: Talking Dice, Story Dice y un dado en blanco.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/07_dados_navidad_3d/Dados_de_Navidad_3D_teacherandcoffee_.zip" download>Descargar <span class="arw">↓</span></a></span></span>
+          <div class="rg"><div class="rg-t"><img src="../assets/banco/07_dados_navidad_3d/p1.jpg" alt="Dados de Navidad 3D: vista 1" width="760" height="593" loading="lazy" decoding="async"><img src="../assets/banco/07_dados_navidad_3d/p2.jpg" alt="Dados de Navidad 3D: vista 2" width="636" height="900" loading="lazy" decoding="async"><img src="../assets/banco/07_dados_navidad_3d/p3.jpg" alt="Dados de Navidad 3D: vista 3" width="636" height="900" loading="lazy" decoding="async"><img src="../assets/banco/07_dados_navidad_3d/p4.jpg" alt="Dados de Navidad 3D: vista 4" width="636" height="900" loading="lazy" decoding="async"></div><button class="rg-b prev" type="button" aria-label="Anterior">‹</button><button class="rg-b next" type="button" aria-label="Siguiente">›</button><span class="rg-dots"><i></i><i></i><i></i><i></i></span></div>
+          <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Dados de Navidad 3D</span><span class="gx-d">Colorean, recortan, montan su dado… ¡y a hablar en inglés! Talking Dice, Story Dice y un dado en blanco para inventar el vuestro.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/07_dados_navidad_3d/Dados_de_Navidad_3D_teacherandcoffee_.zip" download>Descargar <span class="arw">↓</span></a></span></span>
         </div>
       </div>
       <p class="rd-vacio" id="f0" hidden>No hay recursos con esa combinación todavía. Prueba con otro filtro.</p>
@@ -1324,7 +1328,7 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
       <div class="cbx">
         <div>
           <h2>Hablemos</h2>
-          <p>Formaciones para tu centro, colaboraciones, propuestas o dudas sobre los recursos. Te respondo personalmente.</p>
+          <p>Formación para tu centro, propuestas o dudas sobre los recursos. Te respondo personalmente.</p>
         </div>
         <div class="cbtns"><a class="cbtn cmail" href="mailto:infoteacherandcoffee@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>infoteacherandcoffee@gmail.com</a>
         <a class="cbtn" href="https://www.instagram.com/teacherandcoffee_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Escríbeme en Instagram</a></div>
