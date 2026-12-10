@@ -63,7 +63,7 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
 .gx-tip{margin-top:36px;background:#fff;border-radius:20px;padding:20px 24px;font-size:16px;line-height:1.55;color:#3b3466;border-left:6px solid #b04fc4}
 .gx-tip b{color:#6236d6}
 @media (max-width:1000px){.gx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.gx-grid{grid-template-columns:minmax(0,1fr)}#juegos{padding-top:44px}.hx-meta{flex-wrap:wrap!important;row-gap:6px!important}}\n.hx-me .hx-ig{top:1%!important;right:0!important}
+@media (max-width:640px){.gx-grid{grid-template-columns:minmax(0,1fr)}#juegos{padding-top:44px}.hx-meta{flex-wrap:wrap!important;row-gap:6px!important}}\n@media (min-width:641px){.hx-me .hx-ig{top:1%!important;right:0!important}}
 </style>
 '''
 main=f'''<main id="inicio">
