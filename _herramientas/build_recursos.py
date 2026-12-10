@@ -26,12 +26,31 @@ G=[('Navidad',[
  ('07_dados_navidad_3d','Dados de Navidad 3D','Primaria y ESO','Colorean, recortan y montan su dado, y después a hablar en inglés: Talking Dice, Story Dice y un dado en blanco.',
   [('Preguntas · Primaria',A+'07_dados_navidad_3d/dados_1_preguntas_primaria.pdf'),('Preguntas · ESO',A+'07_dados_navidad_3d/dados_1_preguntas_eso.pdf'),('Historias',A+'07_dados_navidad_3d/dados_2_historias.pdf'),('En blanco',A+'07_dados_navidad_3d/dados_3_en_blanco.pdf')])]),
 ('Para imprimir',[
+ ('29_grammar_keyring','Grammar Keyring','Primaria y ESO','54 fichas resumen de gramática inglesa para llevar en un llavero: to be, have got, plurales, this/that, posesivos y mucho más.',
+  [('Descargar PDF',A+'29_grammar_keyring/Grammar_Keyring_teacherandcoffee_.pdf')]),
+ ('30_my_english_helper','My English Helper','Primaria y ESO','24 tarjetas en llavero con las frases para pedir ayuda y hablar en inglés en clase. Elige dónde quieres el agujero.',
+  [('Agujero a la izquierda',A+'30_my_english_helper/My_English_Helper_Agujero_Izquierda.pdf'),('Agujero en el centro',A+'30_my_english_helper/My_English_Helper_Agujero_Centro.pdf'),('Agujero a la derecha',A+'30_my_english_helper/My_English_Helper_Agujero_Derecha.pdf')]),
+ ('31_verb_trio','Verb Trio','Primaria y ESO','El juego de cartas de los verbos irregulares: 60 verbos, 4 packs y 6 formas de jugar, con guía, solucionario y versión ahorro de tinta.',
+  [('Descargar PDF',A+'31_verb_trio/Verb_Trio_teacherandcoffee_.pdf')]),
  ('08_roll_speak_learn_past_simple','Roll, Speak & Learn · Past Simple','ESO','Tablero de speaking con dado: cada casilla es una misión (TALK, ASK, FIX, NEGATIVE). Para proyectar, imprimir en color o fotocopiar.',
   [('Para proyectar',A+'08_roll_speak_learn_past_simple/04_past_simple_oscuro.pdf'),('Color',A+'08_roll_speak_learn_past_simple/04_past_simple_crema.pdf'),('Blanco y negro',A+'08_roll_speak_learn_past_simple/04_past_simple_bn.pdf')]),
  ('10b_write_the_room_feelings_gratis','Write the Room · Feelings','Primaria y ESO','Actividad de movimiento: pistas por el aula, mensaje secreto, tarjetas en 3 niveles, ficha a color y en blanco y negro y hoja del profe.',
   [('Descargar PDF',A+'10b_write_the_room_feelings_gratis/Write_the_Room_Feelings_teacherandcoffee_.pdf')]),
- ('04_ascensor_mates','Ascensor de mates','Primaria','Tres plantillas en A4 y A5 con números y signos recortables para trabajar el cálculo de forma manipulativa.',
-  [('Descargar PDF','https://drive.google.com/file/d/14GW88jAeYyAPXVoM_DSX-p8A4TUg-Ox0/view')])]),
+ ('04_ascensor_mates','Mi ascensor de mates','Primaria','Plantillas en A4 y a medio tamaño con números y signos recortables para trabajar la suma y la resta de forma manipulativa.',
+  [('Descargar PDF',A+'04_ascensor_mates/Mi_ascensor_teacherandcoffee_.pdf')])]),
+('Halloween',[
+ ('27_the_missing_spell','The Missing Spell','Primaria','Write the Room de Halloween: 10 adivinanzas repartidas por el aula esconden las letras del hechizo perdido. Tres niveles y final con baile.',
+  [('Descargar PDF',A+'27_the_missing_spell/The_Missing_Spell_teacherandcoffee_.pdf')]),
+ ('28_the_ophelia_file','The Ophelia File','5.º y 6.º Primaria','Misterio cooperativo en inglés: cinco roles, tres sobres y un diario por recuperar. Guía docente, tablero y materiales en tres niveles.',
+  [('Nivel 1 · A1',A+'28_the_ophelia_file/The_Ophelia_File_Nivel1_A1_teacherandcoffee_.zip'),('Nivel 2 · A2',A+'28_the_ophelia_file/The_Ophelia_File_Nivel2_A2_teacherandcoffee_.zip'),('Nivel 3 · B1',A+'28_the_ophelia_file/The_Ophelia_File_Nivel3_B1_teacherandcoffee_.zip')]),
+ ('23_frank_and_the_halloween_key'.replace('_and_the_halloween_key','_halloween_key'),'Frank and the Halloween Key','Primaria','Un cuento ilustrado en inglés: la aventura de Frank y sus amigos para encontrar la llave de Halloween.',
+  [('Descargar PDF',A+'23_frank_halloween_key/Frank_and_the_Halloween_Key_teacherandcoffee_.pdf')]),
+ ('22_halloween_popup','Tarjeta pop-up de Halloween','Primaria','Manualidad 3D: recortan, pliegan y montan un castillo con sus personajes. Con guía visual para el docente y plantillas en A4.',
+  [('Descargar PDF',A+'22_halloween_popup/Halloween_PopUp_teacherandcoffee_.pdf')]),
+ ('26_mandalas_halloween','Mandalas de Halloween','Infantil y Primaria','Cuadernillo de 18 mandalas de Halloween para colorear.',
+  [('Descargar PDF',A+'26_mandalas_halloween/Mandalas_Halloween_teacherandcoffee_.pdf')]),
+ ('25_halloween_attendance_bus','Halloween School Bus','Infantil y Primaria','Panel "Who\'s here today?" para pasar lista: un autobús de Halloween con 12 o 24 ventanas.',
+  [('Descargar PDF',A+'25_halloween_attendance_bus/Halloween_Attendance_Bus_teacherandcoffee_.pdf')])]),
 ('Plantillas de IA para docentes',[
  ('01_infografias_ia','Infografías con IA','Todas las etapas','Plantilla para ChatGPT: la subes una vez y escribes /infografia asignatura, curso, tema para crear una infografía de una página para proyectar o colgar en el aula.',
   [('Descargar plantilla',A+'01_infografias_ia/teacherandcoffee_infografia_ia.txt')]),
@@ -63,14 +82,14 @@ main=f'''<main id="inicio">
     <div class="hx-card">
       <div class="hx-copy">
         <h1 class="in in2">Recursos para tu aula, <em>de profe a profe</em></h1>
-        <p class="hx-lede in in3">Material para descargar y usar en clase: imprimibles, propuestas de Navidad y plantillas de IA para docentes.</p>
+        <p class="hx-lede in in3">Material para descargar y usar en clase: imprimibles, propuestas de Navidad y Halloween y plantillas de IA para docentes.</p>
         <div class="hx-ctas in in3">
           <a class="pbtn light" href="#descargas">Ver los recursos <span class="arw">↓</span></a>
         </div>
         <div class="hx-sub in in4">
           <ul class="hx-meta">
             <li>🖨️ Para imprimir</li>
-            <li>🎄 Navidad</li>
+            <li>🎄 Navidad y Halloween</li>
             <li>🤖 Plantillas de IA</li>
           </ul>
         </div>
