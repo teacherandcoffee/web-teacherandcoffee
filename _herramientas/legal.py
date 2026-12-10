@@ -1,6 +1,6 @@
 import os,sys
 OUT=sys.argv[1]
-D={'NOMBRE':'José','EXTRA':'','EMAIL':'<mark>[CORREO DE CONTACTO]</mark>','FECHA':'10 de diciembre de 2026'}
+D={'NOMBRE':'José','EXTRA':'','EMAIL':'mensaje directo en Instagram a <a href="https://www.instagram.com/teacherandcoffee_/" target="_blank" rel="noopener">@teacherandcoffee_</a>','FECHA':'10 de diciembre de 2026'}
 if len(sys.argv)>2:
     import json; D.update(json.load(open(sys.argv[2])))
 CSS='''*{box-sizing:border-box;margin:0;padding:0}
@@ -36,7 +36,7 @@ page('aviso-legal','Aviso legal','''
 <h2>Quién está detrás de esta web</h2>
 <p>Esta es una web personal, informativa y gratuita. Estos son los datos para contactar con quien la lleva:</p>
 <ul><li><b>Titular:</b> {NOMBRE}, de Teacher &amp; Coffee (@teacherandcoffee_).</li>
-{EXTRA}<li><b>Correo de contacto:</b> {EMAIL}</li></ul>
+{EXTRA}<li><b>Contacto:</b> {EMAIL}</li></ul>
 <h2>Para qué sirve</h2>
 <p>Teacher &amp; Coffee es un espacio de un profe para otros profes: juegos para la pizarra digital, ideas para el aula e información sobre formación docente en inteligencia artificial.</p>
 <h2>Uso de la web</h2>
@@ -86,7 +86,7 @@ page('condiciones-de-uso','Condiciones de uso','''
 <li>Modificarlos y distribuir esa versión modificada.</li></ul>
 <p>Si quieres compartirlos, comparte el enlace a esta web. Para cualquier otro uso, escríbeme y lo hablamos.</p>
 <h2>Autoría</h2>
-<p>Los textos, el diseño, los juegos y los materiales son de Teacher &amp; Coffee (@teacherandcoffee_), salvo que se indique otra cosa. Los juegos marcados con «Colaboración @soyprofehector» se han hecho en colaboración con Profe Héctor, y ese crédito debe mantenerse.</p>
+<p>Los textos, el diseño, los juegos y los materiales de esta web son de Teacher &amp; Coffee (@teacherandcoffee_), salvo que se indique otra cosa. Los créditos que aparecen dentro de los juegos y materiales deben mantenerse siempre.</p>
 <h2>Uso responsable</h2>
 <p>Los materiales son una ayuda para el docente, que decide cómo y cuándo usarlos y revisa que encajen con su grupo.</p>
 <h2>Cambios</h2>
