@@ -1146,6 +1146,15 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
 .rd-btns .gx-btn:hover{background:#2a1f6e}
 .rd-l{display:inline-flex;align-items:center;font-size:14px;font-weight:800;color:#6236d6;background:#efe7ff;padding:8px 14px;border-radius:999px;text-decoration:none;transition:background .2s}
 .rd-l:hover{background:#e0d3ff}
+.rd-filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:26px 0 6px;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 20px 40px -30px rgba(42,31,110,.45)}
+.rd-filtros label{display:flex;flex-direction:column;gap:5px;flex:1;min-width:170px}
+.rd-filtros span{font-size:13px;font-weight:800;color:#5b5486}
+.rd-filtros select{font:inherit;font-size:15px;font-weight:700;color:#2a1f6e;background:#f6f3ff;border:2px solid #e4def5;border-radius:12px;padding:10px 12px;cursor:pointer}
+.rd-filtros select:focus{outline:none;border-color:#6236d6}
+.rd-x{font:inherit;font-size:14px;font-weight:800;color:#6236d6;background:#efe7ff;border:0;border-radius:999px;padding:11px 18px;cursor:pointer}
+.rd-n{font-size:14px;font-weight:700;color:#5b5486;margin-top:10px}
+.rd-vacio{margin-top:24px;font-size:16px;color:#4a4373}
+@media (max-width:640px){.rd-filtros{gap:10px;padding:14px}.rd-filtros label{min-width:calc(50% - 5px)}.rd-filtros select{font-size:14px;padding:9px 8px}.rd-x{flex:1;min-width:calc(50% - 5px)}}
 .rd-btns.many::before{content:"Descargar:";flex-basis:100%;font-size:13px;font-weight:700;color:#5b5486}
 </style>
 </head>
@@ -1205,86 +1214,94 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
     <div class="wrap" id="descargas">
       <h2>Elige un <span class="accent">recurso</span></h2>
       <p class="gx-sub">Descárgalo, imprímelo o proyéctalo. ¿Buscas juegos para la pizarra? Están en <a href="../juegos/" style="color:#6236d6;font-weight:800">Juegos</a>.</p>
-      <h3 class="gx-cat">Navidad</h3>
+      <div class="rd-filtros" role="search" aria-label="Filtrar recursos">
+        <label><span>Etapa</span><select id="fE"><option value="">Todas</option><option value="infantil">Infantil</option><option value="primaria">Primaria</option><option value="eso">ESO</option><option value="bach">Bachillerato</option><option value="fp">FP</option></select></label>
+        <label><span>Asignatura</span><select id="fA"><option value="">Todas</option><option value="ingles">Inglés</option><option value="mates">Matemáticas</option><option value="todas">Cualquier asignatura</option></select></label>
+        <label><span>Tipo</span><select id="fT"><option value="">Todos</option><option value="juego">Juegos y dinámicas</option><option value="movimiento">Actividades de movimiento</option><option value="fichas">Fichas y tarjetas</option><option value="manualidad">Manualidades</option><option value="lectura">Cuentos</option><option value="manipulativo">Material manipulativo</option><option value="aula">Para el aula</option><option value="ia">Plantillas de IA</option></select></label>
+        <button type="button" id="fX" class="rd-x">Ver todo</button>
+      </div>
+      <p class="rd-n" id="fN" aria-live="polite"></p>
+      <div class="rd-sec"><h3 class="gx-cat">Navidad</h3>
       <div class="gx-grid">
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="infantil primaria" data-a="ingles" data-t="juego">
           <img src="../assets/banco/05_christmas_bingo/thumb.jpg" alt="Vista previa de Christmas Picture Bingo" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Infantil y Primaria</span><span class="gx-t">Christmas Picture Bingo</span><span class="gx-d">Bingo de Navidad en blanco y negro para colorear: cartones de 2, 4, 6 u 8 por folio, hoja del profe con 3 niveles y versión para la pizarra que canta las palabras.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/05_christmas_bingo/Christmas_Bingo_teacherandcoffee_.zip" download>Descargar (zip) <span class="arw">↓</span></a><a class="rd-l" href="../juegos/christmas-bingo/">Jugar en la pizarra</a></span></span>
         </div>
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="primaria eso" data-a="ingles" data-t="juego">
           <img src="../assets/banco/06_calendario_adviento/thumb.jpg" alt="Vista previa de Calendario de adviento de retos" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Calendario de adviento de retos</span><span class="gx-d">15 mini retos de speaking de 2 minutos, uno por día de clase hasta las vacaciones. Tres diseños en blanco y negro para colorear.</span><span class="rd-btns many"><a class="rd-l" href="../assets/banco/06_calendario_adviento/adviento_1_casillas_primaria.pdf" download>Casillas · Primaria</a><a class="rd-l" href="../assets/banco/06_calendario_adviento/adviento_1_casillas_eso.pdf" download>Casillas · ESO</a><a class="rd-l" href="../assets/banco/06_calendario_adviento/adviento_2_arbol_primaria.pdf" download>Árbol · Primaria</a><a class="rd-l" href="../assets/banco/06_calendario_adviento/adviento_2_arbol_eso.pdf" download>Árbol · ESO</a><a class="rd-l" href="../assets/banco/06_calendario_adviento/adviento_3_tarjetas_primaria.pdf" download>Tarjetas · Primaria</a><a class="rd-l" href="../assets/banco/06_calendario_adviento/adviento_3_tarjetas_eso.pdf" download>Tarjetas · ESO</a></span></span>
         </div>
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="primaria eso" data-a="ingles" data-t="manualidad">
           <img src="../assets/banco/07_dados_navidad_3d/thumb.jpg" alt="Vista previa de Dados de Navidad 3D" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Dados de Navidad 3D</span><span class="gx-d">Colorean, recortan y montan su dado, y después a hablar en inglés: Talking Dice, Story Dice y un dado en blanco.</span><span class="rd-btns many"><a class="rd-l" href="../assets/banco/07_dados_navidad_3d/dados_1_preguntas_primaria.pdf" download>Preguntas · Primaria</a><a class="rd-l" href="../assets/banco/07_dados_navidad_3d/dados_1_preguntas_eso.pdf" download>Preguntas · ESO</a><a class="rd-l" href="../assets/banco/07_dados_navidad_3d/dados_2_historias.pdf" download>Historias</a><a class="rd-l" href="../assets/banco/07_dados_navidad_3d/dados_3_en_blanco.pdf" download>En blanco</a></span></span>
         </div>
-      </div>
-      <h3 class="gx-cat">Para imprimir</h3>
+      </div></div>
+      <div class="rd-sec"><h3 class="gx-cat">Para imprimir</h3>
       <div class="gx-grid">
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="primaria eso" data-a="ingles" data-t="fichas">
           <img src="../assets/banco/29_grammar_keyring/thumb.jpg" alt="Vista previa de Grammar Keyring" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Grammar Keyring</span><span class="gx-d">54 fichas resumen de gramática inglesa para llevar en un llavero: to be, have got, plurales, this/that, posesivos y mucho más.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/29_grammar_keyring/Grammar_Keyring_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="primaria eso" data-a="ingles" data-t="fichas">
           <img src="../assets/banco/30_my_english_helper/thumb.jpg" alt="Vista previa de My English Helper" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">My English Helper</span><span class="gx-d">24 tarjetas en llavero con las frases para pedir ayuda y hablar en inglés en clase. Elige dónde quieres el agujero.</span><span class="rd-btns many"><a class="rd-l" href="../assets/banco/30_my_english_helper/My_English_Helper_Agujero_Izquierda.pdf" download>Agujero a la izquierda</a><a class="rd-l" href="../assets/banco/30_my_english_helper/My_English_Helper_Agujero_Centro.pdf" download>Agujero en el centro</a><a class="rd-l" href="../assets/banco/30_my_english_helper/My_English_Helper_Agujero_Derecha.pdf" download>Agujero a la derecha</a></span></span>
         </div>
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="primaria eso" data-a="ingles" data-t="juego">
           <img src="../assets/banco/31_verb_trio/thumb.jpg" alt="Vista previa de Verb Trio" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Verb Trio</span><span class="gx-d">El juego de cartas de los verbos irregulares: 60 verbos, 4 packs y 6 formas de jugar, con guía, solucionario y versión ahorro de tinta.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/31_verb_trio/Verb_Trio_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="eso" data-a="ingles" data-t="juego">
           <img src="../assets/banco/08_roll_speak_learn_past_simple/thumb.jpg" alt="Vista previa de Roll, Speak & Learn · Past Simple" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">ESO</span><span class="gx-t">Roll, Speak & Learn · Past Simple</span><span class="gx-d">Tablero de speaking con dado: cada casilla es una misión (TALK, ASK, FIX, NEGATIVE). Para proyectar, imprimir en color o fotocopiar.</span><span class="rd-btns many"><a class="rd-l" href="../assets/banco/08_roll_speak_learn_past_simple/04_past_simple_oscuro.pdf" download>Para proyectar</a><a class="rd-l" href="../assets/banco/08_roll_speak_learn_past_simple/04_past_simple_crema.pdf" download>Color</a><a class="rd-l" href="../assets/banco/08_roll_speak_learn_past_simple/04_past_simple_bn.pdf" download>Blanco y negro</a></span></span>
         </div>
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="primaria eso" data-a="ingles" data-t="movimiento">
           <img src="../assets/banco/10b_write_the_room_feelings_gratis/thumb.jpg" alt="Vista previa de Write the Room · Feelings" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Write the Room · Feelings</span><span class="gx-d">Actividad de movimiento: pistas por el aula, mensaje secreto, tarjetas en 3 niveles, ficha a color y en blanco y negro y hoja del profe.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/10b_write_the_room_feelings_gratis/Write_the_Room_Feelings_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="primaria" data-a="mates" data-t="manipulativo">
           <img src="../assets/banco/04_ascensor_mates/thumb.jpg" alt="Vista previa de Mi ascensor de mates" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Primaria</span><span class="gx-t">Mi ascensor de mates</span><span class="gx-d">Plantillas en A4 y a medio tamaño con números y signos recortables para trabajar la suma y la resta de forma manipulativa.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/04_ascensor_mates/Mi_ascensor_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
-      </div>
-      <h3 class="gx-cat">Halloween</h3>
+      </div></div>
+      <div class="rd-sec"><h3 class="gx-cat">Halloween</h3>
       <div class="gx-grid">
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="primaria" data-a="ingles" data-t="movimiento">
           <img src="../assets/banco/27_the_missing_spell/thumb.jpg" alt="Vista previa de The Missing Spell" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Primaria</span><span class="gx-t">The Missing Spell</span><span class="gx-d">Write the Room de Halloween: 10 adivinanzas repartidas por el aula esconden las letras del hechizo perdido. Tres niveles y final con baile.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/27_the_missing_spell/The_Missing_Spell_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="primaria" data-a="ingles" data-t="juego">
           <img src="../assets/banco/28_the_ophelia_file/thumb.jpg" alt="Vista previa de The Ophelia File" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">5.º y 6.º Primaria</span><span class="gx-t">The Ophelia File</span><span class="gx-d">Misterio cooperativo en inglés: cinco roles, tres sobres y un diario por recuperar. Guía docente, tablero y materiales en tres niveles.</span><span class="rd-btns many"><a class="rd-l" href="../assets/banco/28_the_ophelia_file/The_Ophelia_File_Nivel1_A1_teacherandcoffee_.zip" download>Nivel 1 · A1</a><a class="rd-l" href="../assets/banco/28_the_ophelia_file/The_Ophelia_File_Nivel2_A2_teacherandcoffee_.zip" download>Nivel 2 · A2</a><a class="rd-l" href="../assets/banco/28_the_ophelia_file/The_Ophelia_File_Nivel3_B1_teacherandcoffee_.zip" download>Nivel 3 · B1</a></span></span>
         </div>
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="primaria" data-a="ingles" data-t="lectura">
           <img src="../assets/banco/23_frank_halloween_key/thumb.jpg" alt="Vista previa de Frank and the Halloween Key" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Primaria</span><span class="gx-t">Frank and the Halloween Key</span><span class="gx-d">Un cuento ilustrado en inglés: la aventura de Frank y sus amigos para encontrar la llave de Halloween.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/23_frank_halloween_key/Frank_and_the_Halloween_Key_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="primaria" data-a="ingles todas" data-t="manualidad">
           <img src="../assets/banco/22_halloween_popup/thumb.jpg" alt="Vista previa de Tarjeta pop-up de Halloween" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Primaria</span><span class="gx-t">Tarjeta pop-up de Halloween</span><span class="gx-d">Manualidad 3D: recortan, pliegan y montan un castillo con sus personajes. Con guía visual para el docente y plantillas en A4.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/22_halloween_popup/Halloween_PopUp_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="infantil primaria" data-a="todas" data-t="manualidad">
           <img src="../assets/banco/26_mandalas_halloween/thumb.jpg" alt="Vista previa de Mandalas de Halloween" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Infantil y Primaria</span><span class="gx-t">Mandalas de Halloween</span><span class="gx-d">Cuadernillo de 18 mandalas de Halloween para colorear.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/26_mandalas_halloween/Mandalas_Halloween_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="infantil primaria" data-a="ingles" data-t="aula">
           <img src="../assets/banco/25_halloween_attendance_bus/thumb.jpg" alt="Vista previa de Halloween School Bus" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Infantil y Primaria</span><span class="gx-t">Halloween School Bus</span><span class="gx-d">Panel "Who's here today?" para pasar lista: un autobús de Halloween con 12 o 24 ventanas.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/25_halloween_attendance_bus/Halloween_Attendance_Bus_teacherandcoffee_.pdf" download>Descargar PDF <span class="arw">↓</span></a></span></span>
         </div>
-      </div>
-      <h3 class="gx-cat">Plantillas de IA para docentes</h3>
+      </div></div>
+      <div class="rd-sec"><h3 class="gx-cat">Plantillas de IA para docentes</h3>
       <div class="gx-grid">
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="infantil primaria eso bach fp" data-a="todas" data-t="ia">
           <img src="../assets/banco/01_infografias_ia/thumb.jpg" alt="Vista previa de Infografías con IA" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Todas las etapas</span><span class="gx-t">Infografías con IA</span><span class="gx-d">Plantilla para ChatGPT: la subes una vez y escribes /infografia asignatura, curso, tema para crear una infografía de una página para proyectar o colgar en el aula.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/01_infografias_ia/teacherandcoffee_infografia_ia.txt" download>Descargar plantilla <span class="arw">↓</span></a></span></span>
         </div>
-        <div class="gx-card rd">
+        <div class="gx-card rd" data-e="infantil primaria eso" data-a="todas" data-t="ia">
           <img src="../assets/banco/02_juegos_con_comandos_ia/thumb.jpg" alt="Vista previa de Juegos de clase con IA" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">Infantil, Primaria y ESO</span><span class="gx-t">Juegos de clase con IA</span><span class="gx-d">Una plantilla con 5 comandos (/tablero, /quienesquien, /tabu, /domino, /bingo) para crear juegos de cualquier tema listos para imprimir.</span><span class="rd-btns"><a class="gx-btn" href="../assets/banco/02_juegos_con_comandos_ia/teacherandcoffee_juegos_ia.txt" download>Descargar plantilla <span class="arw">↓</span></a></span></span>
         </div>
-      </div>
+      </div></div>
+      <p class="rd-vacio" id="f0" hidden>No hay recursos con esa combinación todavía. Prueba con otro filtro.</p>
       <p class="gx-tip"><b>Plantillas de IA:</b> se suben una vez a ChatGPT y luego se usan con un comando corto. Revisa siempre lo que genera la IA antes de llevarlo a clase y no introduzcas datos personales del alumnado.</p>
     </div>
   </section>
@@ -1349,5 +1366,23 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
     a.addEventListener('click', function(){ if(window.tcSetStage) window.tcSetStage(a.getAttribute('data-stage-link')); });
   });
 
+})();
+</script>
+<script>
+(function(){
+  var E=document.getElementById('fE'),A=document.getElementById('fA'),T=document.getElementById('fT'),N=document.getElementById('fN'),Z=document.getElementById('f0');
+  function has(list,v){return !v||(' '+list+' ').indexOf(' '+v+' ')!==-1;}
+  function run(){
+    var cards=document.querySelectorAll('.rd'),n=0,i,c,ok;
+    for(i=0;i<cards.length;i++){c=cards[i];
+      ok=has(c.getAttribute('data-e'),E.value)&&(has(c.getAttribute('data-a'),A.value)||(A.value&&A.value!=='todas'&&has(c.getAttribute('data-a'),'todas')))&&has(c.getAttribute('data-t'),T.value);
+      c.style.display=ok?'':'none';if(ok)n++;}
+    var secs=document.querySelectorAll('.rd-sec');
+    for(i=0;i<secs.length;i++){var v=0,cs=secs[i].querySelectorAll('.rd');for(var j=0;j<cs.length;j++)if(cs[j].style.display!=='none')v++;secs[i].style.display=v?'':'none';}
+    N.textContent=n+(n===1?' recurso':' recursos');Z.hidden=n>0;
+  }
+  E.onchange=A.onchange=T.onchange=run;
+  document.getElementById('fX').onclick=function(){E.value=A.value=T.value='';run();};
+  run();
 })();
 </script>

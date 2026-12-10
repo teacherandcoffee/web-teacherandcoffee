@@ -56,17 +56,36 @@ G=[('Navidad',[
   [('Descargar plantilla',A+'01_infografias_ia/teacherandcoffee_infografia_ia.txt')]),
  ('02_juegos_con_comandos_ia','Juegos de clase con IA','Infantil, Primaria y ESO','Una plantilla con 5 comandos (/tablero, /quienesquien, /tabu, /domino, /bingo) para crear juegos de cualquier tema listos para imprimir.',
   [('Descargar plantilla',A+'02_juegos_con_comandos_ia/teacherandcoffee_juegos_ia.txt')])])]
+# Filtros: (etapas, asignatura, tipo)
+META={'05_christmas_bingo':('infantil primaria','ingles','juego'),
+'06_calendario_adviento':('primaria eso','ingles','juego'),
+'07_dados_navidad_3d':('primaria eso','ingles','manualidad'),
+'29_grammar_keyring':('primaria eso','ingles','fichas'),
+'30_my_english_helper':('primaria eso','ingles','fichas'),
+'31_verb_trio':('primaria eso','ingles','juego'),
+'08_roll_speak_learn_past_simple':('eso','ingles','juego'),
+'10b_write_the_room_feelings_gratis':('primaria eso','ingles','movimiento'),
+'04_ascensor_mates':('primaria','mates','manipulativo'),
+'27_the_missing_spell':('primaria','ingles','movimiento'),
+'28_the_ophelia_file':('primaria','ingles','juego'),
+'23_frank_halloween_key':('primaria','ingles','lectura'),
+'22_halloween_popup':('primaria','ingles todas','manualidad'),
+'26_mandalas_halloween':('infantil primaria','todas','manualidad'),
+'25_halloween_attendance_bus':('infantil primaria','ingles','aula'),
+'01_infografias_ia':('infantil primaria eso bach fp','todas','ia'),
+'02_juegos_con_comandos_ia':('infantil primaria eso','todas','ia')}
 def card(i,t,lvl,d,links):
+    e,a,ty=META[i]
     first=links[0][1]; many=len(links)>2
     btns=''.join(f'<a class="{"gx-btn" if k==0 and not many else "rd-l"}" href="{u}"{" target=\"_blank\" rel=\"noopener\"" if u.startswith("http") else (" download" if not u.endswith("/") else "")}>{lab}{" <span class=\"arw\">↓</span>" if k==0 and not many and not u.endswith("/") else ""}</a>' for k,(lab,u) in enumerate(links))
-    return f'''        <div class="gx-card rd">
+    return f'''        <div class="gx-card rd" data-e="{e}" data-a="{a}" data-t="{ty}">
           <img src="{A}{i}/thumb.jpg" alt="Vista previa de {t}" width="640" height="480" loading="lazy">
           <span class="gx-info"><span class="gx-lvl">{lvl}</span><span class="gx-t">{t}</span><span class="gx-d">{d}</span><span class="rd-btns{" many" if many else ""}">{btns}</span></span>
         </div>
 '''
 sections=''
 for name,items in G:
-    sections+=f'      <h3 class="gx-cat">{name}</h3>\n      <div class="gx-grid">\n'+''.join(card(*x) for x in items)+'      </div>\n'
+    sections+=f'      <div class="rd-sec"><h3 class="gx-cat">{name}</h3>\n      <div class="gx-grid">\n'+''.join(card(*x) for x in items)+'      </div></div>\n'
 CSS='''<style>
 .rd img{aspect-ratio:4/3;object-fit:cover}
 .rd-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -74,6 +93,15 @@ CSS='''<style>
 .rd-btns .gx-btn:hover{background:#2a1f6e}
 .rd-l{display:inline-flex;align-items:center;font-size:14px;font-weight:800;color:#6236d6;background:#efe7ff;padding:8px 14px;border-radius:999px;text-decoration:none;transition:background .2s}
 .rd-l:hover{background:#e0d3ff}
+.rd-filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:26px 0 6px;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 20px 40px -30px rgba(42,31,110,.45)}
+.rd-filtros label{display:flex;flex-direction:column;gap:5px;flex:1;min-width:170px}
+.rd-filtros span{font-size:13px;font-weight:800;color:#5b5486}
+.rd-filtros select{font:inherit;font-size:15px;font-weight:700;color:#2a1f6e;background:#f6f3ff;border:2px solid #e4def5;border-radius:12px;padding:10px 12px;cursor:pointer}
+.rd-filtros select:focus{outline:none;border-color:#6236d6}
+.rd-x{font:inherit;font-size:14px;font-weight:800;color:#6236d6;background:#efe7ff;border:0;border-radius:999px;padding:11px 18px;cursor:pointer}
+.rd-n{font-size:14px;font-weight:700;color:#5b5486;margin-top:10px}
+.rd-vacio{margin-top:24px;font-size:16px;color:#4a4373}
+@media (max-width:640px){.rd-filtros{gap:10px;padding:14px}.rd-filtros label{min-width:calc(50% - 5px)}.rd-filtros select{font-size:14px;padding:9px 8px}.rd-x{flex:1;min-width:calc(50% - 5px)}}
 .rd-btns.many::before{content:"Descargar:";flex-basis:100%;font-size:13px;font-weight:700;color:#5b5486}
 </style>
 '''
@@ -105,13 +133,40 @@ main=f'''<main id="inicio">
     <div class="wrap" id="descargas">
       <h2>Elige un <span class="accent">recurso</span></h2>
       <p class="gx-sub">Descárgalo, imprímelo o proyéctalo. ¿Buscas juegos para la pizarra? Están en <a href="../juegos/" style="color:#6236d6;font-weight:800">Juegos</a>.</p>
-{sections}      <p class="gx-tip"><b>Plantillas de IA:</b> se suben una vez a ChatGPT y luego se usan con un comando corto. Revisa siempre lo que genera la IA antes de llevarlo a clase y no introduzcas datos personales del alumnado.</p>
+      <div class="rd-filtros" role="search" aria-label="Filtrar recursos">
+        <label><span>Etapa</span><select id="fE"><option value="">Todas</option><option value="infantil">Infantil</option><option value="primaria">Primaria</option><option value="eso">ESO</option><option value="bach">Bachillerato</option><option value="fp">FP</option></select></label>
+        <label><span>Asignatura</span><select id="fA"><option value="">Todas</option><option value="ingles">Inglés</option><option value="mates">Matemáticas</option><option value="todas">Cualquier asignatura</option></select></label>
+        <label><span>Tipo</span><select id="fT"><option value="">Todos</option><option value="juego">Juegos y dinámicas</option><option value="movimiento">Actividades de movimiento</option><option value="fichas">Fichas y tarjetas</option><option value="manualidad">Manualidades</option><option value="lectura">Cuentos</option><option value="manipulativo">Material manipulativo</option><option value="aula">Para el aula</option><option value="ia">Plantillas de IA</option></select></label>
+        <button type="button" id="fX" class="rd-x">Ver todo</button>
+      </div>
+      <p class="rd-n" id="fN" aria-live="polite"></p>
+{sections}      <p class="rd-vacio" id="f0" hidden>No hay recursos con esa combinación todavía. Prueba con otro filtro.</p>
+      <p class="gx-tip"><b>Plantillas de IA:</b> se suben una vez a ChatGPT y luego se usan con un comando corto. Revisa siempre lo que genera la IA antes de llevarlo a clase y no introduzcas datos personales del alumnado.</p>
     </div>
   </section>
 
 {contact}</main>
 '''
-out=head+gcss+CSS+'</head>\n<body>\n\n'+hdr+'\n\n'+main+'\n'+foot+'\n\n'+scr
+JS='''<script>
+(function(){
+  var E=document.getElementById('fE'),A=document.getElementById('fA'),T=document.getElementById('fT'),N=document.getElementById('fN'),Z=document.getElementById('f0');
+  function has(list,v){return !v||(' '+list+' ').indexOf(' '+v+' ')!==-1;}
+  function run(){
+    var cards=document.querySelectorAll('.rd'),n=0,i,c,ok;
+    for(i=0;i<cards.length;i++){c=cards[i];
+      ok=has(c.getAttribute('data-e'),E.value)&&(has(c.getAttribute('data-a'),A.value)||(A.value&&A.value!=='todas'&&has(c.getAttribute('data-a'),'todas')))&&has(c.getAttribute('data-t'),T.value);
+      c.style.display=ok?'':'none';if(ok)n++;}
+    var secs=document.querySelectorAll('.rd-sec');
+    for(i=0;i<secs.length;i++){var v=0,cs=secs[i].querySelectorAll('.rd');for(var j=0;j<cs.length;j++)if(cs[j].style.display!=='none')v++;secs[i].style.display=v?'':'none';}
+    N.textContent=n+(n===1?' recurso':' recursos');Z.hidden=n>0;
+  }
+  E.onchange=A.onchange=T.onchange=run;
+  document.getElementById('fX').onclick=function(){E.value=A.value=T.value='';run();};
+  run();
+})();
+</script>
+'''
+out=head+gcss+CSS+'</head>\n<body>\n\n'+hdr+'\n\n'+main+'\n'+foot+'\n\n'+scr+JS
 os.makedirs(os.path.join(ROOT,'recursos'),exist_ok=True)
 open(os.path.join(ROOT,'recursos','index.html'),'w',encoding='utf-8').write(out)
 print('ok',len(out))
