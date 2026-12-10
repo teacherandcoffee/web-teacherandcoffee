@@ -20,21 +20,21 @@ A='../assets/banco/'
 # (id, título, nivel, descripción, archivo, enlace extra)
 R=[
  ('05_christmas_bingo','Christmas Picture Bingo','Infantil y Primaria','Bingo de Navidad en blanco y negro para colorear: cartones de 2, 4, 6 u 8 por folio, hoja del profe con 3 niveles y versión para la pizarra que canta las palabras.','05_christmas_bingo/Christmas_Bingo_teacherandcoffee_.zip',('Jugar en la pizarra','../juegos/christmas-bingo/')),
- ('06_calendario_adviento','Calendario de adviento de retos','Primaria y ESO','15 mini retos de speaking de 2 minutos, uno por día de clase hasta las vacaciones. Tres diseños en blanco y negro para colorear, en versión Primaria y ESO.','06_calendario_adviento/Calendario_de_adviento_teacherandcoffee_.zip',None),
- ('07_dados_navidad_3d','Dados de Navidad 3D','Primaria y ESO','Colorean, recortan y montan su dado, y después a hablar en inglés: Talking Dice, Story Dice y un dado en blanco.','07_dados_navidad_3d/Dados_de_Navidad_3D_teacherandcoffee_.zip',None),
+ ('31_verb_trio','Verb Trio','Primaria y ESO','El juego de cartas de los verbos irregulares: 60 verbos, 4 packs y 6 formas de jugar, con guía, solucionario y versión ahorro de tinta.','31_verb_trio/Verb_Trio_teacherandcoffee_.pdf',None),
+ ('04_ascensor_mates','Mi ascensor de mates','Primaria','Plantillas en A4 y a medio tamaño con números y signos recortables para trabajar la suma y la resta de forma manipulativa.','04_ascensor_mates/Mi_ascensor_teacherandcoffee_.pdf',None),
+ ('28_the_ophelia_file','The Ophelia File','5.º y 6.º Primaria','Misterio cooperativo en inglés: cinco roles, tres sobres y un diario por recuperar. En 3 niveles: A1, A2 y B1.','28_the_ophelia_file/The_Ophelia_File_3_niveles_teacherandcoffee_.zip',None),
+ ('27_the_missing_spell','The Missing Spell','Primaria','Write the Room de Halloween: 10 adivinanzas repartidas por el aula esconden las letras del hechizo perdido. Tres niveles y final con baile.','27_the_missing_spell/The_Missing_Spell_teacherandcoffee_.pdf',None),
+ ('23_frank_halloween_key','Frank and the Halloween Key','Primaria','Un cuento ilustrado en inglés: la aventura de Frank y sus amigos para encontrar la llave de Halloween.','23_frank_halloween_key/Frank_and_the_Halloween_Key_teacherandcoffee_.pdf',None),
  ('29_grammar_keyring','Grammar Keyring','Primaria y ESO','54 fichas resumen de gramática inglesa para llevar en un llavero: to be, have got, plurales, this/that, posesivos y mucho más.','29_grammar_keyring/Grammar_Keyring_teacherandcoffee_.pdf',None),
  ('30_my_english_helper','My English Helper','Primaria y ESO','24 tarjetas en llavero con las frases para pedir ayuda y hablar en inglés en clase.','30_my_english_helper/My_English_Helper_teacherandcoffee_.zip',None),
- ('31_verb_trio','Verb Trio','Primaria y ESO','El juego de cartas de los verbos irregulares: 60 verbos, 4 packs y 6 formas de jugar, con guía, solucionario y versión ahorro de tinta.','31_verb_trio/Verb_Trio_teacherandcoffee_.pdf',None),
  ('10b_write_the_room_feelings_gratis','Write the Room · Feelings','Primaria y ESO','Actividad de movimiento: pistas por el aula, mensaje secreto, tarjetas en 3 niveles, ficha a color y en blanco y negro y hoja del profe.','10b_write_the_room_feelings_gratis/Write_the_Room_Feelings_teacherandcoffee_.pdf',None),
- ('04_ascensor_mates','Mi ascensor de mates','Primaria','Plantillas en A4 y a medio tamaño con números y signos recortables para trabajar la suma y la resta de forma manipulativa.','04_ascensor_mates/Mi_ascensor_teacherandcoffee_.pdf',None),
- ('27_the_missing_spell','The Missing Spell','Primaria','Write the Room de Halloween: 10 adivinanzas repartidas por el aula esconden las letras del hechizo perdido. Tres niveles y final con baile.','27_the_missing_spell/The_Missing_Spell_teacherandcoffee_.pdf',None),
- ('28_the_ophelia_file','The Ophelia File','5.º y 6.º Primaria','Misterio cooperativo en inglés: cinco roles, tres sobres y un diario por recuperar. En 3 niveles: A1, A2 y B1.','28_the_ophelia_file/The_Ophelia_File_3_niveles_teacherandcoffee_.zip',None),
- ('23_frank_halloween_key','Frank and the Halloween Key','Primaria','Un cuento ilustrado en inglés: la aventura de Frank y sus amigos para encontrar la llave de Halloween.','23_frank_halloween_key/Frank_and_the_Halloween_Key_teacherandcoffee_.pdf',None),
  ('22_halloween_popup','Tarjeta pop-up de Halloween','Primaria','Manualidad 3D: recortan, pliegan y montan un castillo con sus personajes. Con guía visual para el docente y plantillas en A4.','22_halloween_popup/Halloween_PopUp_teacherandcoffee_.pdf',None),
- ('26_mandalas_halloween','Mandalas de Halloween','Infantil y Primaria','Cuadernillo de 18 mandalas de Halloween para colorear.','26_mandalas_halloween/Mandalas_Halloween_teacherandcoffee_.pdf',None),
  ('25_halloween_attendance_bus','Halloween School Bus','Infantil y Primaria','Panel "Who\'s here today?" para pasar lista: un autobús de Halloween con 12 o 24 ventanas.','25_halloween_attendance_bus/Halloween_Attendance_Bus_teacherandcoffee_.pdf',None),
+ ('26_mandalas_halloween','Mandalas de Halloween','Infantil y Primaria','Cuadernillo de 18 mandalas de Halloween para colorear.','26_mandalas_halloween/Mandalas_Halloween_teacherandcoffee_.pdf',None),
  ('01_infografias_ia','Infografías con IA','Todas las etapas','Plantilla para ChatGPT: la subes una vez y escribes /infografia asignatura, curso, tema para crear una infografía de una página.','01_infografias_ia/teacherandcoffee_infografia_ia.txt',None),
- ('02_juegos_con_comandos_ia','Juegos de clase con IA','Infantil, Primaria y ESO','Una plantilla con 5 comandos (/tablero, /quienesquien, /tabu, /domino, /bingo) para crear juegos de cualquier tema listos para imprimir.','02_juegos_con_comandos_ia/teacherandcoffee_juegos_ia.txt',None)]
+ ('02_juegos_con_comandos_ia','Juegos de clase con IA','Infantil, Primaria y ESO','Una plantilla con 5 comandos (/tablero, /quienesquien, /tabu, /domino, /bingo) para crear juegos de cualquier tema listos para imprimir.','02_juegos_con_comandos_ia/teacherandcoffee_juegos_ia.txt',None),
+ ('06_calendario_adviento','Calendario de adviento de retos','Primaria y ESO','15 mini retos de speaking de 2 minutos, uno por día de clase hasta las vacaciones. Tres diseños en blanco y negro para colorear, en versión Primaria y ESO.','06_calendario_adviento/Calendario_de_adviento_teacherandcoffee_.zip',None),
+ ('07_dados_navidad_3d','Dados de Navidad 3D','Primaria y ESO','Colorean, recortan y montan su dado, y después a hablar en inglés: Talking Dice, Story Dice y un dado en blanco.','07_dados_navidad_3d/Dados_de_Navidad_3D_teacherandcoffee_.zip',None)]
 # Filtros: (etapas, asignatura, tipo)  ·  asignatura "todas" = sirve para cualquiera
 META={'05_christmas_bingo':('infantil primaria','ingles','juego'),
 '06_calendario_adviento':('primaria eso','ingles','juego'),
@@ -72,6 +72,7 @@ CSS='''<style>
 .rg-t{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rg-t::-webkit-scrollbar{display:none}
 .rd .rg-t img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;padding:12px 14px 28px;box-sizing:border-box;scroll-snap-align:center;filter:drop-shadow(0 14px 18px rgba(20,8,60,.38))}
+.rd .rg-t img:first-child{padding:0;object-fit:cover;filter:none}
 .rg-b{position:absolute;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#2a1f6e;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 14px -6px rgba(0,0,0,.4);z-index:2}
 .rg-b.prev{left:8px}.rg-b.next{right:8px}
 .rg-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;z-index:2}
@@ -105,7 +106,7 @@ main=f'''<main id="inicio">
       </div>
       <div class="hx-me" aria-hidden="false">
         {hero_photo}
-        <img class="hx-photo" src="../assets/jose.png" alt="José, de Teacher &amp; Coffee" width="580" height="1000">
+        <img class="hx-photo" src="../assets/jose-recursos.png" alt="José, de Teacher &amp; Coffee" width="554" height="1000">
       </div>
     </div>
   </section>
