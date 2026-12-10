@@ -1112,6 +1112,23 @@ footer .ft-legal a{font-weight:600;color:var(--muted)}
 @media (max-width:700px){footer .ft{grid-template-columns:1fr;justify-items:center;text-align:center;gap:12px}footer .ft-c{text-align:center;order:3}footer .ft-legal{order:2;gap:6px 14px}}
 .rx-feat.rx-2{margin-top:22px}
 .rx-pics img{object-fit:cover}
+
+/* ===== 10 dic: formación en móvil + correo ===== */
+.fc p,.fc h3{text-wrap:pretty}
+@media (max-width:640px){.fgrid{grid-template-columns:1fr!important}.fc{padding:14px 16px!important}.fc h3{font-size:16.5px!important}.fc p{font-size:14px!important;line-height:1.5}}
+.cbtns{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.cbtns .cbtn{justify-content:center}
+.cmail{font-size:15px}
+@media (max-width:640px){.cmail{font-size:13.5px}}
+
+/* ===== 10 dic: móvil, botón del hero sobre la foto ===== */
+@media (max-width:640px){
+  .hx-copy{display:contents}
+  .hx-card h1{order:1}.hx-lede{order:2}.hx-me{order:3;margin-top:4px}
+  .hx-ctas{order:4;position:relative;z-index:4;margin-top:-86px!important}
+  .hx-sub{order:5;margin-top:18px!important}
+  .hx-card{padding-bottom:26px!important}
+}
 </style>
 <style>
 /* ===== Página de juegos ===== */
@@ -1301,7 +1318,8 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
           <h2>Hablemos</h2>
           <p>Formaciones para tu centro, colaboraciones, propuestas o dudas sobre los recursos. Te respondo personalmente.</p>
         </div>
-        <a class="cbtn" href="https://www.instagram.com/teacherandcoffee_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Escríbeme en Instagram</a>
+        <div class="cbtns"><a class="cbtn cmail" href="mailto:infoteacherandcoffee@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>infoteacherandcoffee@gmail.com</a>
+        <a class="cbtn" href="https://www.instagram.com/teacherandcoffee_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Escríbeme en Instagram</a></div>
       </div>
     </div>
   </section>
