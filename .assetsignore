@@ -1,3 +1,7 @@
+.git
+.gitignore
 _herramientas
 LEEME.md
 .assetsignore
+wrangler.jsonc
+node_modules
