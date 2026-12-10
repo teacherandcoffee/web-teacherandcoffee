@@ -15,7 +15,7 @@ contact=home[home.index('  <!-- CONTACTO -->'):home.index('</main>')]
 contact=contact.replace('href="#','href="../#')
 scr=home[home.index('<script>',home.index('</footer>')):]
 scr=scr[:scr.index("  if(document.getElementById('hero-screen')){")]+'})();\n</script>\n'
-hero_photo=home[home.index('<svg class="hx-blob"'):home.index('</svg>',home.index('<svg class="hx-blob"'))+6]
+hero_photo=home[home.index('<svg class="hx-blob"'):home.index('<img class="hx-photo"')].rstrip()
 
 G=[('Vocabulario',[
  ('word-clash','Word Clash','Primaria y ESO','Combate de criaturas en inglés: acierta las palabras y gana el duelo.'),
@@ -68,7 +68,7 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
 .gx-tip{margin-top:36px;background:#fff;border-radius:20px;padding:20px 24px;font-size:16px;line-height:1.55;color:#3b3466;border-left:6px solid #b04fc4}
 .gx-tip b{color:#6236d6}
 @media (max-width:1000px){.gx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.gx-grid{grid-template-columns:minmax(0,1fr)}#juegos{padding-top:44px}}
+@media (max-width:640px){.gx-grid{grid-template-columns:minmax(0,1fr)}#juegos{padding-top:44px}.hx-meta{flex-wrap:wrap!important;row-gap:6px!important}}\n.hx-me .hx-ig{top:1%!important;right:0!important}
 </style>
 '''
 main=f'''<main id="inicio">
@@ -82,7 +82,7 @@ main=f'''<main id="inicio">
         </div>
         <div class="hx-sub in in4">
           <ul class="hx-meta">
-            <li>🎮 10 juegos</li>
+            <li>✨ Vocabulario y gramática</li>
             <li>📚 Primaria y Secundaria</li>
             <li>🖥️ Pizarra, ordenador y móvil</li>
           </ul>
@@ -90,7 +90,7 @@ main=f'''<main id="inicio">
       </div>
       <div class="hx-me" aria-hidden="false">
         {hero_photo}
-        <img class="hx-photo gx-photo" src="../assets/jose.png" alt="José, de Teacher &amp; Coffee" width="580" height="1000">
+        <img class="hx-photo gx-photo" src="../assets/jose-sorpresa.png" alt="José, de Teacher &amp; Coffee" width="875" height="1000">
         <span class="stk stk-nice" aria-hidden="true">¡Funciona<br>en clase!</span>
       </div>
     </div>
