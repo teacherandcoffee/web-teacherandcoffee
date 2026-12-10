@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Grammar Arena · Futures</title>
+<link href="/fonts/f1.css" rel="stylesheet">
+<style>
+:root{
+  --bg1:#1b1446; --bg2:#2d1b69;
+  --blue:#2f8cff; --blue-d:#1559c4; --red:#ff4b5c; --red-d:#c21f33;
+  --yellow:#ffd23f; --yellow-d:#e0a800; --green:#2fd27a; --green-d:#16994f;
+  --white:#ffffff; --ink:#1b1446; --card:#ffffff; --muted:#8c86b8;
+  --font:'Fredoka','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:var(--font);color:var(--white);
+  background:radial-gradient(circle at 20% 10%,#3b2a8f 0,transparent 45%),
+             radial-gradient(circle at 85% 90%,#4a1e7a 0,transparent 45%),
+             linear-gradient(160deg,var(--bg1),var(--bg2));
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;
+}
+body::before{ /* subtle dotted pattern */
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.10;
+  background-image:radial-gradient(#fff 1.2px,transparent 1.2px);background-size:26px 26px;
+}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+.screen{position:fixed;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+
+/* ---------- 3D game buttons ---------- */
+.btn{
+  --c:var(--yellow);--d:var(--yellow-d);
+  background:var(--c);color:var(--ink);font-weight:700;border-radius:18px;
+  box-shadow:0 6px 0 var(--d),0 10px 18px rgba(0,0,0,.35);
+  padding:.55em 1.2em;transition:transform .06s,box-shadow .06s;letter-spacing:.02em;
+}
+.btn:active,.btn.pressed{transform:translateY(5px);box-shadow:0 1px 0 var(--d),0 3px 8px rgba(0,0,0,.3)}
+.btn.blue{--c:var(--blue);--d:var(--blue-d);color:#fff}
+.btn.red{--c:var(--red);--d:var(--red-d);color:#fff}
+.btn.green{--c:var(--green);--d:var(--green-d);color:#fff}
+.btn.ghost{--c:rgba(255,255,255,.14);--d:rgba(0,0,0,.35);color:#fff}
+
+/* ---------- START ---------- */
+#start{align-items:center;justify-content:center;gap:3vh;padding:16px;overflow:auto}
+.logo{text-align:center;line-height:.9}
+.logo .t1{font-size:min(12vw,13vh);font-weight:700;letter-spacing:.02em;
+  color:var(--yellow);text-shadow:0 6px 0 #c76b00,0 12px 24px rgba(0,0,0,.45);transform:rotate(-2deg);display:inline-block}
+.logo .t2{display:inline-block;margin-top:1.6vh;font-size:min(5vw,5vh);font-weight:700;
+  background:#fff;color:var(--ink);padding:.15em .7em;border-radius:999px;transform:rotate(1.5deg);
+  box-shadow:0 5px 0 #b9b2e6}
+.modes{display:flex;gap:3vw;flex-wrap:wrap;justify-content:center}
+.mode{width:40vw;padding:2.4vh 14px;border-radius:24px;text-align:center}
+.mode .ic{font-size:7vh;display:block;line-height:1.1}
+.mode .nm{font-size:4.2vh;display:block}
+.mode .ds{font-size:2.2vh;font-weight:500;opacity:.9;display:block;margin-top:.2em}
+.mode.sel{outline:5px solid #fff;outline-offset:4px}
+.opts{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;align-items:center;max-width:980px}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.grp .lb{font-size:2.4vh;color:#cfc9ff;font-weight:600}
+.chip{font-size:2.4vh;padding:.35em .8em;border-radius:999px;background:rgba(255,255,255,.12);
+  color:#fff;font-weight:600;border:2px solid rgba(255,255,255,.25)}
+.chip.on{background:#fff;color:var(--ink);border-color:#fff}
+#go{font-size:5.5vh;padding:.3em 1.6em;border-radius:24px}
+.credit{position:fixed;bottom:8px;right:14px;font-size:13px;opacity:.55;font-weight:500;pointer-events:none}
+
+/* ---------- GAME ---------- */
+#game{padding:0}
+.topbar{display:flex;align-items:center;gap:10px;padding:1.2vh 12px;flex:0 0 auto;position:relative;z-index:5}
+.topbar .sp{flex:1}
+.tb{font-size:2.6vh;padding:.35em .7em;border-radius:14px}
+.score{display:flex;align-items:center;gap:8px;font-weight:700;font-size:4.4vh;
+  padding:.05em .55em;border-radius:16px;min-width:3.2em;justify-content:center;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.score.b{background:var(--blue)} .score.r{background:var(--red)} .score.c{background:var(--green)}
+.score small{font-size:.45em;opacity:.9;font-weight:600}
+.roundinfo{text-align:center;font-weight:700;font-size:2.8vh;line-height:1.1}
+.roundinfo .gm{display:block;color:var(--yellow);font-size:1.15em}
+.timer{position:relative;height:1.4vh;margin:0 12px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;flex:0 0 auto}
+.timer i{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,var(--green),var(--yellow));border-radius:99px;transform-origin:left;}
+.timer.low i{background:var(--red)}
+.arena{flex:1;display:grid;gap:0;min-height:0;position:relative;padding:1.4vh}
+.arena.duel{grid-template-columns:1fr 1fr;gap:1.6vw}
+.arena.class{grid-template-columns:1fr;padding-left:max(12px,8vw);padding-right:max(12px,8vw)}
+.vs{position:absolute;left:50%;bottom:max(6px,1.6vh);transform:translateX(-50%) rotate(-8deg);z-index:3;
+  font-size:min(5vw,7vh);font-weight:700;color:var(--yellow);text-shadow:0 4px 0 #c76b00,0 0 20px rgba(0,0,0,.6);pointer-events:none}
+.arena.class .vs{display:none}
+
+.panel{position:relative;border-radius:26px;padding:2.2vh 2.2vw;display:flex;flex-direction:column;
+  gap:1.8vh;min-height:0;overflow:hidden;--u:.47vw;--k:1}
+.arena.class .panel{--u:.84vw}
+.panel.B{background:linear-gradient(170deg,#2a6fe0,#1747a8);box-shadow:inset 0 0 0 4px rgba(255,255,255,.18),0 10px 0 #0e2f75}
+.panel.R{background:linear-gradient(170deg,#ef3b55,#b51a35);box-shadow:inset 0 0 0 4px rgba(255,255,255,.18),0 10px 0 #7a0f22}
+.panel.C{background:linear-gradient(170deg,#6a4be0,#4528ad);box-shadow:inset 0 0 0 4px rgba(255,255,255,.18),0 10px 0 #2b1773}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.team{font-weight:700;font-size:min(calc(var(--u) * 5.5),3.8vh);letter-spacing:.04em;text-transform:uppercase}
+.tag{font-weight:700;font-size:min(calc(var(--u) * 4.8),3.4vh);padding:.15em .7em;border-radius:999px;background:#fff;color:var(--ink);white-space:nowrap}
+.tag.neg{background:#ffe0e4;color:#b51a35} .tag.pos{background:#d9ffe9;color:#0f7a3d}
+.tag.que{background:#fff2c2;color:#8a5a00} .tag.sho{background:#e6defe;color:#4528ad}
+.prompt{background:#fff;color:var(--ink);border-radius:20px;padding:1.6vh calc(var(--u) * 3);
+  font-weight:600;text-align:center;font-size:calc(var(--k) * min(calc(var(--u) * 9),8.5vh));line-height:1.15;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.prompt .ctx{display:block;color:var(--muted);font-size:.72em;margin-bottom:.15em}
+.prompt .gap{display:inline-block;min-width:2.6em;border-bottom:.12em solid var(--ink);margin:0 .1em;height:.9em;vertical-align:baseline}
+.prompt .arrow{display:block;font-size:.75em;color:#6a4be0;margin-top:.1em}
+.answers{flex:1;display:flex;flex-direction:column;gap:2.2vh;justify-content:center;min-height:0}
+.ans{font-size:calc(var(--k) * min(calc(var(--u) * 10),9.5vh));padding:.3em .5em;border-radius:20px;width:100%;line-height:1.15}
+.ans.ok{--c:var(--green);--d:var(--green-d);color:#fff}
+.ans.bad{--c:#5d5d7a;--d:#3a3a52;color:#fff;animation:shake .4s}
+.words{display:flex;flex-wrap:wrap;gap:1.4vh calc(var(--u) * 1.6);justify-content:center;align-content:center;flex:1}
+.word{font-size:calc(var(--k) * min(calc(var(--u) * 11),10vh));padding:.25em .5em;border-radius:16px}
+.word.ok{--c:var(--green);--d:var(--green-d);color:#fff}
+.word.bad{--c:#5d5d7a;--d:#3a3a52;color:#fff;animation:shake .4s}
+.built{min-height:1.6em;background:rgba(0,0,0,.22);border-radius:18px;padding:.25em .4em;display:flex;flex-wrap:wrap;
+  gap:.25em;justify-content:center;align-items:center;font-size:calc(var(--k) * min(calc(var(--u) * 9),8vh));font-weight:700}
+.prompt.small{font-size:calc(var(--k) * min(calc(var(--u) * 6.5),6vh))}
+.endsw{text-align:center;font-weight:700;font-size:min(calc(var(--u) * 5),3.6vh);opacity:.85}
+.built.measure span{visibility:hidden}
+.built span{background:#fff;color:var(--ink);border-radius:12px;padding:.05em .35em;animation:pop .25s}
+.built .ph{color:rgba(255,255,255,.55);font-weight:600;font-size:.7em;background:none;animation:none}
+.word.used{visibility:hidden}
+.btn.tried{--c:#5d5d7a;--d:#3a3a52;color:#fff;opacity:.55;text-decoration:line-through}
+.lock{position:absolute;inset:0;background:rgba(15,10,40,.62);display:none;align-items:center;justify-content:center;
+  flex-direction:column;z-index:4;border-radius:26px;backdrop-filter:blur(2px)}
+.lock.on{display:flex}
+.lock b{font-size:min(calc(var(--u) * 16),14vh);line-height:1}
+.lock span{font-size:min(calc(var(--u) * 5),3.6vh);font-weight:700;color:#cfe4ff}
+.panel.win{animation:winpulse .6s}
+
+/* ---------- OVERLAYS ---------- */
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:20;padding:16px;
+  background:rgba(12,8,35,.55);backdrop-filter:blur(3px)}
+.ov.on{display:flex}
+.splash .big{font-size:min(14vw,16vh);font-weight:700;color:var(--yellow);text-shadow:0 8px 0 #c76b00,0 16px 30px rgba(0,0,0,.5);
+  text-align:center;line-height:1;animation:zoom .45s cubic-bezier(.2,1.6,.4,1)}
+.splash .sub{font-size:min(4.5vw,5vh);font-weight:700;text-align:center;margin-top:.4em}
+.splash .hint{font-size:min(3.4vw,3.6vh);text-align:center;margin-top:.3em;color:#cfc9ff;font-weight:600}
+.card{background:#fff;color:var(--ink);border-radius:30px;padding:3.4vh 4vw;text-align:center;max-width:92vw;
+  box-shadow:0 12px 0 #b9b2e6,0 30px 60px rgba(0,0,0,.5);animation:zoom .35s cubic-bezier(.2,1.5,.4,1)}
+.card .who{font-size:min(9vw,10vh);font-weight:700;line-height:1}
+.card .who.B{color:var(--blue)} .card .who.R{color:var(--red)} .card .who.C{color:var(--green-d)} .card .who.X{color:#6a4be0}
+.card .lbl{font-size:min(3vw,3vh);color:var(--muted);font-weight:600;margin-top:.6em}
+.card .sol{font-size:min(5.2vw,6vh);font-weight:700;margin-top:.1em;line-height:1.2}
+.card .sol em{font-style:normal;background:#d9ffe9;color:#0f7a3d;border-radius:10px;padding:0 .2em}
+.card .sol s{color:#c21f33;text-decoration-thickness:.08em}
+.card .note{font-size:min(2.6vw,2.8vh);color:#5a5480;margin-top:.5em;font-weight:500}
+.card .nx{margin-top:3vh;font-size:min(4vw,4.6vh)}
+.final .who{font-size:min(10vw,11vh)}
+.final .scores{display:flex;gap:20px;justify-content:center;margin-top:.6em;flex-wrap:wrap}
+.final .scores div{font-size:min(4vw,5vh);font-weight:700;color:#fff;padding:.2em .8em;border-radius:18px}
+.final .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:3vh}
+.final .row .btn{font-size:min(3.4vw,4vh)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+@keyframes zoom{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes winpulse{50%{transform:scale(1.03)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* Narrow / portrait (mobile): stack the two teams */
+@media (max-aspect-ratio: 1/1){
+  .arena.duel{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:12px}
+  .arena.class{padding-left:12px;padding-right:12px}
+  .vs{font-size:min(9vw,40px)}
+  .panel{gap:8px;padding:10px 12px}
+  .panel,.arena.class .panel{--u:.94vw}
+  .prompt{padding:8px 10px}
+  .answers{gap:8px}
+  .team{font-size:min(5vw,2.4vh,22px)} .tag{font-size:min(4vw,2.2vh,20px)}
+  .mode{width:min(80vw,320px)}
+  .roundinfo{font-size:min(3.6vw,2.4vh,18px)}
+  .tb{font-size:14px}
+  #fsBtn,#muteBtn{display:none}
+  .score{min-width:2.2em;font-size:30px}
+  .vs{top:50%;bottom:auto;transform:translate(-50%,-50%) rotate(-8deg)}
+  .roundinfo{white-space:nowrap;font-size:13px}
+}
+
+/* ---------- TOPICS ---------- */
+#topics{align-items:center;justify-content:center;gap:4vh;padding:16px;overflow:auto}
+.tgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.8vw;width:96vw}
+.topic{border-radius:28px;padding:3vh 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.25em}
+.topic .ic{font-size:min(9vh,6vw);line-height:1.1}
+.topic .nm{font-size:min(4.2vh,2.2vw);line-height:1.05}
+.topic .ds{font-size:min(2.4vh,1.35vw);font-weight:600;opacity:.9}
+.topic.yellow{color:var(--ink)}
+.pickhint{font-size:3.4vh;font-weight:700;color:#cfc9ff}
+.back{position:fixed;top:12px;left:12px;font-size:2.6vh;padding:.4em .9em}
+.pct{display:inline-block;margin-left:.4em;background:#ffd23f;color:var(--ink);border-radius:999px;padding:0 .45em;font-size:.8em;vertical-align:middle;box-shadow:0 3px 0 #e0a800}
+.tag.pct2{background:#ffd23f;color:var(--ink)}
+.splash .help{font-size:min(2.6vw,2.8vh);text-align:center;margin-top:.8em;color:#fff;font-weight:600;background:rgba(10,6,30,.85);padding:.4em .9em;border-radius:999px;display:inline-block}
+@media (max-aspect-ratio: 1/1){
+  .tgrid{grid-template-columns:1fr 1fr}
+  .topic .nm{font-size:min(5vw,26px)} .topic .ds{font-size:min(3.4vw,15px)} .topic .ic{font-size:min(12vw,56px)}
+}
+
+/* ---------- GAME SELECT ---------- */
+#gamesel{align-items:center;justify-content:center;gap:3vh;padding:16px;overflow:auto}
+#gamesel .logo .t2{font-size:min(5vw,5.4vh)}
+.ggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2vw;width:96vw}
+.gcard{border-radius:28px;padding:2.6vh 14px 2.4vh;display:flex;flex-direction:column;align-items:center;gap:.3em;text-align:center;min-height:40vh;justify-content:center}
+.gcard .ic{font-size:min(10vh,6vw);line-height:1.05;animation:bob 2.4s ease-in-out infinite}
+.gcard:nth-child(2) .ic{animation-delay:.3s}.gcard:nth-child(3) .ic{animation-delay:.6s}.gcard:nth-child(4) .ic{animation-delay:.9s}
+.gcard .nm{font-size:min(5vh,2.8vw);line-height:1}
+.gcard .ds{font-size:min(2.4vh,1.5vw);font-weight:600;opacity:.92}
+.gcard .ex{margin-top:.5em;background:rgba(255,255,255,.92);color:var(--ink);border-radius:14px;padding:.45em .6em;font-size:min(2.4vh,1.5vw);font-weight:600;width:100%;line-height:1.3}
+.gcard .ex s{color:#c21f33;text-decoration-thickness:.12em}
+.gcard .ex u{text-decoration:none;border-bottom:3px solid var(--ink)}
+.gcard .ex.build{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.gcard .ex.build b{background:#ffd23f;border-radius:8px;padding:0 .35em;box-shadow:0 2px 0 #e0a800}
+.gcard.mix{grid-column:1/-1;min-height:0;flex-direction:row;gap:.6em;padding:1.8vh 20px}
+.gcard.mix .ic{font-size:min(6vh,4vw)} .gcard.mix .ex{width:auto;margin:0;background:rgba(255,255,255,.18);color:#fff}
+.btn.purple{--c:#7b5cff;--d:#4a2fc2;color:#fff}
+.gcard.yellow{color:var(--ink)}
+.logo .t3{display:inline-block;margin-top:1.4vh;font-size:min(3.6vw,3.8vh);font-weight:700;color:var(--yellow)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (max-aspect-ratio: 1/1){
+  .ggrid{grid-template-columns:1fr 1fr;gap:10px}
+  .gcard{min-height:0;padding:12px 8px}
+  .gcard .ic{font-size:min(11vw,48px)} .gcard .nm{font-size:min(5.4vw,24px)} .gcard .ds{font-size:min(3.4vw,14px)} .gcard .ex{font-size:min(3.4vw,14px)}
+  .gcard.mix .ds{display:none}
+}
+</style>
+</head>
+<body>
+
+
+<!-- ============ TOPICS ============ -->
+<section id="topics" class="screen on">
+  <a class='btn ghost' href='/' style='position:fixed;bottom:12px;left:12px;font-size:min(2.4vh,16px);padding:.45em .9em;text-decoration:none;z-index:5'>◀ Primaria · ESO</a>
+  <div class="logo"><span class="t1">GRAMMAR ARENA</span></div>
+  <div class="pickhint">Future tenses · choose a topic</div>
+  <div class="tgrid" id="tgrid"></div>
+  <div class="credit">@teacherandcoffee_</div>
+</section>
+
+<!-- ============ GAME SELECT ============ -->
+<section id="gamesel" class="screen">
+  <button class="btn ghost back" id="backTopics">◀ Topics</button>
+  <div class="logo"><span class="t2" id="gsTopic">FUTURE CONTINUOUS</span></div>
+  <div class="pickhint">Choose a game</div>
+  <div class="ggrid" id="ggrid"></div>
+  <div class="credit">@teacherandcoffee_</div>
+</section>
+
+<!-- ============ START ============ -->
+<section id="start" class="screen">
+  <button class="btn ghost back" id="backBtn">◀ Games</button>
+  <div class="logo"><span class="t1">GRAMMAR ARENA</span><br><span class="t2" id="topicName">FUTURE CONTINUOUS</span><br><span class="t3" id="gameName"></span></div>
+  <div class="modes">
+    <button class="btn blue mode sel" data-mode="duel"><span class="ic">⚔️</span><span class="nm">Duel</span><span class="ds">Blue vs Red · fastest wins</span></button>
+    <button class="btn green mode" data-mode="class"><span class="ic">🎓</span><span class="nm">Class</span><span class="ds">At the board · no rush · try again</span></button>
+  </div>
+  <div class="opts">
+    <div class="grp"><span class="lb">Rounds</span>
+      <button class="chip" data-rounds="8">8</button><button class="chip on" data-rounds="12">12</button><button class="chip" data-rounds="16">16</button><button class="chip" data-rounds="24">24</button></div>
+    <div class="grp"><span class="lb">Timer</span>
+      <button class="chip" data-time="0">Off</button><button class="chip on" data-time="20">20 s</button><button class="chip" data-time="30">30 s</button></div>
+  </div>
+  <button id="go" class="btn">PLAY ▶</button>
+  <div class="credit">@teacherandcoffee_</div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section id="game" class="screen">
+  <div class="topbar">
+    <button class="btn ghost tb" id="menuBtn" title="Menu">☰</button>
+    <div class="score b" id="scB">0</div>
+    <div class="sp"></div>
+    <div class="roundinfo"><span id="rnd">Round 1 / 12</span><span class="gm" id="gmn">Choose fast</span></div>
+    <div class="sp"></div>
+    <div class="score r" id="scR">0</div>
+    <button class="btn ghost tb" id="skipBtn" title="Show answer">👁 Answer</button>
+    <button class="btn ghost tb" id="muteBtn" title="Sound">🔊</button>
+    <button class="btn ghost tb" id="fsBtn" title="Full screen">⛶</button>
+  </div>
+  <div class="timer" id="timer"><i id="timerBar"></i></div>
+  <div class="arena duel" id="arena"><div class="vs">VS</div></div>
+  <div class="credit">@teacherandcoffee_</div>
+</section>
+
+<div class="ov splash" id="splash"><div><div class="big" id="spBig">ROUND 1</div><div class="sub" id="spSub"></div><div class="hint" id="spHint"></div><div style="text-align:center"><span class="help" id="spHelp"></span></div></div></div>
+<div class="ov" id="result"><div class="card" id="resCard"></div></div>
+<div class="ov" id="final"><div class="card final" id="finCard"></div></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+const TAGS = {"+":["✔ Affirmative","pos"], "-":["✖ Negative","neg"], "?":["? Question","que"], "s":["💬 Short answer","sho"]};
+/* =====================================================================
+   CONTENT — every item has ONE correct answer
+   t: "+" affirmative · "-" negative · "?" question · "s" short answer · "%NN" frequency
+   ===================================================================== */
+const TOPICS = {
+
+/* ------------------------------------------------------------ WILL & GOING TO */
+willgoing:{ name:"WILL & GOING TO", icon:"🔮", color:"blue",
+ sub:"decisions · plans · predictions",
+ help:"will = decision now · offer · promise · opinion   |   going to = plan · evidence you can see",
+ choose:[
+  {s:"Look at those dark clouds! It ___ rain.", t:"+", a:"is going to", w:["will to","is going"], n:"Evidence you can see now → be going to."},
+  {s:"Marta has already decided. She ___ study Medicine.", t:"+", a:"is going to", w:["will","is go to"], n:"A plan decided before now → be going to."},
+  {c:"The doorbell's ringing!", s:"Don't worry, I ___ get it.", t:"+", a:"will", w:["am going to","going to"], n:"Decision at the moment of speaking → will."},
+  {c:"This box is so heavy!", s:"Wait, I ___ help you.", t:"+", a:"will", w:["am going to","going to"], n:"Offer → will."},
+  {s:"I promise I ___ tell anyone your secret.", t:"-", a:"won't", w:["am not going","don't"], n:"Promise → will / won't."},
+  {s:"Be careful! You ___ fall off that ladder!", t:"+", a:"are going to", w:["will to","are going"], n:"You can see it's about to happen → be going to."},
+  {s:"I think robots ___ do most jobs in the future.", t:"+", a:"will", w:["will to","are going"], n:"Opinion / prediction with I think → will."},
+  {s:"We've bought the tickets. We ___ see Rosalía next month!", t:"+", a:"are going to", w:["will","are go to"], n:"Plan already made (tickets bought) → be going to."},
+  {s:"What ___ your parents going to do this summer?", t:"?", a:"are", w:["will","do"]},
+  {s:"___ you open the window, please? It's really hot.", t:"?", a:"Will", w:["Are","Going to"], n:"Request → Will you…?"},
+  {s:"Hugo has decided he ___ go to the party. He's too tired.", t:"-", a:"isn't going to", w:["isn't going","won't to"]},
+  {c:"Oh no! I've left my wallet at home!", s:"Don't worry. I ___ pay for the drinks.", t:"+", a:"will", w:["am going to","going to"], n:"Offer → will."},
+  {s:"___ it be sunny in Valencia tomorrow, do you think?", t:"?", a:"Will", w:["Is","Does"]},
+  {s:"Relax! The exam ___ be difficult. You've studied a lot.", t:"-", a:"won't", w:["isn't going","doesn't"]},
+  {s:"That driver is going too fast. He ___ crash!", t:"+", a:"is going to", w:["will to","going to"], n:"Evidence → be going to."},
+  {c:"Tea or coffee?", s:"I ___ have a coffee, please.", t:"+", a:"will", w:["am going to","going to"], n:"Decision at the moment of speaking → will."},
+  {s:"Where ___ Lucía going to spend the summer?", t:"?", a:"is", w:["will","does"]},
+  {c:"Are you going to watch the match tonight?", s:"Yes, I ___.", t:"s", a:"am", w:["will","'m"], n:"Yes, I am. (never “Yes, I'm”)"},
+  {c:"Will you lend me your charger?", s:"Of course I ___!", t:"s", a:"will", w:["am","do"]},
+  {s:"The Garcías ___ going to sell their flat after all.", t:"-", a:"aren't", w:["won't","don't"]},
+ ],
+ transform:[
+  {s:"It is going to snow tonight.", t:"?", a:"Is it going to snow tonight?", w:["Will it going to snow tonight?","Is going it to snow tonight?"]},
+  {s:"Spain will win the match.", t:"-", a:"Spain won't win the match.", w:["Spain willn't win the match.","Spain won't to win the match."]},
+  {s:"Carla is going to study Law.", t:"-", a:"Carla isn't going to study Law.", w:["Carla won't going to study Law.","Carla doesn't going to study Law."]},
+  {s:"You will come to my party.", t:"?", a:"Will you come to my party?", w:["Do you will come to my party?","Will come you to my party?"]},
+  {s:"We are going to travel by train.", t:"?", a:"Are we going to travel by train?", w:["Do we going to travel by train?","Will we going to travel by train?"]},
+  {s:"Iker won't pass the exam.", t:"+", a:"Iker will pass the exam.", w:["Iker wills pass the exam.","Iker will passes the exam."]},
+  {s:"I'm not going to tell her.", t:"+", a:"I'm going to tell her.", w:["I'm go to tell her.","I going to tell her."]},
+  {s:"Is Dad going to cook paella on Sunday?", t:"+", a:"Dad is going to cook paella on Sunday.", w:["Dad going to cook paella on Sunday.","Dad will going to cook paella on Sunday."]},
+  {s:"The test will be easy.", t:"-", a:"The test won't be easy.", w:["The test won't is easy.","The test doesn't will be easy."]},
+  {s:"The bus will arrive on time.", t:"?", a:"Will the bus arrive on time?", w:["Does the bus will arrive on time?","Will the bus arrives on time?"]},
+  {s:"Your sister is going to buy a car.", t:"?", a:"Is your sister going to buy a car?", w:["Does your sister going to buy a car?","Is going your sister to buy a car?"]},
+  {s:"I will call you later.", t:"-", a:"I won't call you later.", w:["I will not to call you later.","I don't will call you later."]},
+  {s:"Will people live on the Moon?", t:"+", a:"People will live on the Moon.", w:["People will to live on the Moon.","People wills live on the Moon."]},
+  {s:"Are the neighbours going to adopt a dog?", t:"-", a:"The neighbours aren't going to adopt a dog.", w:["The neighbours won't going to adopt a dog.","The neighbours don't going to adopt a dog."]},
+ ],
+ spot:[
+  {s:"Look! The cat is going to jumping into the pool.", bad:"jumping", fix:"Look! The cat is going to jump into the pool."},
+  {s:"I will to help you with the washing-up.", bad:"to", fix:"I will help you with the washing-up."},
+  {s:"Nora are going to study abroad.", bad:"are", fix:"Nora is going to study abroad."},
+  {s:"Will you to come with me tomorrow?", bad:"to", fix:"Will you come with me tomorrow?"},
+  {s:"That singer wills be famous one day.", bad:"wills", fix:"That singer will be famous one day."},
+  {s:"My uncles don't going to buy a boat.", bad:"don't", fix:"My uncles aren't going to buy a boat."},
+  {s:"Do you going to play padel tonight?", bad:"Do", fix:"Are you going to play padel tonight?"},
+  {s:"I'm going to visits my grandparents in Teruel.", bad:"visits", fix:"I'm going to visit my grandparents in Teruel."},
+  {s:"The trip willn't be cheap.", bad:"willn't", fix:"The trip won't be cheap."},
+  {s:"Is your brother go to study Law?", bad:"go", fix:"Is your brother going to study Law?"},
+  {s:"My parents is going to paint the kitchen.", bad:"is", fix:"My parents are going to paint the kitchen."},
+  {c:"Will you help me?", s:"Yes, I'll.", bad:"I'll", fix:"Yes, I will."},
+  {s:"I think the band will playing an encore.", bad:"playing", fix:"I think the band will play an encore."},
+  {s:"We is going to win the league!", bad:"is", fix:"We are going to win the league!"},
+ ],
+ build:[
+  {w:["It","is","going","to","rain"], p:".", t:"+"},
+  {w:["I","will","carry","your","bags"], p:".", t:"+"},
+  {w:["Are","you","going","to","revise","tonight"], p:"?", t:"?"},
+  {w:["Sara","isn't","going","to","come","to","the","party"], p:".", t:"-"},
+  {w:["Will","you","marry","me"], p:"?", t:"?"},
+  {w:["We","won't","be","late","for","class"], p:".", t:"-"},
+  {w:["What","are","you","going","to","do","this","weekend"], p:"?", t:"?"},
+  {w:["My","parents","are","going","to","buy","a","new","sofa"], p:".", t:"+"},
+  {w:["Is","the","sea","going","to","be","rough"], p:"?", t:"?"},
+  {w:["When","will","the","results","come","out"], p:"?", t:"?"},
+ ]},
+
+/* ------------------------------------------------------------ PRESENT FOR FUTURE */
+presfut:{ name:"PRESENT FOR FUTURE", icon:"🗓️", color:"purple",
+ sub:"timetables · arrangements",
+ help:"Present simple = timetables (The train leaves at 7)   ·   Present continuous = arrangements (I'm meeting Ana at 6)",
+ choose:[
+  {s:"The train to Madrid ___ at 7:15 tomorrow.", t:"+", a:"leaves", w:["leave","is leave"], n:"Timetable → present simple."},
+  {s:"Hurry up! The film ___ in ten minutes.", t:"+", a:"starts", w:["start","starting"], n:"Timetable → present simple."},
+  {s:"I ___ Ana at 6 tomorrow. We arranged it yesterday.", t:"+", a:"am meeting", w:["meet","am meet"], n:"Arrangement (person + time) → present continuous."},
+  {s:"My parents ___ to Rome on Saturday. They've got the tickets!", t:"+", a:"are flying", w:["fly","are fly"], n:"Arrangement already made → present continuous."},
+  {s:"Our first class ___ until 10 tomorrow.", t:"-", a:"doesn't begin", w:["don't begin","isn't begin"]},
+  {s:"What time ___ the plane land in London?", t:"?", a:"does", w:["do","is"]},
+  {s:"___ you doing anything tonight? Do you want to come to the cinema?", t:"?", a:"Are", w:["Do","Will"]},
+  {s:"Hugo ___ to the party on Friday. He's visiting his grandparents.", t:"-", a:"isn't going", w:["doesn't going","isn't go"]},
+  {s:"The museum ___ at 9:30 on Sundays.", t:"+", a:"opens", w:["open","opening"], n:"Timetable → present simple."},
+  {s:"My cousins ___ with us next weekend. Their room is ready.", t:"+", a:"are staying", w:["stay","are stay"]},
+  {s:"What ___ Marta doing after school tomorrow?", t:"?", a:"is", w:["does","will"]},
+  {s:"The summer holidays ___ on 23rd June this year.", t:"+", a:"start", w:["starts","are start"]},
+  {s:"When ___ the next bus to the beach leave?", t:"?", a:"does", w:["is","do"]},
+  {s:"Laura and Dani ___ married next June. The wedding is all planned.", t:"+", a:"are getting", w:["get","are get"], n:"Arrangement → present continuous."},
+  {s:"The supermarket ___ on Sunday, so buy the milk today.", t:"-", a:"doesn't open", w:["don't open","not opens"]},
+  {c:"Are you working tomorrow?", s:"No, I ___.", t:"s", a:"am not", w:["don't","doesn't"]},
+  {c:"Does the concert finish at 11?", s:"Yes, it ___.", t:"s", a:"does", w:["is","do"]},
+  {s:"Tomorrow my maths exam ___ at 8:15.", t:"+", a:"is", w:["are","be"]},
+ ],
+ transform:[
+  {s:"The ferry leaves at 6.", t:"?", a:"Does the ferry leave at 6?", w:["Does the ferry leaves at 6?","Is the ferry leave at 6?"]},
+  {s:"We are meeting at the station.", t:"-", a:"We aren't meeting at the station.", w:["We don't meeting at the station.","We aren't meet at the station."]},
+  {s:"The match kicks off at 9.", t:"-", a:"The match doesn't kick off at 9.", w:["The match doesn't kicks off at 9.","The match isn't kick off at 9."]},
+  {s:"You are having a party on Saturday.", t:"?", a:"Are you having a party on Saturday?", w:["Do you having a party on Saturday?","Are you have a party on Saturday?"]},
+  {s:"Does the pharmacy close at 8?", t:"+", a:"The pharmacy closes at 8.", w:["The pharmacy close at 8.","The pharmacy is close at 8."]},
+  {s:"Is Tom coming to dinner tomorrow?", t:"+", a:"Tom is coming to dinner tomorrow.", w:["Tom coming to dinner tomorrow.","Tom is come to dinner tomorrow."]},
+  {s:"The plane lands at 10.", t:"?", a:"Does the plane land at 10?", w:["Does the plane lands at 10?","Is the plane land at 10?"]},
+  {s:"The band is playing in Bilbao next week.", t:"-", a:"The band isn't playing in Bilbao next week.", w:["The band doesn't playing in Bilbao next week.","The band isn't play in Bilbao next week."]},
+  {s:"Our holidays start on Monday.", t:"-", a:"Our holidays don't start on Monday.", w:["Our holidays doesn't start on Monday.","Our holidays aren't start on Monday."]},
+  {s:"She's flying to Paris tomorrow.", t:"?", a:"Is she flying to Paris tomorrow?", w:["Does she flying to Paris tomorrow?","Is she fly to Paris tomorrow?"]},
+  {s:"The swimming lesson begins at 5.", t:"?", a:"Does the swimming lesson begin at 5?", w:["Does the swimming lesson begins at 5?","Is the swimming lesson begin at 5?"]},
+  {s:"I'm not working on Saturday.", t:"+", a:"I'm working on Saturday.", w:["I working on Saturday.","I'm work on Saturday."]},
+ ],
+ spot:[
+  {s:"The train to Seville leave at 8:30.", bad:"leave", fix:"The train to Seville leaves at 8:30."},
+  {s:"We are meet our friends tonight.", bad:"meet", fix:"We are meeting our friends tonight."},
+  {s:"What time do the film start?", bad:"do", fix:"What time does the film start?"},
+  {s:"I'm play padel with Iker on Saturday.", bad:"play", fix:"I'm playing padel with Iker on Saturday."},
+  {s:"The library doesn't opens on Sunday.", bad:"opens", fix:"The library doesn't open on Sunday."},
+  {s:"Are you do anything this weekend?", bad:"do", fix:"Are you doing anything this weekend?"},
+  {s:"My flight leave at 6 am tomorrow.", bad:"leave", fix:"My flight leaves at 6 am tomorrow."},
+  {s:"My grandparents is coming to dinner on Friday.", bad:"is", fix:"My grandparents are coming to dinner on Friday."},
+  {s:"Does the concert starts at 9?", bad:"starts", fix:"Does the concert start at 9?"},
+  {s:"Carla are having a party next Saturday.", bad:"are", fix:"Carla is having a party next Saturday."},
+  {s:"When does the last metro leaves?", bad:"leaves", fix:"When does the last metro leave?"},
+  {s:"Ana and Leo is getting married in June.", bad:"is", fix:"Ana and Leo are getting married in June."},
+ ],
+ build:[
+  {w:["The","train","leaves","at","seven"], p:".", t:"+"},
+  {w:["I'm","meeting","my","friends","tonight"], p:".", t:"+"},
+  {w:["What","time","does","the","film","start"], p:"?", t:"?"},
+  {w:["Are","you","doing","anything","this","weekend"], p:"?", t:"?"},
+  {w:["We","aren't","going","to","the","party"], p:".", t:"-"},
+  {w:["The","museum","closes","at","eight"], p:".", t:"+"},
+  {w:["My","cousins","are","staying","with","us","next","week"], p:".", t:"+"},
+  {w:["When","does","the","school","year","finish"], p:"?", t:"?"},
+ ]},
+
+/* ------------------------------------------------------------ FUTURE CONTINUOUS */
+fcont:{ name:"FUTURE CONTINUOUS", icon:"⏳", color:"red",
+ sub:"will be + -ing",
+ help:"In progress at a moment in the future: This time tomorrow I'll be flying to London.",
+ choose:[
+  {s:"This time tomorrow Marta ___ on a beach in Menorca.", t:"+", a:"will be lying", w:["will lying","will have lain"], n:"In progress at a future moment → will be + -ing."},
+  {s:"At 9 pm tonight half of Spain ___ the final on TV.", t:"+", a:"will be watching", w:["will be watch","will watching"]},
+  {s:"Don't phone the Garcías at 2. They ___ lunch.", t:"+", a:"will be having", w:["will having","will be have"]},
+  {s:"Hugo ___ his bike this weekend, so you can borrow it.", t:"-", a:"won't be using", w:["won't using","won't be use"]},
+  {s:"___ your mum be driving to Madrid on Friday?", t:"?", a:"Will", w:["Is","Does"]},
+  {s:"Will the band ___ in Valencia next summer?", t:"?", a:"be playing", w:["playing","be play"]},
+  {s:"In 2060, most people ___ driving electric cars.", t:"+", a:"will be", w:["will","are be"]},
+  {s:"When you get to the stadium, the players ___ up on the pitch.", t:"+", a:"will be warming", w:["will warmed","will be warm"]},
+  {s:"Grandpa ___ the marathon this year. He's hurt his knee.", t:"-", a:"won't be running", w:["won't running","isn't be running"]},
+  {s:"What will you ___ wearing at the wedding?", t:"?", a:"be", w:["being","have"]},
+  {s:"Next summer Iker ___ as a lifeguard in Gandia.", t:"+", a:"will be working", w:["will be work","will working"]},
+  {c:"Will you be revising on Sunday?", s:"Yes, I ___.", t:"s", a:"will", w:["am","do"]},
+  {c:"Will the twins be travelling with us?", s:"No, they ___.", t:"s", a:"won't", w:["aren't","don't"]},
+  {s:"Please be quiet after 10. Our neighbours ___.", t:"+", a:"will be sleeping", w:["will sleeping","will be sleep"]},
+  {s:"Will you be ___ the supermarket later? We need milk.", t:"?", a:"passing", w:["pass","passed"], n:"Will you be + -ing…? is a polite way to ask about someone's plans."},
+  {s:"Ten years from now, robots ___ our houses.", t:"+", a:"will be cleaning", w:["will be clean","will cleaning"]},
+  {s:"Lucía ___ with us tomorrow. She's got a dance competition.", t:"-", a:"won't be coming", w:["won't coming","isn't be coming"]},
+  {s:"Where ___ be living in ten years?", t:"?", a:"will you", w:["you will","are you"]},
+ ],
+ transform:[
+  {s:"I'm revising for my maths exam now.", lab:"⏳ This time tomorrow…", a:"This time tomorrow I'll be revising for my maths exam.", w:["This time tomorrow I'll revising for my maths exam.","This time tomorrow I'll be revise for my maths exam."]},
+  {s:"The astronauts are orbiting the Earth now.", lab:"⏳ This time next week…", a:"This time next week the astronauts will be orbiting the Earth.", w:["This time next week the astronauts will be orbit the Earth.","This time next week the astronauts will orbiting the Earth."]},
+  {s:"Sara will be training at 6.", t:"?", a:"Will Sara be training at 6?", w:["Will Sara training at 6?","Is Sara will be training at 6?"]},
+  {s:"We will be queuing for tickets.", t:"-", a:"We won't be queuing for tickets.", w:["We won't queuing for tickets.","We will be not queuing for tickets."]},
+  {s:"Will you be streaming the concert?", t:"+", a:"You will be streaming the concert.", w:["You will streaming the concert.","You be will streaming the concert."]},
+  {s:"Dad won't be cooking tonight.", t:"+", a:"Dad will be cooking tonight.", w:["Dad will cooking tonight.","Dad will be cook tonight."]},
+  {s:"The choir is rehearsing at the moment.", lab:"⏳ At 5 pm tomorrow…", a:"At 5 pm tomorrow the choir will be rehearsing.", w:["At 5 pm tomorrow the choir will be rehearse.","At 5 pm tomorrow the choir will rehearsing."]},
+  {s:"Your cousins will be camping in the Pyrenees.", t:"?", a:"Will your cousins be camping in the Pyrenees?", w:["Will be your cousins camping in the Pyrenees?","Do your cousins will be camping in the Pyrenees?"]},
+  {s:"I'm not wearing a uniform today.", lab:"⏳ This time next year…", a:"This time next year I won't be wearing a uniform.", w:["This time next year I won't wearing a uniform.","This time next year I'm not be wearing a uniform."]},
+  {s:"Mr Ruiz will be marking our exams.", t:"-", a:"Mr Ruiz won't be marking our exams.", w:["Mr Ruiz won't marking our exams.","Mr Ruiz doesn't will be marking our exams."]},
+  {s:"What are you doing now?", lab:"⏳ At 9 pm tonight…", a:"What will you be doing at 9 pm tonight?", w:["What will you doing at 9 pm tonight?","What will be you doing at 9 pm tonight?"]},
+  {s:"The fans will be singing all night.", t:"?", a:"Will the fans be singing all night?", w:["Will the fans singing all night?","Are the fans will be singing all night?"]},
+  {s:"It will be snowing in Teruel.", t:"-", a:"It won't be snowing in Teruel.", w:["It won't be snow in Teruel.","It won't snowing in Teruel."]},
+  {s:"Will Nora be dancing in the show?", t:"-", a:"Nora won't be dancing in the show.", w:["Nora won't dancing in the show.","Nora will be not dance in the show."]},
+ ],
+ spot:[
+  {s:"This time tomorrow we will be fly over the Atlantic.", bad:"fly", fix:"This time tomorrow we will be flying over the Atlantic."},
+  {s:"At 8 pm my brother will are playing online.", bad:"are", fix:"At 8 pm my brother will be playing online."},
+  {s:"Will you be work at the café on Saturday?", bad:"work", fix:"Will you be working at the café on Saturday?"},
+  {s:"The baby won't being sleeping at midnight.", bad:"being", fix:"The baby won't be sleeping at midnight."},
+  {s:"Next summer Pablo will be travel around Japan.", bad:"travel", fix:"Next summer Pablo will be travelling around Japan."},
+  {s:"In this time next week I'll be skiing in Andorra.", bad:"In", fix:"This time next week I'll be skiing in Andorra."},
+  {s:"Don't call at 2. We will be have lunch.", bad:"have", fix:"Don't call at 2. We will be having lunch."},
+  {s:"Will the guests are staying at a hotel?", bad:"are", fix:"Will the guests be staying at a hotel?"},
+  {s:"Carla will be studing Medicine in Salamanca.", bad:"studing", fix:"Carla will be studying Medicine in Salamanca."},
+  {s:"Our team wills be playing in the final.", bad:"wills", fix:"Our team will be playing in the final."},
+  {c:"Will you be using the printer?", s:"No, I won't be use it.", bad:"use", fix:"No, I won't be using it."},
+  {s:"Next year my aunt will be live in Dublin.", bad:"live", fix:"Next year my aunt will be living in Dublin."},
+  {s:"What will Dani be do at 6 tomorrow?", bad:"do", fix:"What will Dani be doing at 6 tomorrow?"},
+  {s:"Tomorrow at noon I'll been sitting my driving test.", bad:"been", fix:"Tomorrow at noon I'll be sitting my driving test."},
+ ],
+ build:[
+  {w:["This","time","tomorrow","I'll","be","flying","to","Berlin"], p:".", t:"+"},
+  {w:["Will","you","be","using","the","printer","tonight"], p:"?", t:"?"},
+  {w:["Álex","won't","be","coming","to","training"], p:".", t:"-"},
+  {w:["What","will","the","kids","be","doing","at","noon"], p:"?", t:"?"},
+  {w:["At","midnight","the","city","will","be","celebrating"], p:".", t:"+"},
+  {w:["They","will","be","waiting","outside","the","cinema"], p:".", t:"+"},
+  {w:["Will","your","grandparents","be","staying","for","Christmas"], p:"?", t:"?"},
+  {w:["In","ten","years","we'll","be","living","on","Mars"], p:".", t:"+"},
+  {w:["The","players","will","be","wearing","their","new","shirts"], p:".", t:"+"},
+  {w:["Next","week","we'll","be","sailing","around","Ibiza"], p:".", t:"+"},
+ ]},
+
+/* ------------------------------------------------------------ FUTURE PERFECT SIMPLE */
+fperf:{ name:"FUTURE PERFECT", icon:"🏁", color:"green",
+ sub:"will have + past participle",
+ help:"Finished BEFORE a moment in the future: By 2030 I'll have finished university.",
+ choose:[
+  {s:"By the time you get home, Dad ___ dinner.", t:"+", a:"will have cooked", w:["will have cook","will cooked"], n:"Finished before a future moment → will have + past participle."},
+  {s:"By next June, Marta ___ her driving test.", t:"+", a:"will have passed", w:["will has passed","will have pass"]},
+  {s:"Hurry up! The concert ___ by the time we get there.", t:"+", a:"will have started", w:["will have start","will has started"]},
+  {s:"Sorry, I ___ the presentation by Friday. I need more time.", t:"-", a:"won't have prepared", w:["won't have prepare","won't has prepared"]},
+  {s:"___ you have tidied your room by 8?", t:"?", a:"Will", w:["Have","Do"]},
+  {s:"Will the workers have ___ the new bridge by May?", t:"?", a:"built", w:["build","builded"]},
+  {s:"By 2035, scientists ___ a cure for this disease.", t:"+", a:"will have found", w:["will have find","will have founded"], n:"find → found → found (founded = created a company or a school)."},
+  {s:"In two years' time, my sister ___ from university.", t:"+", a:"will have graduated", w:["will has graduated","will graduated"]},
+  {s:"By the end of this month, Mr Ruiz ___ here for twenty years.", t:"+", a:"will have taught", w:["will have teach","will have teached"]},
+  {s:"Don't worry, the bakery ___ by 9. It's open until 10.", t:"-", a:"won't have closed", w:["won't have close","won't closed"]},
+  {s:"By the time the police arrive, the thieves ___.", t:"+", a:"will have escaped", w:["will have escape","will have escaping"]},
+  {s:"___ the end of the year, Hugo will have saved 500 euros.", t:"+", a:"By", w:["Until","Since"], n:"by = not later than. It goes with the future perfect."},
+  {s:"By June, Lucía will have played in the team ___ six years.", t:"+", a:"for", w:["since","during"], n:"for + a period of time (six years) · since + a point in time (2020)."},
+  {c:"Will you have finished the essay by 6?", s:"Yes, I ___.", t:"s", a:"will", w:["have","am"]},
+  {c:"Will the guests have arrived by lunchtime?", s:"No, they ___.", t:"s", a:"won't", w:["haven't","don't"]},
+  {s:"How many books ___ you have read by the summer?", t:"?", a:"will", w:["have","do"]},
+  {s:"By the time she's 30, Carla ___ to 20 countries.", t:"+", a:"will have been", w:["will have being","will has been"]},
+  {s:"They ___ the new stadium by 2027. It's too big a project.", t:"-", a:"won't have opened", w:["won't have open","won't opened"]},
+ ],
+ transform:[
+  {s:"I have finished my homework.", lab:"🏁 By 8 pm…", a:"By 8 pm I'll have finished my homework.", w:["By 8 pm I'll have finish my homework.","By 8 pm I'll has finished my homework."]},
+  {s:"Nora has saved enough money.", lab:"🏁 By the summer…", a:"By the summer Nora will have saved enough money.", w:["By the summer Nora will have save enough money.","By the summer Nora will has saved enough money."]},
+  {s:"The guests will have left.", t:"?", a:"Will the guests have left?", w:["Have the guests will left?","Will the guests have leave?"]},
+  {s:"We will have painted the classroom.", t:"-", a:"We won't have painted the classroom.", w:["We won't have paint the classroom.","We will have not paint the classroom."]},
+  {s:"Pablo will have written the report by Monday.", t:"?", a:"Will Pablo have written the report by Monday?", w:["Will Pablo has written the report by Monday?","Has Pablo will written the report by Monday?"]},
+  {s:"Will you have read the novel by then?", t:"+", a:"You will have read the novel by then.", w:["You will have readed the novel by then.","You have will read the novel by then."]},
+  {s:"The plane has landed.", lab:"🏁 By 10 o'clock…", a:"By 10 o'clock the plane will have landed.", w:["By 10 o'clock the plane will has landed.","By 10 o'clock the plane will have land."]},
+  {s:"I won't have done it by Friday.", t:"+", a:"I will have done it by Friday.", w:["I will have did it by Friday.","I will have do it by Friday."]},
+  {s:"The students will have learnt the irregular verbs.", t:"-", a:"The students won't have learnt the irregular verbs.", w:["The students won't have learn the irregular verbs.","The students don't will have learnt the irregular verbs."]},
+  {s:"Álex will have bought the tickets.", t:"?", a:"Will Álex have bought the tickets?", w:["Will Álex have buyed the tickets?","Will have Álex bought the tickets?"]},
+  {s:"Have you sent the email?", lab:"🏁 By 6 pm…", a:"Will you have sent the email by 6 pm?", w:["Will you have send the email by 6 pm?","Have you will sent the email by 6 pm?"]},
+  {s:"The snow will have melted.", t:"-", a:"The snow won't have melted.", w:["The snow won't have melt.","The snow willn't have melted."]},
+  {s:"The runner has broken the record.", lab:"🏁 By the end of the race…", a:"By the end of the race the runner will have broken the record.", w:["By the end of the race the runner will have broke the record.","By the end of the race the runner will has broken the record."]},
+  {s:"Will the shop have sold out?", t:"-", a:"The shop won't have sold out.", w:["The shop won't have sell out.","The shop won't has sold out."]},
+ ],
+ spot:[
+  {s:"By next year Iker will have finish his degree.", bad:"finish", fix:"By next year Iker will have finished his degree."},
+  {s:"My aunt will has flown home by then.", bad:"has", fix:"My aunt will have flown home by then."},
+  {s:"By 2040 humans will have went to Mars.", bad:"went", fix:"By 2040 humans will have gone to Mars."},
+  {s:"Will you have wrote the essay by Monday?", bad:"wrote", fix:"Will you have written the essay by Monday?"},
+  {s:"I will have read the book until Friday.", bad:"until", fix:"I will have read the book by Friday."},
+  {s:"By June Sara will have worked here since three years.", bad:"since", fix:"By June Sara will have worked here for three years."},
+  {s:"The parcel won't have arrive by 6.", bad:"arrive", fix:"The parcel won't have arrived by 6."},
+  {s:"By the time you come, we will have ate all the pizza.", bad:"ate", fix:"By the time you come, we will have eaten all the pizza."},
+  {s:"Dani will have spended all his money by Sunday.", bad:"spended", fix:"Dani will have spent all his money by Sunday."},
+  {s:"We will have finishing the project by Friday.", bad:"finishing", fix:"We will have finished the project by Friday."},
+  {s:"By next week the builders will have build the wall.", bad:"build", fix:"By next week the builders will have built the wall."},
+  {s:"The film will already have start when we arrive.", bad:"start", fix:"The film will already have started when we arrive."},
+  {c:"Will you have finished by 5?", s:"No, I haven't.", bad:"haven't", fix:"No, I won't."},
+  {s:"By the end of the course you will have learn a lot.", bad:"learn", fix:"By the end of the course you will have learnt a lot."},
+ ],
+ build:[
+  {w:["By","then","the","party","will","have","finished"], p:".", t:"+"},
+  {w:["Will","you","have","packed","by","six"], p:"?", t:"?"},
+  {w:["I","won't","have","finished","the","essay","by","Friday"], p:".", t:"-"},
+  {w:["Hugo","will","have","saved","enough","money","by","May"], p:".", t:"+"},
+  {w:["By","2035","doctors","will","have","found","a","cure"], p:".", t:"+"},
+  {w:["They","will","have","landed","by","lunchtime"], p:".", t:"+"},
+  {w:["How","many","countries","will","you","have","visited"], p:"?", t:"?"},
+  {w:["The","match","will","have","started","by","nine"], p:".", t:"+"},
+  {w:["Next","month","we'll","have","lived","here","for","ten","years"], p:".", t:"+"},
+  {w:["Will","the","workers","have","repaired","the","road","by","June"], p:"?", t:"?"},
+ ]},
+
+/* ------------------------------------------------------------ ALL FUTURES (contrast + items from the other topics) */
+mix:{ name:"ALL FUTURES", icon:"🚀", color:"yellow",
+ sub:"continuous vs perfect + the rest",
+ help:"⏳ will be + -ing = in progress   ·   🏁 will have + participle = finished before",
+ choose:[
+  {s:"This time tomorrow Nora ___ on the beach. Lucky her!", t:"+", a:"will be lying", w:["will have lain","will lying"], n:"In progress at that moment → future continuous."},
+  {s:"Don't call Hugo at 7. He ___ his driving lesson.", t:"+", a:"will be having", w:["will have had","will having"], n:"In progress at 7 → future continuous."},
+  {s:"Call me after 8. By then I ___ my homework.", t:"+", a:"will have finished", w:["will be finishing","will finishing"], n:"Finished before 8 → future perfect."},
+  {s:"Look at that sky! It ___ snow.", t:"+", a:"is going to", w:["will have","will be"], n:"Evidence → be going to."},
+  {s:"By the time you read this letter, I ___ the country.", t:"+", a:"will have left", w:["will has left","will be leave"]},
+  {c:"I'm thirsty.", s:"Wait here, I ___ get you some water.", t:"+", a:"will", w:["will be","will have"], n:"Offer → will."},
+  {s:"When you arrive, the kids ___ in the garden, so go round the back.", t:"+", a:"will be playing", w:["will have played","will played"], n:"In progress when you arrive → future continuous."},
+  {s:"Next year my grandparents ___ married for 50 years.", t:"+", a:"will have been", w:["will be being","will have be"], n:"for + period up to a future moment → future perfect."},
+  {s:"___ you be using your laptop tonight? Can I borrow it?", t:"?", a:"Will", w:["Are","Have"]},
+  {s:"Will the team ___ won the league by May?", t:"?", a:"have", w:["be","has"]},
+  {s:"Don't wait for me. I ___ ready by 8.", t:"-", a:"won't be", w:["won't have","won't being"]},
+  {s:"Don't rush! The play ___ by 9. It starts at 9:30.", t:"-", a:"won't have started", w:["won't have start","won't started"]},
+  {s:"I've decided: I ___ learn Japanese next year.", t:"+", a:"am going to", w:["will be","will have"], n:"Plan decided before → be going to."},
+  {s:"___ the end of the year, Pablo will have read 30 books.", t:"+", a:"By", w:["Until","Since"]},
+  {c:"Will you be working tomorrow at 9?", s:"No, I ___. It's my day off.", t:"s", a:"won't", w:["don't","haven't"]},
+  {s:"Text me at 5. I ___ the exam by then.", t:"+", a:"will have done", w:["will be doing","will have did"], n:"Finished before 5 → future perfect."},
+  {s:"Don't expect me for lunch. I ___ at the library all afternoon.", t:"+", a:"will be studying", w:["will have studied","will studying"], n:"In progress all afternoon → future continuous."},
+ ],
+ transform:[], spot:[], build:[]},
+};
+/* ALL FUTURES = its own contrast items + continuous & perfect (what they're studying) + part of will/going to */
+(function(){
+  const M=TOPICS.mix, C=TOPICS.fcont, P=TOPICS.fperf, W=TOPICS.willgoing, S=TOPICS.presfut;
+  M.choose = M.choose.concat(C.choose, P.choose, W.choose.slice(0,10), S.choose.slice(0,8));
+  M.transform = [].concat(C.transform, P.transform, W.transform.slice(0,6), S.transform.slice(0,4));
+  M.spot = [].concat(C.spot, P.spot, W.spot.slice(0,6), S.spot.slice(0,4));
+  M.build = [].concat(C.build, P.build, W.build.slice(0,4), S.build.slice(0,3));
+})();
+
+const GAMES = {
+  choose:   {name:"Choose fast",       icon:"⚡", hint:"Tap the missing word!"},
+  transform:{name:"Transform it",      icon:"🔄", hint:"Tap the correct sentence!"},
+  spot:     {name:"Spot the mistake",  icon:"🔍", hint:"Tap the WRONG word!"},
+  build:    {name:"Build it",          icon:"🧱", hint:"Tap the words in order!"},
+};
+let TOPIC = "fcont";
+const BANK = () => TOPICS[TOPIC];
+function tagInfo(t){ if(t && t[0]==="%") return ["📊 "+t.slice(1)+"%","pct2"]; return TAGS[t]; }
+const LOCK_MS = 2000;
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const cfg = {mode:"duel", rounds:12, time:20, games:["choose","transform","spot","build"]};
+let G = null;           // current match
+let R = null;           // current round
+let timerRAF = 0, splashT = 0;
+let muted = false;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const clean = w => w.replace(/[.,!?]/g,"");
+
+/* ---------- sound (WebAudio, no files needed) ---------- */
+let AC=null;
+function tone(seq){ if(muted) return; try{
+  AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==="suspended") AC.resume();
+  let t=AC.currentTime;
+  seq.forEach(([f,d,type,vol])=>{
+    const o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||"triangle"; o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t+d+0.02); t+=d*0.85;
+  });
+}catch(e){} }
+const SFX = {
+  ok:   ()=>tone([[660,.09],[880,.09],[1320,.18]]),
+  bad:  ()=>tone([[180,.22,"sawtooth",.18],[140,.25,"sawtooth",.15]]),
+  tap:  ()=>tone([[520,.06,"sine",.15]]),
+  round:()=>tone([[392,.1],[523,.1],[659,.16]]),
+  tick: ()=>tone([[1000,.04,"square",.06]]),
+  end:  ()=>tone([[523,.12],[659,.12],[784,.12],[1047,.35]]),
+  time: ()=>tone([[440,.15,"square",.12],[330,.3,"square",.12]]),
+};
+
+/* =====================================================================
+   START SCREEN
+   ===================================================================== */
+function onTap(el, fn){ el.addEventListener("pointerdown", e=>{ if(e.button>0) return; e.preventDefault(); fn(e); }); }
+document.querySelectorAll(".mode").forEach(b=>onTap(b,()=>{
+  document.querySelectorAll(".mode").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); cfg.mode=b.dataset.mode; SFX.tap();
+  const t=cfg.mode==="class"?"0":"20"; document.querySelectorAll("[data-time]").forEach(x=>x.classList.toggle("on",x.dataset.time===t)); cfg.time=+t; }));
+document.querySelectorAll("[data-rounds]").forEach(b=>onTap(b,()=>{
+  document.querySelectorAll("[data-rounds]").forEach(x=>x.classList.remove("on")); b.classList.add("on"); cfg.rounds=+b.dataset.rounds; SFX.tap();}));
+document.querySelectorAll("[data-time]").forEach(b=>onTap(b,()=>{
+  document.querySelectorAll("[data-time]").forEach(x=>x.classList.remove("on")); b.classList.add("on"); cfg.time=+b.dataset.time; SFX.tap();}));
+onTap($("#go"), startMatch);
+
+/* =====================================================================
+   MATCH
+   ===================================================================== */
+function startMatch(){
+  const decks={}; cfg.games.forEach(g=>decks[g]=shuffle(BANK()[g]));
+  const order=[]; for(let i=0;i<cfg.rounds;i++){ order.push(cfg.games[i%cfg.games.length]); }
+  G={mode:cfg.mode, total:cfg.rounds, n:0, order, decks, used:{}, score:{B:0,R:0,C:0}};
+  $("#start").classList.remove("on"); $("#game").classList.add("on");
+  const duel=G.mode==="duel";
+  $("#scB").className="score "+(duel?"b":"c");
+  $("#scR").style.display=duel?"":"none";
+  $("#arena").className="arena "+(duel?"duel":"class");
+  updateScores();
+  nextRound();
+}
+function pickItem(game){
+  const d=G.decks[game]; G.used[game]=(G.used[game]||0);
+  if(G.used[game]>=d.length){ G.decks[game]=shuffle(BANK()[game]); G.used[game]=0; }
+  return G.decks[game][G.used[game]++];
+}
+function updateScores(){
+  if(G.mode==="duel"){ $("#scB").textContent=G.score.B; $("#scR").textContent=G.score.R; }
+  else { $("#scB").innerHTML=`⭐ ${G.score.C}<small>/${G.n}</small>`; }
+}
+function hideOverlays(){ ["#splash","#result","#final"].forEach(s=>$(s).classList.remove("on")); }
+
+function nextRound(){
+  hideOverlays(); stopTimer();
+  if(G.n>=G.total){ return finish(); }
+  const game=G.order[G.n]; G.n++;
+  const item=pickItem(game);
+  R={game, item, over:false, locks:{}};
+  $("#rnd").textContent=`Round ${G.n} / ${G.total}`;
+  $("#gmn").textContent=`${GAMES[game].icon} ${GAMES[game].name}`;
+  // build arena
+  const ar=$("#arena"); ar.querySelectorAll(".panel").forEach(p=>p.remove());
+  const sides = G.mode==="duel" ? ["B","R"] : ["C"];
+  sides.forEach(side=>ar.appendChild(makePanel(side)));
+  fitAll();
+  if(G.mode!=="duel") updateScores();
+  // splash
+  $("#spBig").textContent=`ROUND ${G.n}`;
+  $("#spSub").textContent=`${GAMES[game].icon} ${GAMES[game].name}`;
+  $("#spHint").textContent=GAMES[game].hint;
+  const help=BANK().help; $("#spHelp").textContent=help||""; $("#spHelp").style.display=help?"":"none";
+  $("#splash").classList.add("on"); SFX.round();
+  R.ready=false;
+  clearTimeout(splashT);
+  splashT=setTimeout(beginPlay,1500);
+}
+function beginPlay(){
+  if(!R || R.ready) return;
+  R.ready=true; $("#splash").classList.remove("on");
+  startTimer();
+}
+onTap($("#splash"), beginPlay);
+
+/* ---------- panels ---------- */
+function tagHTML(t){ const [txt,cls]=tagInfo(t); return `<span class="tag ${cls}">${txt}</span>`; }
+function teamName(side){ return side==="B"?"🔵 Blue team":side==="R"?"🔴 Red team":"🎓 Class"; }
+
+function makePanel(side){
+  const p=document.createElement("div"); p.className="panel "+side; p.dataset.side=side;
+  const {game,item}=R;
+  let tagT = item.t || (game==="spot" ? null : "+");
+  const head=`<div class="phead"><span class="team">${teamName(side)}</span>${game==="spot"?'<span class="tag neg">🔍 Find the error</span>':item.lab?'<span class="tag pct2">🔄 Change the time</span>':tagHTML(tagT)}</div>`;
+  let body="";
+  if(game==="choose"){
+    const s=esc(item.s).replace("___",'<span class="gap"></span>')+(item.t[0]==="%"?`<span class="pct">${item.t.slice(1)}%</span>`:"");
+    body=`<div class="prompt">${item.c?`<span class="ctx">${esc(item.c)}</span>`:""}${s}</div>
+      <div class="answers">${shuffle([item.a,...item.w]).map(o=>`<button class="btn ans" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  } else if(game==="transform"){
+    body=`<div class="prompt">${esc(item.s)}<span class="arrow">⬇ ${item.lab?esc(item.lab):TAGS[item.t][0]}</span></div>
+      <div class="answers">${shuffle([item.a,...item.w]).map(o=>`<button class="btn ans" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  } else if(game==="spot"){
+    const words=item.s.split(" ");
+    body=`<div class="prompt small">${item.c?`<span class="ctx">${esc(item.c)}</span>`:""}Which word is wrong?</div>
+      <div class="words">${words.map((w,i)=>`<button class="btn word" data-i="${i}" data-v="${esc(clean(w))}">${esc(w)}</button>`).join("")}</div>`;
+  } else if(game==="build"){
+    body=`<div class="built"><span class="ph">tap the words…</span></div>
+      <div class="words">${shuffleNotSame(item.w).map((w,i)=>`<button class="btn word" data-v="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+      <div class="endsw">ends with “ ${item.p} ”</div>`;
+  }
+  p.innerHTML=head+body+`<div class="lock"><b>❄️</b><span>Wait…</span></div>`;
+  p.querySelectorAll("button").forEach(b=>onTap(b,()=>answer(side,p,b)));
+  if(game==="build") p._step=0;
+  return p;
+}
+function shuffleNotSame(arr){ let s; let k=0; do{ s=shuffle(arr); k++; } while(k<20 && s.join(" ")===arr.join(" ")); return s; }
+
+function answer(side,p,b){
+  if(!R || R.over || !R.ready) return;
+  if(R.locks[side] && Date.now()<R.locks[side]) return;
+  if(b.classList.contains("tried")) return;
+  const {game,item}=R;
+  let correct=false, finished=false;
+  if(game==="choose"||game==="transform"){ correct = b.dataset.v===item.a; finished=correct; }
+  else if(game==="spot"){ correct = b.dataset.v===item.bad; finished=correct; }
+  else if(game==="build"){
+    if(b.classList.contains("used")) return;
+    correct = b.dataset.v===item.w[p._step];
+    if(correct){
+      p._step++; b.classList.add("used"); SFX.tap();
+      const built=p.querySelector(".built"); const ph=built.querySelector(".ph"); if(ph) ph.remove();
+      const sp=document.createElement("span"); sp.textContent=b.dataset.v + (p._step===item.w.length?item.p:""); built.appendChild(sp);
+      finished = p._step===item.w.length;
+      if(!finished) return;
+    }
+  }
+  if(correct && finished){
+    b.classList.add("ok"); p.classList.add("win");
+    return endRound(side);
+  }
+  // wrong
+  SFX.bad(); b.classList.add("bad"); setTimeout(()=>b.classList.remove("bad"),450);
+  if(G.mode==="duel"){
+    R.locks[side]=Date.now()+LOCK_MS;
+    const lk=p.querySelector(".lock"); lk.classList.add("on");
+    let left=Math.ceil(LOCK_MS/1000); lk.querySelector("span").textContent=`Wait ${left}…`;
+    const iv=setInterval(()=>{ left--; if(left<=0||R.over){ clearInterval(iv); lk.classList.remove("on"); } else lk.querySelector("span").textContent=`Wait ${left}…`; },1000);
+  } else {
+    // class mode: no rush — mark the wrong option and try again (point only at first try)
+    R.miss=true;
+    if(R.game!=="build") setTimeout(()=>b.classList.add("tried"),450);
+  }
+}
+
+/* ---------- timer ---------- */
+function startTimer(){
+  stopTimer();
+  const bar=$("#timerBar"), tw=$("#timer");
+  if(!cfg.time){ tw.style.visibility="hidden"; return; }
+  tw.style.visibility="visible"; tw.classList.remove("low");
+  const t0=performance.now(), dur=cfg.time*1000; let lastSec=-1;
+  const loop=now=>{
+    if(!R||R.over) return;
+    const left=Math.max(0,dur-(now-t0));
+    bar.style.transform=`scaleX(${left/dur})`;
+    const sec=Math.ceil(left/1000);
+    if(sec<=5){ tw.classList.add("low"); if(sec!==lastSec && sec>0){ SFX.tick(); } }
+    lastSec=sec;
+    if(left<=0){ SFX.time(); return endRound(null,null,true); }
+    timerRAF=requestAnimationFrame(loop);
+  };
+  bar.style.transform="scaleX(1)";
+  timerRAF=requestAnimationFrame(loop);
+}
+function stopTimer(){ cancelAnimationFrame(timerRAF); }
+
+/* ---------- round end ---------- */
+function solutionHTML(){
+  const {game,item}=R;
+  if(game==="choose"){
+    const s=esc(item.s).replace("___",`<em>${esc(item.a)}</em>`);
+    return `${item.c?`<div class="note" style="margin-top:0">${esc(item.c)}</div>`:""}<div class="sol">${s}</div>${item.n?`<div class="note">💡 ${esc(item.n)}</div>`:""}`;
+  }
+  if(game==="transform") return `<div class="note" style="margin-top:0">${esc(item.s)} ➜ ${item.lab?esc(item.lab):TAGS[item.t][0]}</div><div class="sol"><em>${esc(item.a)}</em></div>`;
+  if(game==="spot"){
+    const wrong=item.s.split(" ").map(w=>clean(w)===item.bad?`<s>${esc(w)}</s>`:esc(w)).join(" ");
+    return `${item.c?`<div class="note" style="margin-top:0">${esc(item.c)}</div>`:""}<div class="sol">${wrong}</div><div class="sol"><em>${esc(item.fix)}</em></div>`;
+  }
+  if(game==="build") return `<div class="sol"><em>${esc(item.w.join(" ")+item.p)}</em></div>`;
+}
+function endRound(winner, badBtn, timeout){
+  if(!R || R.over) return;
+  R.over=true; stopTimer();
+  let who="", cls="X";
+  if(winner){
+    G.score[winner]++; SFX.ok();
+    if(winner==="C"){ if(R.miss){ G.score.C--; who="✅ Correct!"; } else who="✅ Correct! +1"; cls="C"; }
+    else { who=winner==="B"?"🔵 Blue +1":"🔴 Red +1"; cls=winner; }
+  } else if(timeout){ who="⏰ Time's up!"; }
+  else if(badBtn){ who="❌ Not quite!"; cls="R"; }
+  else { who="👁 The answer"; }
+  updateScores();
+  // highlight correct option on panels
+  document.querySelectorAll(".panel button").forEach(b=>{
+    const v=b.dataset.v;
+    if((R.game==="choose"||R.game==="transform") && v===R.item.a) b.classList.add("ok");
+    if(R.game==="spot" && v===R.item.bad) b.classList.add("ok");
+  });
+  const last = G.n>=G.total;
+  setTimeout(()=>{
+    $("#resCard").innerHTML=`<div class="who ${cls}">${who}</div><div class="lbl">Correct answer</div>${solutionHTML()}
+      <button class="btn green nx" id="nextBtn">${last?"🏆 Results":"Next ▶"}</button>`;
+    $("#result").classList.add("on");
+    onTap($("#nextBtn"), nextRound);
+  }, winner?650:400);
+}
+onTap($("#skipBtn"), ()=>{ if(R && !R.over && G) { if(!R.ready) beginPlay(); endRound(null); } });
+
+/* ---------- final ---------- */
+function finish(){
+  stopTimer(); hideOverlays(); SFX.end(); confetti();
+  let html;
+  if(G.mode==="duel"){
+    const {B,R:r}=G.score;
+    const who = B>r?'<div class="who B">🏆 BLUE WINS!</div>': r>B?'<div class="who R">🏆 RED WINS!</div>':'<div class="who X">🤝 IT\'S A DRAW!</div>';
+    html=`${who}<div class="scores"><div style="background:var(--blue)">🔵 ${B}</div><div style="background:var(--red)">🔴 ${r}</div></div>`;
+  } else {
+    const c=G.score.C, t=G.total, pct=c/t;
+    const msg= pct>=.9?"🌟 AMAZING!": pct>=.7?"🎉 GREAT JOB!": pct>=.5?"👍 GOOD WORK!":"💪 KEEP TRYING!";
+    html=`<div class="who C">${msg}</div><div class="scores"><div style="background:var(--green)">⭐ ${c} / ${t}</div></div>`;
+  }
+  $("#finCard").innerHTML=html+`<div class="row"><button class="btn green" id="againBtn">🔁 Play again</button><button class="btn ghost" style="--c:#6a4be0;--d:#2b1773" id="homeBtn">🏠 Menu</button></div>`;
+  $("#final").classList.add("on");
+  onTap($("#againBtn"), ()=>{ hideOverlays(); startMatch(); });
+  onTap($("#homeBtn"), goMenu);
+}
+function confetti(){
+  const box=$("#confetti"); box.innerHTML="";
+  const cols=["#ffd23f","#2f8cff","#ff4b5c","#2fd27a","#ffffff","#b18cff"];
+  for(let i=0;i<90;i++){
+    const c=document.createElement("i");
+    c.style.left=Math.random()*100+"vw"; c.style.background=cols[i%cols.length];
+    c.style.animationDuration=(2.2+Math.random()*2.2)+"s"; c.style.animationDelay=(Math.random()*0.8)+"s";
+    box.appendChild(c);
+  }
+  setTimeout(()=>box.innerHTML="",5500);
+}
+function goMenu(){
+  stopTimer(); clearTimeout(splashT); hideOverlays(); R=null;
+  $("#game").classList.remove("on"); $("#start").classList.add("on");
+}
+onTap($("#menuBtn"), goMenu);
+onTap($("#muteBtn"), ()=>{ muted=!muted; $("#muteBtn").textContent=muted?"🔇":"🔊"; });
+onTap($("#fsBtn"), ()=>{ try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }catch(e){} });
+
+/* ---------- keyboard (teacher) ---------- */
+document.addEventListener("keydown",e=>{
+  if(!$("#game").classList.contains("on")) { if(e.key==="Enter" && $("#start").classList.contains("on")) startMatch(); return; }
+  if(e.key===" "||e.key==="Enter"||e.key==="ArrowRight"){
+    e.preventDefault();
+    if($("#splash").classList.contains("on")) beginPlay();
+    else if($("#result").classList.contains("on")) nextRound();
+  }
+  if(e.key==="a"||e.key==="A") { if(R && !R.over) { if(!R.ready) beginPlay(); endRound(null); } }
+  if(e.key==="m"||e.key==="M") $("#muteBtn").dispatchEvent(new PointerEvent("pointerdown"));
+  if(e.key==="f"||e.key==="F") $("#fsBtn").dispatchEvent(new PointerEvent("pointerdown"));
+  if(e.key==="Escape") goMenu();
+});
+
+/* ---------- topic screen ---------- */
+(function(){
+  const g=$("#tgrid");
+  Object.entries(TOPICS).forEach(([k,t])=>{
+    const b=document.createElement("button");
+    b.className="btn topic "+t.color;
+    b.innerHTML=`<span class="ic">${t.icon}</span><span class="nm">${esc(t.name)}</span><span class="ds">${esc(t.sub)}</span>`;
+    onTap(b,()=>{ TOPIC=k; $("#topicName").textContent=t.name; $("#gsTopic").textContent=t.icon+" "+t.name; SFX.tap();
+      buildGameCards(); $("#topics").classList.remove("on"); $("#gamesel").classList.add("on"); });
+    g.appendChild(b);
+  });
+  onTap($("#backBtn"),()=>{ $("#start").classList.remove("on"); $("#gamesel").classList.add("on"); SFX.tap(); });
+  onTap($("#backTopics"),()=>{ $("#gamesel").classList.remove("on"); $("#topics").classList.add("on"); SFX.tap(); });
+})();
+
+/* ---------- game select screen ---------- */
+const CARDS = [
+  {k:"choose",    color:"yellow", desc:"Tap the missing word"},
+  {k:"transform", color:"blue",   desc:"Change it: ✔ ✖ ? ⏳ 🏁"},
+  {k:"spot",      color:"red",    desc:"Find the wrong word"},
+  {k:"build",     color:"green",  desc:"Put the words in order"},
+  {k:"mix",       color:"purple", desc:"All 4 games, one after another"},
+];
+function cardExample(k){
+  const T=BANK();
+  if(k==="choose"){ const it=T.choose[0]; return esc(it.s).replace("___","<u>&nbsp;?&nbsp;</u>"); }
+  if(k==="transform"){ const it=T.transform[0]; return esc(it.s)+" ➜ "+(it.lab?esc(it.lab):TAGS[it.t][0].split(" ")[0]); }
+  if(k==="spot"){ const it=T.spot[0]; return it.s.split(" ").map(w=>clean(w)===it.bad?`<s>${esc(w)}</s>`:esc(w)).join(" "); }
+  if(k==="build"){ const it=T.build[0]; return shuffleNotSame(it.w).map(w=>`<b>${esc(w)}</b>`).join(""); }
+  return "⚡ 🔄 🔍 🧱";
+}
+function buildGameCards(){
+  const g=$("#ggrid"); g.innerHTML="";
+  CARDS.forEach(c=>{
+    const info = c.k==="mix" ? {name:"Mix", icon:"🎲"} : GAMES[c.k];
+    const b=document.createElement("button");
+    b.className="btn gcard "+c.color+(c.k==="mix"?" mix":"");
+    b.innerHTML=`<span class="ic">${info.icon}</span><span class="nm">${info.name}</span><span class="ds">${c.desc}</span><span class="ex ${c.k}">${cardExample(c.k)}</span>`;
+    onTap(b,()=>{ cfg.games = c.k==="mix" ? ["choose","transform","spot","build"] : [c.k];
+      $("#gameName").textContent = info.icon+" "+info.name; SFX.tap();
+      $("#gamesel").classList.remove("on"); $("#start").classList.add("on"); });
+    g.appendChild(b);
+  });
+}
+
+/* ---------- make text as big as possible (fits any screen) ---------- */
+function overflows(p){
+  if(p.scrollHeight>p.clientHeight+1) return true;
+  return [...p.querySelectorAll(".ans,.word,.prompt,.built")].some(e=>e.scrollWidth>e.clientWidth+1);
+}
+function fitPanel(p){
+  const built=p.querySelector(".built"); let saved=null;
+  if(built && R && R.game==="build"){ // measure with the full sentence in place
+    saved=built.innerHTML; built.style.minHeight="";
+    built.classList.add("measure");
+    built.innerHTML=R.item.w.map((w,i)=>`<span>${esc(w)}${i===R.item.w.length-1?R.item.p:""}</span>`).join("");
+  }
+  let k=1; p.style.setProperty("--k",k);
+  while(k>0.3 && overflows(p)){ k-=0.04; p.style.setProperty("--k",k.toFixed(2)); }
+  k*=0.86; p.style.setProperty("--k",k.toFixed(2)); // a bit of breathing room
+  if(saved!==null){ const h=built.offsetHeight; built.classList.remove("measure"); built.innerHTML=saved; built.style.minHeight=h+"px"; }
+}
+function fitAll(){ document.querySelectorAll("#arena .panel").forEach(p=>{ if(!p.querySelector(".built span:not(.ph)")) fitPanel(p); else fitPanel(p); }); }
+window.addEventListener("resize",()=>{ clearTimeout(window._ft); window._ft=setTimeout(fitAll,150); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+</script>
+</body>
+</html>
