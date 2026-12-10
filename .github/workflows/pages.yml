@@ -1,0 +1,40 @@
+# Publica la carpeta public/ en GitHub Pages en cada push a main.
+# BASE = subcarpeta de la web en github.io. Cuando se conecte el dominio propio (teacherandcoffee.es), dejar BASE vacío y SITE con el dominio.
+name: Publicar web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+env:
+  BASE: /web-teacherandcoffee
+  SITE: https://teacherandcoffee.github.io/web-teacherandcoffee
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar la web
+        run: |
+          cp -r public _site
+          rm -f _site/_headers
+          touch _site/.nojekyll
+          if [ -n "$BASE" ]; then
+            find _site -name '*.html' -print0 | xargs -0 sed -i -E "s#(href|src|action)=\"/([^/\"])#\1=\"$BASE/\2#g; s#(href|src)=\"/\"#\1=\"$BASE/\"#g"
+          fi
+          sed -i -E "s#https://[^<]*workers\.dev#$SITE#g" _site/sitemap.xml _site/robots.txt
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: dep
+        uses: actions/deploy-pages@v4
