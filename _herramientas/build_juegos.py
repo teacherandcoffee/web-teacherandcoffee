@@ -82,15 +82,14 @@ main=f'''<main id="inicio">
         </div>
         <div class="hx-sub in in4">
           <ul class="hx-meta">
-            <li>✨ Vocabulario y gramática</li>
-            <li>📚 Primaria y Secundaria</li>
+            <li>📚 Primaria, Secundaria y Bachillerato</li>
             <li>🖥️ Pizarra, ordenador y móvil</li>
           </ul>
         </div>
       </div>
       <div class="hx-me" aria-hidden="false">
         {hero_photo}
-        <img class="hx-photo gx-photo" src="../assets/jose-sorpresa.png" alt="José, de Teacher &amp; Coffee" width="875" height="1000">
+        <img class="hx-photo gx-photo" src="../assets/jose-juegos.png" alt="José, de Teacher &amp; Coffee" width="1156" height="1000">
         <span class="stk stk-nice" aria-hidden="true">¡Funciona<br>en clase!</span>
       </div>
     </div>
@@ -99,7 +98,7 @@ main=f'''<main id="inicio">
   <section id="juegos">
     <div class="wrap">
       <h2>Elige un <span class="accent">juego</span></h2>
-      <p class="gx-sub">Vocabulario y gramática en inglés. Por equipos, en duelo o con toda la clase a la vez.</p>
+      <p class="gx-sub">Por equipos, en duelo o con toda la clase a la vez.</p>
 {sections}      <p class="gx-tip"><b>Truco para la pizarra:</b> abre el juego y pulsa el botón de pantalla completa (arriba a la derecha). La primera vez puede tardar unos segundos en cargar, porque cada juego lo lleva todo dentro.</p>
     </div>
   </section>
