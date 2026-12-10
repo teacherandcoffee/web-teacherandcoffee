@@ -106,7 +106,7 @@ main=f'''<main id="inicio">
       </div>
       <div class="hx-me" aria-hidden="false">
         {hero_photo}
-        <img class="hx-photo" src="../assets/jose-recursos.png" alt="José, de Teacher &amp; Coffee" width="554" height="1000">
+        <img class="hx-photo" src="../assets/jose-juegos.png" alt="José, de Teacher &amp; Coffee" width="1156" height="1000">
       </div>
     </div>
   </section>
