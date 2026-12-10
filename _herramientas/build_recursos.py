@@ -6,9 +6,9 @@ home=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
 jue=open(os.path.join(ROOT,'juegos','index.html'),encoding='utf-8').read()
 head=home[:home.index('</head>')].replace('url(assets/','url(../assets/')
 head=re.sub(r'<title>.*?</title>','<title>Recursos para tu aula · Teacher &amp; Coffee</title>',head,flags=re.S)
-head=re.sub(r'<meta name="description"[^>]*>','<meta name="description" content="Recursos para descargar y usar en clase: imprimibles, material de Navidad y plantillas de IA para docentes. De profe a profe.">',head)
+head=re.sub(r'<meta name="description"[^>]*>','<meta name="description" content="Recursos para descargar y usar en clase. De profe a profe.">',head)
 head=re.sub(r'<meta property="og:title"[^>]*>','<meta property="og:title" content="Recursos para tu aula · Teacher &amp; Coffee">',head)
-head=re.sub(r'<meta property="og:description"[^>]*>','<meta property="og:description" content="Imprimibles, material de Navidad y plantillas de IA para descargar.">',head)
+head=re.sub(r'<meta property="og:description"[^>]*>','<meta property="og:description" content="Recursos para descargar y usar en clase.">',head)
 hdr=home[home.index('<header class="pn"'):home.index('</header>')+9].replace('href="#inicio"','href="../"').replace('href="#','href="../#')
 foot=home[home.index('<footer>'):home.index('</footer>')+9]
 contact=home[home.index('  <!-- CONTACTO -->'):home.index('</main>')].replace('href="#','href="../#')
@@ -32,8 +32,6 @@ G=[('Navidad',[
   [('Agujero a la izquierda',A+'30_my_english_helper/My_English_Helper_Agujero_Izquierda.pdf'),('Agujero en el centro',A+'30_my_english_helper/My_English_Helper_Agujero_Centro.pdf'),('Agujero a la derecha',A+'30_my_english_helper/My_English_Helper_Agujero_Derecha.pdf')]),
  ('31_verb_trio','Verb Trio','Primaria y ESO','El juego de cartas de los verbos irregulares: 60 verbos, 4 packs y 6 formas de jugar, con guía, solucionario y versión ahorro de tinta.',
   [('Descargar PDF',A+'31_verb_trio/Verb_Trio_teacherandcoffee_.pdf')]),
- ('08_roll_speak_learn_past_simple','Roll, Speak & Learn · Past Simple','ESO','Tablero de speaking con dado: cada casilla es una misión (TALK, ASK, FIX, NEGATIVE). Para proyectar, imprimir en color o fotocopiar.',
-  [('Para proyectar',A+'08_roll_speak_learn_past_simple/04_past_simple_oscuro.pdf'),('Color',A+'08_roll_speak_learn_past_simple/04_past_simple_crema.pdf'),('Blanco y negro',A+'08_roll_speak_learn_past_simple/04_past_simple_bn.pdf')]),
  ('10b_write_the_room_feelings_gratis','Write the Room · Feelings','Primaria y ESO','Actividad de movimiento: pistas por el aula, mensaje secreto, tarjetas en 3 niveles, ficha a color y en blanco y negro y hoja del profe.',
   [('Descargar PDF',A+'10b_write_the_room_feelings_gratis/Write_the_Room_Feelings_teacherandcoffee_.pdf')]),
  ('04_ascensor_mates','Mi ascensor de mates','Primaria','Plantillas en A4 y a medio tamaño con números y signos recortables para trabajar la suma y la resta de forma manipulativa.',
@@ -83,10 +81,11 @@ def card(i,t,lvl,d,links):
           <span class="gx-info"><span class="gx-lvl">{lvl}</span><span class="gx-t">{t}</span><span class="gx-d">{d}</span><span class="rd-btns{" many" if many else ""}">{btns}</span></span>
         </div>
 '''
-sections=''
-for name,items in G:
+sections='      <div class="gx-grid rd-grid">\n'+''.join(card(*x) for _,items in G for x in items)+'      </div>\n'
+for name,items in []:
     sections+=f'      <div class="rd-sec"><h3 class="gx-cat">{name}</h3>\n      <div class="gx-grid">\n'+''.join(card(*x) for x in items)+'      </div></div>\n'
 CSS='''<style>
+.rd-grid{margin-top:22px}
 .rd img{aspect-ratio:4/3;object-fit:cover}
 .rd-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .rd-btns .gx-btn{margin-top:0;text-decoration:none}
@@ -110,16 +109,9 @@ main=f'''<main id="inicio">
     <div class="hx-card">
       <div class="hx-copy">
         <h1 class="in in2">Recursos para tu aula, <em>de profe a profe</em></h1>
-        <p class="hx-lede in in3">Material para descargar y usar en clase: imprimibles, propuestas de Navidad y Halloween y plantillas de IA para docentes.</p>
+        <p class="hx-lede in in3">Material para descargar y usar mañana mismo en tu clase.</p>
         <div class="hx-ctas in in3">
           <a class="pbtn light" href="#descargas">Ver los recursos <span class="arw">↓</span></a>
-        </div>
-        <div class="hx-sub in in4">
-          <ul class="hx-meta">
-            <li>🖨️ Para imprimir</li>
-            <li>🎄 Navidad y Halloween</li>
-            <li>🤖 Plantillas de IA</li>
-          </ul>
         </div>
       </div>
       <div class="hx-me" aria-hidden="false">
@@ -132,7 +124,7 @@ main=f'''<main id="inicio">
   <section id="juegos" class="descargas-wrap">
     <div class="wrap" id="descargas">
       <h2>Elige un <span class="accent">recurso</span></h2>
-      <p class="gx-sub">Descárgalo, imprímelo o proyéctalo. ¿Buscas juegos para la pizarra? Están en <a href="../juegos/" style="color:#6236d6;font-weight:800">Juegos</a>.</p>
+      <p class="gx-sub">Usa los filtros para encontrar lo que necesitas. ¿Buscas juegos para la pizarra? Están en <a href="../juegos/" style="color:#6236d6;font-weight:800">Juegos</a>.</p>
       <div class="rd-filtros" role="search" aria-label="Filtrar recursos">
         <label><span>Etapa</span><select id="fE"><option value="">Todas</option><option value="infantil">Infantil</option><option value="primaria">Primaria</option><option value="eso">ESO</option><option value="bach">Bachillerato</option><option value="fp">FP</option></select></label>
         <label><span>Asignatura</span><select id="fA"><option value="">Todas</option><option value="ingles">Inglés</option><option value="mates">Matemáticas</option><option value="todas">Cualquier asignatura</option></select></label>
@@ -141,7 +133,7 @@ main=f'''<main id="inicio">
       </div>
       <p class="rd-n" id="fN" aria-live="polite"></p>
 {sections}      <p class="rd-vacio" id="f0" hidden>No hay recursos con esa combinación todavía. Prueba con otro filtro.</p>
-      <p class="gx-tip"><b>Plantillas de IA:</b> se suben una vez a ChatGPT y luego se usan con un comando corto. Revisa siempre lo que genera la IA antes de llevarlo a clase y no introduzcas datos personales del alumnado.</p>
+      <p class="gx-tip"><b>Si usas las plantillas de IA:</b> se suben una vez a ChatGPT y luego se usan con un comando corto. Revisa siempre lo que genera la IA antes de llevarlo a clase y no introduzcas datos personales del alumnado.</p>
     </div>
   </section>
 
