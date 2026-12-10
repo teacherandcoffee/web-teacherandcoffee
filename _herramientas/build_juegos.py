@@ -22,7 +22,6 @@ G=[('Inglés',[
  ('thunder-catchers','Thunder Catchers','Primaria y ESO','Atrapa las palabras que caen de la tormenta antes de que se escapen.'),
  ('spell-racers','Spell Racers','Primaria y ESO','Devuelve las letras a las palabras y gana la carrera.'),
  ('galaxy-blasters','Galaxy Blasters','Primaria y ESO','Defiende la galaxia: dispara al dibujo o a la palabra correcta.'),
- ('christmas-bingo','Christmas Picture Bingo','Primaria','Bingo navideño de vocabulario que la pizarra canta en voz alta.'),
  ('grammar-arena-2','Grammar Arena · 4 niveles','Primaria y ESO','Starter, Explorer, Champion y Legend: temas de gramática por equipos o en modo clase.'),
  ('grammar-castle','Grammar Castle','Primaria y ESO','Defiende el castillo: cada respuesta bien hecha frena el asedio.'),
  ('gate-runner','Gate Runner','Primaria y ESO','Corre y cruza la puerta con la opción gramatical correcta.'),
