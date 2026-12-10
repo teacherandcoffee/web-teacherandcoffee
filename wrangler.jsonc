@@ -1,6 +1,6 @@
 {
   // Web estática de Teacher & Coffee: Cloudflare sirve los archivos tal cual.
-  "name": "web",
+  "name": "web-teacherandcoffee",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
