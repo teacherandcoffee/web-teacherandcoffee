@@ -5,9 +5,9 @@ home=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
 head=home[:home.index('</head>')]
 head=head.replace('url(assets/','url(../assets/')
 head=re.sub(r'<title>.*?</title>','<title>Juegos para la pizarra · Teacher &amp; Coffee</title>',head,flags=re.S)
-head=re.sub(r'<meta name="description"[^>]*>','<meta name="description" content="Juegos gratis de vocabulario y gramática en inglés para la pizarra digital, de Primaria a Bachillerato. De profe a profe.">',head)
+head=re.sub(r'<meta name="description"[^>]*>','<meta name="description" content="Juegos para aprender inglés en Primaria y Secundaria, pensados para la pizarra digital. De profe a profe.">',head)
 head=re.sub(r'<meta property="og:title"[^>]*>','<meta property="og:title" content="Juegos para tu pizarra · Teacher &amp; Coffee">',head)
-head=re.sub(r'<meta property="og:description"[^>]*>','<meta property="og:description" content="Juegos gratis de vocabulario y gramática en inglés, de Primaria a Bachillerato.">',head)
+head=re.sub(r'<meta property="og:description"[^>]*>','<meta property="og:description" content="Juegos para aprender inglés en Primaria y Secundaria.">',head)
 hdr=home[home.index('<header class="pn"'):home.index('</header>')+9]
 hdr=hdr.replace('href="#inicio"','href="../"').replace('href="#','href="../#')
 foot=home[home.index('<footer>'):home.index('</footer>')+9]
@@ -46,7 +46,7 @@ for name,items in G:
 sections+='      <h3 class="gx-cat">Muy pronto</h3>\n      <div class="gx-grid">\n'+''.join(card(*x,soon=True) for x in SOON)+'      </div>\n'
 CSS='''<style>
 /* ===== Página de juegos ===== */
-.gx-photo{transform:scaleX(-1)}
+.gx-photo{}
 #juegos{background:#f6f3ff;padding-top:64px}
 #juegos h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#2a1f6e}
 #juegos h2 .accent{color:#6236d6}
@@ -76,21 +76,21 @@ main=f'''<main id="inicio">
     <div class="hx-card">
       <div class="hx-copy">
         <h1 class="in in2">Juegos para tu pizarra, <em>de profe a profe</em></h1>
-        <p class="hx-lede in in3">Juegos gratis de vocabulario y gramática en inglés. Elige uno, ponlo a pantalla completa y a jugar con toda la clase.</p>
+        <p class="hx-lede in in3">Juegos para aprender inglés en Primaria y Secundaria. Elige uno, ponlo a pantalla completa y a jugar con toda la clase.</p>
         <div class="hx-ctas in in3">
           <a class="pbtn light" href="#juegos">Elegir un juego <span class="arw">↓</span></a>
         </div>
         <div class="hx-sub in in4">
           <ul class="hx-meta">
             <li>🎮 10 juegos</li>
-            <li>✅ Gratis y sin registro</li>
+            <li>📚 Primaria y Secundaria</li>
             <li>🖥️ Pizarra, ordenador y móvil</li>
           </ul>
         </div>
       </div>
       <div class="hx-me" aria-hidden="false">
         {hero_photo}
-        <img class="hx-photo gx-photo" src="../assets/jose-presenta.png" alt="José presentando los juegos" width="684" height="1000">
+        <img class="hx-photo gx-photo" src="../assets/jose.png" alt="José, de Teacher &amp; Coffee" width="580" height="1000">
         <span class="stk stk-nice" aria-hidden="true">¡Funciona<br>en clase!</span>
       </div>
     </div>
@@ -99,7 +99,7 @@ main=f'''<main id="inicio">
   <section id="juegos">
     <div class="wrap">
       <h2>Elige un <span class="accent">juego</span></h2>
-      <p class="gx-sub">De Primaria a Bachillerato. Por equipos, en duelo o con toda la clase a la vez.</p>
+      <p class="gx-sub">Vocabulario y gramática en inglés. Por equipos, en duelo o con toda la clase a la vez.</p>
 {sections}      <p class="gx-tip"><b>Truco para la pizarra:</b> abre el juego y pulsa el botón de pantalla completa (arriba a la derecha). La primera vez puede tardar unos segundos en cargar, porque cada juego lo lleva todo dentro.</p>
     </div>
   </section>
