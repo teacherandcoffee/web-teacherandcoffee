@@ -13,7 +13,7 @@ hdr=home[home.index('<header class="pn"'):home.index('</header>')+9].replace('hr
 foot=home[home.index('<footer>'):home.index('</footer>')+9]
 contact=home[home.index('  <!-- CONTACTO -->'):home.index('</main>')].replace('href="#','href="../#')
 scr=home[home.index('<script>',home.index('</footer>')):]
-scr=scr[:scr.index("  if(document.getElementById('hero-screen')){")]+'})();\n</script>\n'
+scr=scr[:scr.index('</body>')]
 hero_photo=home[home.index('<svg class="hx-blob"'):home.index('<img class="hx-photo"')].rstrip()
 gcss=jue[jue.index('<style>\n/* ===== Página de juegos'):jue.index('</style>',jue.index('/* ===== Página de juegos'))+8]
 A='../assets/banco/'

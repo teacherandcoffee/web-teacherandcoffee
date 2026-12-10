@@ -165,7 +165,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 .ga-start .topics{display:flex;flex-wrap:wrap;gap:1cqw;justify-content:center;margin-top:3cqw;max-width:70cqw}
 .ga-start .topics span{font-size:2.2cqw;font-weight:600;padding:.6cqw 1.6cqw;border-radius:99px;background:rgba(255,255,255,.12)}
 
-/* El Club de la Lupa · mapa */
+/* estilos antiguos */
 .lp{background:linear-gradient(135deg,#5ad1ff 0%,#8b7bff 55%,#ff8fd0 100%)}
 .lp .map{position:absolute;inset:4cqw 4cqw 4cqw 4cqw;border-radius:3cqw;background:#bff0c8;box-shadow:inset 0 0 0 .6cqw rgba(255,255,255,.7);overflow:hidden}
 .lp .map::before{content:"";position:absolute;left:-5%;right:-5%;top:52%;height:7cqw;background:#e9d8a6;transform:rotate(-6deg)}
@@ -181,7 +181,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 .lp .mission small{display:block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.9cqw;color:#ffd23f}
 .lp .mission p{font-weight:600;font-size:2.5cqw;line-height:1.25}
 .lp .clue{position:absolute;z-index:4;right:6cqw;top:6cqw;background:#ffd23f;color:#2b1b4f;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:2.4cqw;padding:1cqw 2cqw;border-radius:1.6cqw;box-shadow:0 .6cqw 0 #c98a0c;animation:okp 2.6s ease-in-out infinite}
-/* Lupa · inicio */
+/* estilos antiguos */
 .lp-start{display:grid;place-items:center;text-align:center}
 .lp-start .planet{position:absolute;right:-6cqw;top:-6cqw;width:22cqw;height:22cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a0,#ffc93c 55%,#ff8a3d);box-shadow:0 0 4cqw rgba(255,201,60,.8)}
 .lp-start .logo{display:flex;align-items:center;gap:1.6cqw;justify-content:center}
@@ -190,7 +190,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacin
 .lp-start .levels{display:flex;gap:1.2cqw;justify-content:center;margin-top:3cqw}
 .lp-start .levels span{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:2.6cqw;background:#fff;color:#5a3fd1;padding:.8cqw 2cqw .4cqw;border-radius:1.4cqw;box-shadow:0 .5cqw 0 #5a3fd1}
 
-/* Roll, Speak & Learn · tablero */
+/* estilos antiguos */
 .rl{background:radial-gradient(circle at 20% 10%,#3b2a8f 0,transparent 45%),linear-gradient(160deg,#1b1446,#2d1b69)}
 .rl .head{position:absolute;left:4cqw;right:4cqw;top:3cqw;display:flex;justify-content:space-between;align-items:center}
 .rl .head b{font-weight:700;font-size:3.4cqw;color:#ffd23f}
@@ -1218,131 +1218,6 @@ footer .ft-legal a{font-weight:600;color:var(--muted)}
 
 
   <!-- RECURSOS -->
-  <section id="banco" hidden style="display:none">
-    <div class="wrap">
-      <div class="rhead">
-        <div>
-          <span class="label">Recursos</span>
-          <h2>Recursos para tu aula</h2>
-        </div>
-        <label class="rsearch"><span aria-hidden="true">🔍</span><input id="rq" type="search" placeholder="Buscar un recurso…" aria-label="Buscar un recurso"></label>
-      </div>
-      <div class="rtools">
-        <div class="rrow"><span class="rlab">Nivel</span><div class="scroller"><div class="filters" role="group" aria-label="Filtrar por etapa">
-          <button id="f-all" data-v="all" aria-pressed="true">Todas</button>
-          <button id="f-inf" data-v="infantil" aria-pressed="false">Infantil</button>
-          <button id="f-pri" data-v="primaria" aria-pressed="false">Primaria</button>
-          <button id="f-sec" data-v="secundaria" aria-pressed="false">ESO</button>
-          <button id="f-bach" data-v="bachillerato" aria-pressed="false">Bachillerato</button>
-          <button id="f-fp" data-v="fp" aria-pressed="false">FP</button>
-        </div></div></div>
-        <div class="rrow"><span class="rlab">Asignatura</span><div class="scroller"><div class="specs" role="group" aria-label="Filtrar por asignatura">
-          <button data-s="all" aria-pressed="true">Todas</button>
-          <button data-s="ingles" aria-pressed="false">Inglés</button>
-          <button data-s="lengua" aria-pressed="false">Lengua</button>
-          <button data-s="matematicas" aria-pressed="false">Matemáticas</button>
-          <button data-s="ele" aria-pressed="false">Español (ELE)</button>
-        </div></div></div>
-        <div class="rrow"><span class="rlab">Tipo</span><div class="scroller"><div class="types" role="group" aria-label="Filtrar por tipo">
-          <button data-t="all" aria-pressed="true">Todos</button>
-          <button data-t="imprimible" aria-pressed="false">🖨️ Imprimibles</button>
-          <button data-t="pizarra" aria-pressed="false">🎮 Juegos para la pizarra</button>
-          <button data-t="ia" aria-pressed="false">🤖 Plantillas IA</button>
-        </div></div></div>
-        <div class="rrow"><span class="rlab">Acceso</span><div class="scroller"><div class="accs" role="group" aria-label="Filtrar por acceso">
-          <button data-a="all" aria-pressed="true">Todos</button>
-          <button data-a="gratis" aria-pressed="false">Gratis</button>
-          <button data-a="pago" aria-pressed="false">De pago</button>
-        </div></div></div>
-      </div>
-      <p class="rcount" id="rcount"></p>
-      <div class="rgrid" id="rgrid">
-        <article class="rc bk" tabindex="0" role="button" aria-label="Infografías con IA (/infografia)" data-id="01_infografias_ia" data-stage="primaria secundaria bachillerato fp" data-spec="ingles lengua matematicas ele" data-type="ia" data-acc="gratis" data-q="plantilla para chatgpt: la subes una vez y con el comando /infografia asignatura, curso, tema te crea una infografía ilustrada de una página para proyectar o colgar en el aula. ia chatgpt plantilla infografía todos">
-          <div class="bk-img"><img src="assets/banco/01_infografias_ia/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge free">GRATIS</span></div>
-          <div class="bk-b"><h3>Infografías con IA (/infografia)</h3><div class="bk-tags"><span class="t-lvl">Primaria · ESO · Bachillerato · FP</span><span class="t-sub">🤖 Todas las áreas</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="Christmas Picture Bingo" data-id="05_christmas_bingo" data-stage="infantil primaria" data-spec="ingles" data-type="imprimible pizarra" data-acc="gratis" data-q="bingo de navidad en blanco y negro para colorear: cartones de 2, 4, 6 u 8 por folio, con palabra o solo dibujo, hoja del profe con 3 niveles (palabra, pista, adivinanza) y pizarra digital que lo canta. navidad bingo vocabulario imprimible pizarra infantil a 6.º primaria">
-          <div class="bk-img"><img src="assets/banco/05_christmas_bingo/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge free">GRATIS</span></div>
-          <div class="bk-b"><h3>Christmas Picture Bingo</h3><div class="bk-tags"><span class="t-lvl">Infantil · Primaria</span><span class="t-sub">🖨️ Inglés</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="Calendario de adviento de retos en inglés" data-id="06_calendario_adviento" data-stage="primaria secundaria" data-spec="ingles" data-type="imprimible" data-acc="gratis" data-q="15 mini retos de speaking de 2 minutos, uno por día de clase hasta vacaciones. se colorea al hacerlo. 3 diseños (casillas, árbol, tarjetas para el bote) en versión primaria (a1) y eso (a2). b/n. navidad speaking imprimible b/n primaria (a1) y eso (a2)">
-          <div class="bk-img"><img src="assets/banco/06_calendario_adviento/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge free">GRATIS</span></div>
-          <div class="bk-b"><h3>Calendario de adviento de retos en inglés</h3><div class="bk-tags"><span class="t-lvl">Primaria · ESO</span><span class="t-sub">🖨️ Inglés</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="Roll, Speak &amp; Learn · Pack 21 tableros de tiempos verbales" data-id="09_roll_speak_learn_pack" data-stage="secundaria bachillerato" data-spec="ingles" data-type="imprimible pizarra" data-acc="pago" data-q="21 tableros de speaking en orden de enseñanza (de present simple a mixed tenses, con los &#x27;vs&#x27; y los condicionales), en 3 versiones (oscuro, crema, b/n), solucionario y juego digital para la pizarra con equipos, robo y casillas doradas. speaking tiempos verbales tablero imprimible pizarra 1.º eso a 2.º bach">
-          <div class="bk-img"><img src="assets/banco/09_roll_speak_learn_pack/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge pay">6,90 €</span></div>
-          <div class="bk-b"><h3>Roll, Speak &amp; Learn · Pack 21 tableros de tiempos verbales</h3><div class="bk-tags"><span class="t-lvl">ESO · Bachillerato</span><span class="t-sub">🖨️ Inglés</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="Write the Room · Pack de vocabulario (21 temas)" data-id="10_write_the_room" data-stage="primaria secundaria" data-spec="ingles" data-type="imprimible" data-acc="pago" data-q="pistas repartidas por el aula y mensaje secreto: el alumno busca las tarjetas, escribe la palabra y saca la letra. 21 temas de vocabulario, 3 niveles de tarjetas (lupas), ficha a color y b/n, ficha a mitad de folio y hoja del profe. vocabulario movimiento imprimible multinivel 5.º-6.º primaria y 1.º-2.º eso (a1-a2)">
-          <div class="bk-img"><img src="assets/banco/10_write_the_room/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge pay">7,90 €</span></div>
-          <div class="bk-b"><h3>Write the Room · Pack de vocabulario (21 temas)</h3><div class="bk-tags"><span class="t-lvl">Primaria · ESO</span><span class="t-sub">🖨️ Inglés</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="Grammar Arena (entrega 2) · 4 niveles" data-id="12_grammar_arena_2" data-stage="primaria secundaria bachillerato" data-spec="ingles" data-type="pizarra" data-acc="gratis" data-q="la versión grande: 4 niveles (starter, explorer, champion y legend), 36 temas, 4 juegos + mix para elegir la gramática del examen, duelo o modo clase, estrellas, rangos y repaso de fallos. también en el móvil, sin registro. gramática pizarra digital juego móvil duelo a1 a b1">
-          <div class="bk-img"><img src="assets/banco/12_grammar_arena_2/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge free">GRATIS</span></div>
-          <div class="bk-b"><h3>Grammar Arena (entrega 2) · 4 niveles</h3><div class="bk-tags"><span class="t-lvl">Primaria · ESO · Bachillerato</span><span class="t-sub">🎮 Inglés</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="English Case Files · Level A1+ (1.º-2.º ESO)" data-id="18_english_case_files_a1plus" data-stage="secundaria" data-spec="ingles" data-type="imprimible pizarra" data-acc="pago" data-q="librito de casos de detective en inglés (a5, 24 páginas): cada caso se resuelve leyendo pistas y descartando sospechosos, con gramática y vocabulario del nivel a1+. versión para imprimir y doblar, versión para proyectar y soluciones para el profe. detectives lectura inglés librito imprimible pizarra 1.º-2.º eso">
-          <div class="bk-img"><img src="assets/banco/18_english_case_files_a1plus/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge pay">4,90 €</span></div>
-          <div class="bk-b"><h3>English Case Files · Level A1+ (1.º-2.º ESO)</h3><div class="bk-tags"><span class="t-lvl">ESO</span><span class="t-sub">🖨️ Inglés</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="Crea tus juegos con comandos de ChatGPT" data-id="02_juegos_con_comandos_ia" data-stage="infantil primaria secundaria" data-spec="ingles lengua matematicas ele" data-type="ia" data-acc="gratis" data-q="una sola plantilla con 5 comandos (/tablero, /quienesquien, /tabu, /domino, /bingo) para generar juegos de clase de cualquier tema con estilo de videojuego indie. añade &#x27;bn&#x27; para blanco y negro. ia chatgpt plantilla juegos todos">
-          <div class="bk-img"><img src="assets/banco/02_juegos_con_comandos_ia/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge free">GRATIS</span></div>
-          <div class="bk-b"><h3>Crea tus juegos con comandos de ChatGPT</h3><div class="bk-tags"><span class="t-lvl">Infantil · Primaria · ESO</span><span class="t-sub">🤖 Todas las áreas</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="Ascensor de mates" data-id="04_ascensor_mates" data-stage="primaria" data-spec="matematicas" data-type="imprimible" data-acc="gratis" data-q="3 plantillas en a4 y a5 más números y signos recortables para trabajar el cálculo de forma manipulativa. matemáticas manipulativo imprimible primaria">
-          <div class="bk-img"><img src="assets/banco/04_ascensor_mates/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge free">GRATIS</span></div>
-          <div class="bk-b"><h3>Ascensor de mates</h3><div class="bk-tags"><span class="t-lvl">Primaria</span><span class="t-sub">🖨️ Matemáticas</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="Dados de Navidad 3D para hablar en inglés" data-id="07_dados_navidad_3d" data-stage="primaria secundaria" data-spec="ingles" data-type="imprimible" data-acc="gratis" data-q="manualidad que acaba en speaking: colorean, recortan y montan su dado. talking dice (pregunta en cada cara, primaria y eso), story dice (who, where, what + hoja de historia) y dado en blanco. navidad speaking manualidad b/n primaria y eso">
-          <div class="bk-img"><img src="assets/banco/07_dados_navidad_3d/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge free">GRATIS</span></div>
-          <div class="bk-b"><h3>Dados de Navidad 3D para hablar en inglés</h3><div class="bk-tags"><span class="t-lvl">Primaria · ESO</span><span class="t-sub">🖨️ Inglés</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="Roll, Speak &amp; Learn · Past Simple" data-id="08_roll_speak_learn_past_simple" data-stage="secundaria" data-spec="ingles" data-type="imprimible" data-acc="gratis" data-q="tablero de speaking con dado: cada casilla es una misión (talk, ask, fix, negative). en 3 versiones: para proyectar, imprimir en color y fotocopiar. speaking tiempos verbales tablero imprimible 1.º-4.º eso">
-          <div class="bk-img"><img src="assets/banco/27_the_missing_spell/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge free">GRATIS</span></div>
-          <div class="bk-b"><h3>Roll, Speak &amp; Learn · Past Simple</h3><div class="bk-tags"><span class="t-lvl">ESO</span><span class="t-sub">🖨️ Inglés</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="Write the Room · Feelings · muestra" data-id="10b_write_the_room_feelings_gratis" data-stage="primaria secundaria" data-spec="ingles" data-type="imprimible" data-acc="gratis" data-q="un tema completo del pack write the room para probarlo en clase: pistas por el aula, mensaje secreto, 3 niveles de tarjetas, ficha a color y b/n y hoja del profe. vocabulario movimiento imprimible multinivel 5.º-6.º primaria y 1.º-2.º eso (a1-a2)">
-          <div class="bk-img"><img src="assets/banco/10b_write_the_room_feelings_gratis/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge free">GRATIS</span></div>
-          <div class="bk-b"><h3>Write the Room · Feelings · muestra</h3><div class="bk-tags"><span class="t-lvl">Primaria · ESO</span><span class="t-sub">🖨️ Inglés</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="Grammar Arena (entrega 1)" data-id="11_grammar_arena_1" data-stage="primaria secundaria" data-spec="ingles" data-type="pizarra" data-acc="gratis" data-q="juegos de gramática para la pizarra digital: 4 juegos por tema (choose fast, transform it, spot the mistake, build it) o mix, en duelo azul contra rojo o en modo clase. sin registro. gramática pizarra digital juego duelo primaria a eso (+ futures 1.º bach)">
-          <div class="bk-img"><img src="assets/banco/11_grammar_arena_1/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge free">GRATIS</span></div>
-          <div class="bk-b"><h3>Grammar Arena (entrega 1)</h3><div class="bk-tags"><span class="t-lvl">Primaria · ESO</span><span class="t-sub">🎮 Inglés</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="Grammar Arena · Español (ELE)" data-id="13_grammar_arena_espanol" data-stage="" data-spec="ele" data-type="pizarra" data-acc="gratis" data-q="grammar arena para alumnos que aprenden español: 38 temas en 4 niveles (inicio, explorador, campeón, leyenda), de ser/estar al subjuntivo. menús en español sencillo, sin vosotros. ele gramática pizarra digital juego alumnos de español como lengua extranjera">
-          <div class="bk-img"><img src="assets/banco/13_grammar_arena_espanol/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge free">GRATIS</span><span class="bk-soon">Muy pronto</span></div>
-          <div class="bk-b"><h3>Grammar Arena · Español (ELE)</h3><div class="bk-tags"><span class="t-lvl">ELE A1-B1</span><span class="t-sub">🎮 Español (ELE)</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="El Club de la Lupa" data-id="14_club_de_la_lupa" data-stage="primaria" data-spec="lengua" data-type="pizarra" data-acc="gratis" data-q="juego de detectives de lectura y lógica para la pizarra: los animales del cole rayuela son sospechosos y la clase descubre al culpable leyendo pistas. 6 cursos con misiones, caso del jefe y caso sorpresa infinito. comprensión lectora lógica detectives pizarra digital 1.º-4.º primaria (hasta 6.º)">
-          <div class="bk-img"><img src="assets/banco/14_club_de_la_lupa/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge free">GRATIS</span><span class="bk-soon">Muy pronto</span></div>
-          <div class="bk-b"><h3>El Club de la Lupa</h3><div class="bk-tags"><span class="t-lvl">Primaria</span><span class="t-sub">🎮 Lengua / comprensión lectora</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="Código Lupa · Expedientes" data-id="15_codigo_lupa" data-stage="primaria" data-spec="lengua" data-type="pizarra" data-acc="gratis" data-q="la versión para mayores del club de la lupa: agencia secreta, planos tipo blueprint e interrogatorios. 3 niveles (agente, inspector, élite) con 18 expedientes y reconstrucción paso a paso del razonamiento. comprensión lectora lógica detectives pizarra digital 4.º-6.º primaria">
-          <div class="bk-img"><img src="assets/banco/15_codigo_lupa/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge free">GRATIS</span><span class="bk-soon">Muy pronto</span></div>
-          <div class="bk-b"><h3>Código Lupa · Expedientes</h3><div class="bk-tags"><span class="t-lvl">Primaria</span><span class="t-sub">🎮 Lengua / pensamiento lógico</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="English Case Files · Level A1 (5.º-6.º Primaria)" data-id="17_english_case_files_a1" data-stage="primaria" data-spec="ingles" data-type="imprimible pizarra" data-acc="pago" data-q="librito de casos de detective en inglés (a5, 24 páginas): cada caso se resuelve leyendo pistas y descartando sospechosos, con gramática y vocabulario del nivel a1. versión para imprimir y doblar, versión para proyectar y soluciones para el profe. detectives lectura inglés librito imprimible pizarra 5.º-6.º primaria">
-          <div class="bk-img"><img src="assets/banco/17_english_case_files_a1/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge pay">4,90 €</span></div>
-          <div class="bk-b"><h3>English Case Files · Level A1 (5.º-6.º Primaria)</h3><div class="bk-tags"><span class="t-lvl">Primaria</span><span class="t-sub">🖨️ Inglés</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="English Case Files · Level A2+ (3.º-4.º ESO)" data-id="19_english_case_files_a2plus" data-stage="secundaria" data-spec="ingles" data-type="imprimible pizarra" data-acc="pago" data-q="librito de casos de detective en inglés (a5, 24 páginas): cada caso se resuelve leyendo pistas y descartando sospechosos, con gramática y vocabulario del nivel a2+. versión para imprimir y doblar, versión para proyectar y soluciones para el profe. detectives lectura inglés librito imprimible pizarra 3.º-4.º eso">
-          <div class="bk-img"><img src="assets/banco/19_english_case_files_a2plus/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge pay">4,90 €</span></div>
-          <div class="bk-b"><h3>English Case Files · Level A2+ (3.º-4.º ESO)</h3><div class="bk-tags"><span class="t-lvl">ESO</span><span class="t-sub">🖨️ Inglés</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="English Case Files · Level B1+ (1.º Bachillerato)" data-id="20_english_case_files_b1plus" data-stage="bachillerato" data-spec="ingles" data-type="imprimible pizarra" data-acc="pago" data-q="librito de casos de detective en inglés (a5, 24 páginas): cada caso se resuelve leyendo pistas y descartando sospechosos, con gramática y vocabulario del nivel b1+. versión para imprimir y doblar, versión para proyectar y soluciones para el profe. detectives lectura inglés librito imprimible pizarra 1.º bachillerato">
-          <div class="bk-img"><img src="assets/banco/20_english_case_files_b1plus/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge pay">4,90 €</span></div>
-          <div class="bk-b"><h3>English Case Files · Level B1+ (1.º Bachillerato)</h3><div class="bk-tags"><span class="t-lvl">Bachillerato</span><span class="t-sub">🖨️ Inglés</span></div></div>
-        </article>
-        <article class="rc bk" tabindex="0" role="button" aria-label="English Case Files · Level B2 (2.º Bachillerato)" data-id="21_english_case_files_b2" data-stage="bachillerato" data-spec="ingles" data-type="imprimible pizarra" data-acc="pago" data-q="librito de casos de detective en inglés (a5, 24 páginas): cada caso se resuelve leyendo pistas y descartando sospechosos, con gramática y vocabulario del nivel b2. versión para imprimir y doblar, versión para proyectar y soluciones para el profe. detectives lectura inglés librito imprimible pizarra 2.º bachillerato">
-          <div class="bk-img"><img src="assets/banco/21_english_case_files_b2/thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="bk-badge pay">4,90 €</span></div>
-          <div class="bk-b"><h3>English Case Files · Level B2 (2.º Bachillerato)</h3><div class="bk-tags"><span class="t-lvl">Bachillerato</span><span class="t-sub">🖨️ Inglés</span></div></div>
-        </article>
-        <div class="rempty" id="rempty" hidden><b>Muy pronto</b>Estamos preparando recursos con estos filtros.</div>
-      </div>
-      
-    </div>
-  </section>
-
   <!-- FORMACIÓN -->
   <section id="formacion">
     <div class="wrap">
@@ -1388,17 +1263,6 @@ footer .ft-legal a{font-weight:600;color:var(--muted)}
 </main>
 
 
-<dialog class="bkm" id="bkm" aria-labelledby="bkm-t">
-  <button class="bkm-x" type="button" aria-label="Cerrar">×</button>
-  <div class="bkm-gal"><div class="bkm-track" id="bkm-track"></div><button class="bkm-nav prev" type="button" aria-label="Anterior">‹</button><button class="bkm-nav next" type="button" aria-label="Siguiente">›</button><div class="bkm-dots" id="bkm-dots"></div></div>
-  <div class="bkm-info">
-    <div class="bkm-badges" id="bkm-badges"></div>
-    <h3 id="bkm-t"></h3>
-    <p class="bkm-d" id="bkm-d"></p>
-    <dl class="bkm-dl" id="bkm-dl"></dl>
-    <div class="bkm-act" id="bkm-act"></div>
-  </div>
-</dialog>
 <footer>
   <div class="wrap ft">
     <span class="ft-brand"><b>Teacher &amp; Coffee</b> · De profe a profe</span>
@@ -1443,162 +1307,6 @@ footer .ft-legal a{font-weight:600;color:var(--muted)}
   window.addEventListener('resize', function(){ if(window.innerWidth > 980) closeSheet(); });
   document.querySelectorAll('[data-stage-link]').forEach(function(a){
     a.addEventListener('click', function(){ if(window.tcSetStage) window.tcSetStage(a.getAttribute('data-stage-link')); });
-  });
-
-  if(document.getElementById('hero-screen')){
-  /* Carrusel de la portada */
-  var hs = document.querySelectorAll('#hero-screen .slide'), dots = document.getElementById('dots'), cap = document.getElementById('cap');
-  var caps = ['Grammar Arena <span>· duelo Azul contra Rojo</span>','El Club de la Lupa <span>· misión en el mapa</span>','Roll, Speak &amp; Learn <span>· turno del equipo Fox</span>','Christmas Bingo <span>· cantando palabras</span>'];
-  var cur = 0, timer;
-  hs.forEach(function(s, i){
-    var b = document.createElement('button'); b.id = 'dot-' + i; b.setAttribute('aria-label', 'Ver juego ' + (i+1));
-    b.addEventListener('click', function(){ go(i); restart(); }); dots.appendChild(b);
-  });
-  var prog = document.getElementById('prog');
-  function go(i){
-    var old = cur; cur = i;
-    hs.forEach(function(s, j){ s.classList.toggle('on', j === i); s.classList.toggle('prev', j === old && j !== i); s.tabIndex = j === i ? 0 : -1; });
-    prog.classList.remove('run'); void prog.offsetWidth; if(!reduce) prog.classList.add('run');
-    Array.prototype.forEach.call(dots.children, function(d, j){ d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
-    cap.innerHTML = caps[i];
-  }
-  function restart(){ clearInterval(timer); if(!reduce) timer = setInterval(function(){ go((cur+1) % hs.length); }, 5000); }
-  document.getElementById('prevG').addEventListener('click', function(){ go((cur - 1 + hs.length) % hs.length); restart(); });
-  document.getElementById('nextG').addEventListener('click', function(){ go((cur + 1) % hs.length); restart(); });
-  var hsc = document.getElementById('hero-screen');
-  hsc.addEventListener('mouseenter', function(){ clearInterval(timer); prog.style.animationPlayState='paused'; });
-  hsc.addEventListener('mouseleave', function(){ prog.style.animationPlayState='running'; restart(); });
-  go(0); restart();
-
-  }
-  /* Pantallas de cada juego */
-  document.querySelectorAll('.game').forEach(function(g){
-    var slides = g.querySelectorAll('.screen .slide'), btns = g.querySelectorAll('.views button');
-    btns.forEach(function(b){
-      b.addEventListener('click', function(){
-        var i = +b.getAttribute('data-i');
-        slides.forEach(function(s, j){ s.classList.toggle('on', j === i); });
-        btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      });
-    });
-  });
-
-  /* Filas de filtros: flechas para ver más + arrastre */
-  document.querySelectorAll('.scroller').forEach(function(sc){
-    var row = sc.querySelector('.types, .specs, .filters, .accs');
-    var prev = document.createElement('button'), next = document.createElement('button');
-    prev.className = 'sarr sprev'; prev.type = 'button'; prev.setAttribute('aria-label','Ver opciones anteriores'); prev.textContent = '‹';
-    next.className = 'sarr snext'; next.type = 'button'; next.setAttribute('aria-label','Ver más opciones'); next.textContent = '›';
-    sc.appendChild(prev); sc.appendChild(next);
-    function edges(){
-      var over = row.scrollWidth > row.clientWidth + 2;
-      sc.classList.toggle('at-start', !over || row.scrollLeft < 4);
-      sc.classList.toggle('at-end', !over || row.scrollLeft + row.clientWidth > row.scrollWidth - 4);
-    }
-    prev.addEventListener('click', function(){ row.scrollBy({left:-220, behavior:'smooth'}); });
-    next.addEventListener('click', function(){ row.scrollBy({left:220, behavior:'smooth'}); });
-    row.addEventListener('scroll', edges, {passive:true}); window.addEventListener('resize', edges); edges(); setTimeout(edges, 400);
-    var down = false, moved = false, sx = 0, sl = 0;
-    row.addEventListener('mousedown', function(e){ down = true; moved = false; sx = e.pageX; sl = row.scrollLeft; });
-    window.addEventListener('mouseup', function(){ down = false; });
-    row.addEventListener('mousemove', function(e){ if(down && Math.abs(e.pageX - sx) > 4){ moved = true; row.scrollLeft = sl - (e.pageX - sx); } });
-    row.addEventListener('click', function(e){ if(moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
-  });
-
-  /* Recursos: buscador + filtros de selección múltiple */
-  var rsel = {stage:[], spec:[], type:[], acc:[]}, rq = '';
-  var rcs = Array.prototype.slice.call(document.querySelectorAll('.rgrid > .rc'));
-  var rempty = document.getElementById('rempty'), rcount = document.getElementById('rcount');
-  function hit(el, attr, arr){ if(!arr.length) return true; var v = el.getAttribute(attr).split(' '); return arr.some(function(x){ return v.indexOf(x) !== -1; }); }
-  function rfilter(){
-    var n = 0;
-    rcs.forEach(function(c){
-      var ok = hit(c,'data-stage',rsel.stage) && hit(c,'data-spec',rsel.spec) && hit(c,'data-type',rsel.type) && hit(c,'data-acc',rsel.acc) && (!rq || (c.textContent + ' ' + (c.getAttribute('data-q')||'')).toLowerCase().indexOf(rq) !== -1);
-      c.hidden = !ok; if(ok) n++;
-    });
-    rempty.hidden = n !== 0;
-    rcount.textContent = n + (n === 1 ? ' recurso' : ' recursos');
-  }
-  function paint(sel, key, attr){
-    document.querySelectorAll(sel).forEach(function(b){
-      var v = b.getAttribute(attr);
-      b.setAttribute('aria-pressed', (v === 'all' ? rsel[key].length === 0 : rsel[key].indexOf(v) !== -1) ? 'true' : 'false');
-    });
-  }
-  function group(sel, key, attr){
-    document.querySelectorAll(sel).forEach(function(b){
-      b.addEventListener('click', function(){
-        var v = b.getAttribute(attr);
-        if(v === 'all') rsel[key] = [];
-        else { var k = rsel[key].indexOf(v); if(k === -1) rsel[key].push(v); else rsel[key].splice(k,1); }
-        paint(sel, key, attr); rfilter();
-      });
-    });
-  }
-  group('.rrow .filters button','stage','data-v');
-  group('.specs button','spec','data-s');
-  group('.types button','type','data-t');
-  group('.accs button','acc','data-a');
-  window.tcSetStage = function(v){ rsel.stage = [v]; paint('.rrow .filters button','stage','data-v'); rfilter(); };
-  document.getElementById('rq').addEventListener('input', function(e){ rq = e.target.value.trim().toLowerCase(); rfilter(); });
-  rfilter();
-
-  /* Banco de recursos: ficha */
-  var BANCO = {"01_infografias_ia": {"t": "Infografías con IA (/infografia)", "d": "Plantilla para ChatGPT: la subes una vez y con el comando /infografia asignatura, curso, tema te crea una infografía ilustrada de una página para proyectar o colgar en el aula.", "nivel": "Primaria, ESO, Bachillerato y FP", "cursos": "Todos", "mcer": "", "asig": "Todas", "idioma": "Español", "tipo": "Plantilla IA (ChatGPT)", "formato": "TXT", "free": true, "price": "", "boton": "Descargar plantilla", "game": "", "pub": "https://drive.google.com/file/d/1eisbr5qN6WgvsOhDYcXmJdsjk-JObnR4/view", "files": [{"href": "assets/banco/01_infografias_ia/teacherandcoffee_infografia_ia.txt", "name": "teacherandcoffee_infografia_ia.txt", "size": "25.1 KB"}], "prevs": [{"src": "assets/banco/01_infografias_ia/prev1.jpg", "w": 1080, "h": 1350}, {"src": "assets/banco/01_infografias_ia/prev2.jpg", "w": 1024, "h": 1536}, {"src": "assets/banco/01_infografias_ia/prev3.jpg", "w": 1054, "h": 1492}], "soon": false}, "05_christmas_bingo": {"t": "Christmas Picture Bingo", "d": "Bingo de Navidad en blanco y negro para colorear: cartones de 2, 4, 6 u 8 por folio, con palabra o solo dibujo, hoja del profe con 3 niveles (palabra, pista, adivinanza) y pizarra digital que lo canta.", "nivel": "Infantil y Primaria", "cursos": "Infantil a 6.º Primaria", "mcer": "", "asig": "Inglés", "idioma": "Inglés (guía en español)", "tipo": "Imprimible + juego pizarra", "formato": "PDF (zip) + web", "free": true, "price": "", "boton": "Descargar + Jugar en la pizarra", "game": "juegos/christmas-bingo/", "pub": "https://drive.google.com/drive/folders/1ivSSfgXrUPHz7OugpTuQVGOBjy9MA-1i", "files": [], "prevs": [{"src": "assets/banco/05_christmas_bingo/prev1.jpg", "w": 1080, "h": 1350}, {"src": "assets/banco/05_christmas_bingo/prev2.jpg", "w": 1080, "h": 1528}, {"src": "assets/banco/05_christmas_bingo/prev3.jpg", "w": 1080, "h": 608}], "soon": false}, "06_calendario_adviento": {"t": "Calendario de adviento de retos en inglés", "d": "15 mini retos de speaking de 2 minutos, uno por día de clase hasta vacaciones. Se colorea al hacerlo. 3 diseños (casillas, árbol, tarjetas para el bote) en versión Primaria (A1) y ESO (A2). B/N.", "nivel": "Primaria y ESO", "cursos": "Primaria (A1) y ESO (A2)", "mcer": "", "asig": "Inglés", "idioma": "Inglés (guía en español)", "tipo": "Imprimible", "formato": "PDF", "free": true, "price": "", "boton": "Descargar", "game": "", "pub": "", "files": [{"href": "assets/banco/06_calendario_adviento/adviento_1_casillas_primaria.pdf", "name": "adviento_1_casillas_primaria.pdf", "size": "295.6 KB"}, {"href": "assets/banco/06_calendario_adviento/adviento_1_casillas_eso.pdf", "name": "adviento_1_casillas_eso.pdf", "size": "293.9 KB"}, {"href": "assets/banco/06_calendario_adviento/adviento_2_arbol_primaria.pdf", "name": "adviento_2_arbol_primaria.pdf", "size": "361.7 KB"}, {"href": "assets/banco/06_calendario_adviento/adviento_2_arbol_eso.pdf", "name": "adviento_2_arbol_eso.pdf", "size": "360.2 KB"}, {"href": "assets/banco/06_calendario_adviento/adviento_3_tarjetas_primaria.pdf", "name": "adviento_3_tarjetas_primaria.pdf", "size": "241.6 KB"}, {"href": "assets/banco/06_calendario_adviento/adviento_3_tarjetas_eso.pdf", "name": "adviento_3_tarjetas_eso.pdf", "size": "242.2 KB"}], "prevs": [{"src": "assets/banco/06_calendario_adviento/prev1.jpg", "w": 1080, "h": 537}, {"src": "assets/banco/06_calendario_adviento/prev2.jpg", "w": 990, "h": 1400}], "soon": false}, "09_roll_speak_learn_pack": {"t": "Roll, Speak & Learn · Pack 21 tableros de tiempos verbales", "d": "21 tableros de speaking en orden de enseñanza (de present simple a mixed tenses, con los 'vs' y los condicionales), en 3 versiones (oscuro, crema, B/N), solucionario y juego digital para la pizarra con equipos, robo y casillas doradas.", "nivel": "ESO y Bachillerato", "cursos": "1.º ESO a 2.º Bach", "mcer": "", "asig": "Inglés", "idioma": "Inglés", "tipo": "Pack imprimible + juego pizarra", "formato": "PDF + HTML (zip)", "free": false, "price": "6,90 €", "boton": "Comprar pack", "game": "", "pub": "", "files": [], "prevs": [{"src": "assets/banco/09_roll_speak_learn_pack/prev1.jpg", "w": 1080, "h": 720}, {"src": "assets/banco/09_roll_speak_learn_pack/prev2.jpg", "w": 1080, "h": 720}, {"src": "assets/banco/09_roll_speak_learn_pack/prev3.jpg", "w": 1080, "h": 608}], "soon": false}, "10_write_the_room": {"t": "Write the Room · Pack de vocabulario (21 temas)", "d": "Pistas repartidas por el aula y mensaje secreto: el alumno busca las tarjetas, escribe la palabra y saca la letra. 21 temas de vocabulario, 3 niveles de tarjetas (lupas), ficha a color y B/N, ficha a mitad de folio y hoja del profe.", "nivel": "Primaria y ESO", "cursos": "5.º-6.º Primaria y 1.º-2.º ESO (A1-A2)", "mcer": "", "asig": "Inglés", "idioma": "Inglés", "tipo": "Imprimible (actividad de movimiento)", "formato": "PDF (zip)", "free": false, "price": "7,90 €", "boton": "Comprar pack", "game": "", "pub": "", "files": [], "prevs": [{"src": "assets/banco/10_write_the_room/prev1.jpg", "w": 1080, "h": 1528}, {"src": "assets/banco/10_write_the_room/prev2.jpg", "w": 1080, "h": 1528}, {"src": "assets/banco/10_write_the_room/prev3.jpg", "w": 1080, "h": 242}], "soon": false}, "12_grammar_arena_2": {"t": "Grammar Arena (entrega 2) · 4 niveles", "d": "La versión grande: 4 niveles (Starter, Explorer, Champion y Legend), 36 temas, 4 juegos + MIX para elegir la gramática del examen, duelo o modo clase, estrellas, rangos y repaso de fallos. También en el móvil, sin registro.", "nivel": "Primaria, ESO y Bachillerato", "cursos": "A1 a B1", "mcer": "", "asig": "Inglés", "idioma": "Inglés", "tipo": "Juego para pizarra digital y móvil", "formato": "Web (HTML)", "free": true, "price": "", "boton": "Jugar", "game": "juegos/grammar-arena-2/", "pub": "", "files": [], "prevs": [{"src": "assets/banco/12_grammar_arena_2/prev1.jpg", "w": 1080, "h": 1350}, {"src": "assets/banco/12_grammar_arena_2/prev2.jpg", "w": 1300, "h": 731}], "soon": false}, "18_english_case_files_a1plus": {"t": "English Case Files · Level A1+ (1.º-2.º ESO)", "d": "Librito de casos de detective en inglés (A5, 24 páginas): cada caso se resuelve leyendo pistas y descartando sospechosos, con gramática y vocabulario del nivel A1+. Versión para imprimir y doblar, versión para proyectar y soluciones para el profe.", "nivel": "ESO", "cursos": "1.º-2.º ESO", "mcer": "A1+", "asig": "Inglés", "idioma": "Inglés", "tipo": "Librito imprimible + versión pizarra", "formato": "PDF (zip)", "free": false, "price": "4,90 € (o pack de los 5 niveles: 16,90 €)", "boton": "Comprar", "game": "", "pub": "", "files": [], "prevs": [{"src": "assets/banco/18_english_case_files_a1plus/prev1.jpg", "w": 1300, "h": 920}, {"src": "assets/banco/18_english_case_files_a1plus/prev2.jpg", "w": 1300, "h": 920}], "soon": false}, "02_juegos_con_comandos_ia": {"t": "Crea tus juegos con comandos de ChatGPT", "d": "Una sola plantilla con 5 comandos (/tablero, /quienesquien, /tabu, /domino, /bingo) para generar juegos de clase de cualquier tema con estilo de videojuego indie. Añade 'bn' para blanco y negro.", "nivel": "Infantil, Primaria y ESO", "cursos": "Todos", "mcer": "", "asig": "Todas", "idioma": "Español", "tipo": "Plantilla IA (ChatGPT)", "formato": "TXT", "free": true, "price": "", "boton": "Descargar plantilla", "game": "", "pub": "", "files": [{"href": "assets/banco/02_juegos_con_comandos_ia/teacherandcoffee_juegos_ia.txt", "name": "teacherandcoffee_juegos_ia.txt", "size": "26.1 KB"}], "prevs": [{"src": "assets/banco/02_juegos_con_comandos_ia/prev1.jpg", "w": 1024, "h": 1536}], "soon": false}, "04_ascensor_mates": {"t": "Ascensor de mates", "d": "3 plantillas en A4 y A5 más números y signos recortables para trabajar el cálculo de forma manipulativa.", "nivel": "Primaria", "cursos": "Primaria", "mcer": "", "asig": "Matemáticas", "idioma": "Español", "tipo": "Imprimible", "formato": "PDF", "free": true, "price": "", "boton": "Descargar", "game": "", "pub": "https://drive.google.com/file/d/14GW88jAeYyAPXVoM_DSX-p8A4TUg-Ox0/view", "files": [], "prevs": [{"src": "assets/banco/04_ascensor_mates/prev1.jpg", "w": 990, "h": 1400}, {"src": "assets/banco/04_ascensor_mates/prev2.jpg", "w": 990, "h": 1400}, {"src": "assets/banco/04_ascensor_mates/prev3.jpg", "w": 1300, "h": 919}], "soon": false}, "07_dados_navidad_3d": {"t": "Dados de Navidad 3D para hablar en inglés", "d": "Manualidad que acaba en speaking: colorean, recortan y montan su dado. Talking Dice (pregunta en cada cara, Primaria y ESO), Story Dice (WHO, WHERE, WHAT + hoja de historia) y dado en blanco.", "nivel": "Primaria y ESO", "cursos": "Primaria y ESO", "mcer": "", "asig": "Inglés", "idioma": "Inglés (guía en español)", "tipo": "Imprimible (manualidad)", "formato": "PDF", "free": true, "price": "", "boton": "Descargar", "game": "", "pub": "", "files": [{"href": "assets/banco/07_dados_navidad_3d/dados_1_preguntas_primaria.pdf", "name": "dados_1_preguntas_primaria.pdf", "size": "282.7 KB"}, {"href": "assets/banco/07_dados_navidad_3d/dados_1_preguntas_eso.pdf", "name": "dados_1_preguntas_eso.pdf", "size": "275.7 KB"}, {"href": "assets/banco/07_dados_navidad_3d/dados_2_historias.pdf", "name": "dados_2_historias.pdf", "size": "365.6 KB"}, {"href": "assets/banco/07_dados_navidad_3d/dados_3_en_blanco.pdf", "name": "dados_3_en_blanco.pdf", "size": "260.0 KB"}], "prevs": [{"src": "assets/banco/07_dados_navidad_3d/prev1.jpg", "w": 1080, "h": 537}, {"src": "assets/banco/07_dados_navidad_3d/prev2.jpg", "w": 990, "h": 1400}], "soon": false}, "08_roll_speak_learn_past_simple": {"t": "Roll, Speak & Learn · Past Simple", "d": "Tablero de speaking con dado: cada casilla es una misión (TALK, ASK, FIX, NEGATIVE). En 3 versiones: para proyectar, imprimir en color y fotocopiar.", "nivel": "ESO", "cursos": "1.º-4.º ESO", "mcer": "", "asig": "Inglés", "idioma": "Inglés", "tipo": "Tablero de juego imprimible", "formato": "PDF", "free": true, "price": "", "boton": "Descargar", "game": "", "pub": "", "files": [{"href": "assets/banco/08_roll_speak_learn_past_simple/04_past_simple_oscuro.pdf", "name": "04_past_simple_oscuro.pdf", "size": "2.2 MB"}, {"href": "assets/banco/08_roll_speak_learn_past_simple/04_past_simple_crema.pdf", "name": "04_past_simple_crema.pdf", "size": "2.0 MB"}, {"href": "assets/banco/08_roll_speak_learn_past_simple/04_past_simple_bn.pdf", "name": "04_past_simple_bn.pdf", "size": "1.3 MB"}], "prevs": [{"src": "assets/banco/08_roll_speak_learn_past_simple/prev1.jpg", "w": 1080, "h": 720}, {"src": "assets/banco/08_roll_speak_learn_past_simple/prev2.jpg", "w": 1080, "h": 720}], "soon": false}, "10b_write_the_room_feelings_gratis": {"t": "Write the Room · Feelings · muestra", "d": "Un tema completo del pack Write the Room para probarlo en clase: pistas por el aula, mensaje secreto, 3 niveles de tarjetas, ficha a color y B/N y hoja del profe.", "nivel": "Primaria y ESO", "cursos": "5.º-6.º Primaria y 1.º-2.º ESO (A1-A2)", "mcer": "", "asig": "Inglés", "idioma": "Inglés", "tipo": "Imprimible (actividad de movimiento)", "formato": "PDF", "free": true, "price": "", "boton": "Descargar muestra", "game": "", "pub": "", "files": [{"href": "assets/banco/10b_write_the_room_feelings_gratis/Write_the_Room_Feelings_teacherandcoffee_.pdf", "name": "Write_the_Room_Feelings_teacherandcoffee_.pdf", "size": "6.1 MB"}], "prevs": [{"src": "assets/banco/10b_write_the_room_feelings_gratis/prev1.jpg", "w": 990, "h": 1400}, {"src": "assets/banco/10b_write_the_room_feelings_gratis/prev2.jpg", "w": 990, "h": 1400}], "soon": false}, "11_grammar_arena_1": {"t": "Grammar Arena (entrega 1)", "d": "Juegos de gramática para la pizarra digital: 4 juegos por tema (Choose fast, Transform it, Spot the mistake, Build it) o MIX, en duelo azul contra rojo o en modo clase. Sin registro.", "nivel": "Primaria y ESO", "cursos": "Primaria a ESO (+ Futures 1.º Bach)", "mcer": "", "asig": "Inglés", "idioma": "Inglés", "tipo": "Juego para pizarra digital", "formato": "Web (HTML)", "free": true, "price": "", "boton": "Jugar", "game": "juegos/grammar-arena-1/", "pub": "", "files": [], "prevs": [{"src": "assets/banco/11_grammar_arena_1/prev1.jpg", "w": 1024, "h": 1820}, {"src": "assets/banco/11_grammar_arena_1/prev2.jpg", "w": 1300, "h": 731}], "soon": false}, "13_grammar_arena_espanol": {"t": "Grammar Arena · Español (ELE)", "d": "Grammar Arena para alumnos que aprenden español: 38 temas en 4 niveles (Inicio, Explorador, Campeón, Leyenda), de ser/estar al subjuntivo. Menús en español sencillo, sin vosotros.", "nivel": "ELE A1-B1", "cursos": "Alumnos de español como lengua extranjera", "mcer": "", "asig": "Español (ELE)", "idioma": "Español", "tipo": "Juego para pizarra digital y móvil", "formato": "Web (HTML)", "free": true, "price": "", "boton": "Jugar", "game": "", "pub": "", "files": [], "prevs": [{"src": "assets/banco/13_grammar_arena_espanol/prev1.jpg", "w": 1300, "h": 731}], "soon": true}, "14_club_de_la_lupa": {"t": "El Club de la Lupa", "d": "Juego de detectives de lectura y lógica para la pizarra: los animales del Cole Rayuela son sospechosos y la clase descubre al culpable leyendo pistas. 6 cursos con misiones, caso del jefe y caso sorpresa infinito.", "nivel": "Primaria", "cursos": "1.º-4.º Primaria (hasta 6.º)", "mcer": "", "asig": "Lengua / comprensión lectora", "idioma": "Español", "tipo": "Juego para pizarra digital", "formato": "Web (HTML)", "free": true, "price": "", "boton": "Jugar", "game": "", "pub": "", "files": [], "prevs": [{"src": "assets/banco/14_club_de_la_lupa/prev1.jpg", "w": 1080, "h": 608}, {"src": "assets/banco/14_club_de_la_lupa/prev2.jpg", "w": 1080, "h": 608}, {"src": "assets/banco/14_club_de_la_lupa/prev3.jpg", "w": 1080, "h": 608}], "soon": true}, "15_codigo_lupa": {"t": "Código Lupa · Expedientes", "d": "La versión para mayores del Club de la Lupa: agencia secreta, planos tipo blueprint e interrogatorios. 3 niveles (Agente, Inspector, Élite) con 18 expedientes y reconstrucción paso a paso del razonamiento.", "nivel": "Primaria", "cursos": "4.º-6.º Primaria", "mcer": "", "asig": "Lengua / pensamiento lógico", "idioma": "Español", "tipo": "Juego para pizarra digital", "formato": "Web (HTML)", "free": true, "price": "", "boton": "Jugar", "game": "", "pub": "", "files": [], "prevs": [{"src": "assets/banco/15_codigo_lupa/prev1.jpg", "w": 1300, "h": 731}], "soon": true}, "17_english_case_files_a1": {"t": "English Case Files · Level A1 (5.º-6.º Primaria)", "d": "Librito de casos de detective en inglés (A5, 24 páginas): cada caso se resuelve leyendo pistas y descartando sospechosos, con gramática y vocabulario del nivel A1. Versión para imprimir y doblar, versión para proyectar y soluciones para el profe.", "nivel": "Primaria", "cursos": "5.º-6.º Primaria", "mcer": "A1", "asig": "Inglés", "idioma": "Inglés", "tipo": "Librito imprimible + versión pizarra", "formato": "PDF (zip)", "free": false, "price": "4,90 € (o pack de los 5 niveles: 16,90 €)", "boton": "Comprar", "game": "", "pub": "", "files": [], "prevs": [{"src": "assets/banco/17_english_case_files_a1/prev1.jpg", "w": 1300, "h": 920}, {"src": "assets/banco/17_english_case_files_a1/prev2.jpg", "w": 1300, "h": 920}], "soon": false}, "19_english_case_files_a2plus": {"t": "English Case Files · Level A2+ (3.º-4.º ESO)", "d": "Librito de casos de detective en inglés (A5, 24 páginas): cada caso se resuelve leyendo pistas y descartando sospechosos, con gramática y vocabulario del nivel A2+. Versión para imprimir y doblar, versión para proyectar y soluciones para el profe.", "nivel": "ESO", "cursos": "3.º-4.º ESO", "mcer": "A2+", "asig": "Inglés", "idioma": "Inglés", "tipo": "Librito imprimible + versión pizarra", "formato": "PDF (zip)", "free": false, "price": "4,90 € (o pack de los 5 niveles: 16,90 €)", "boton": "Comprar", "game": "", "pub": "", "files": [], "prevs": [{"src": "assets/banco/19_english_case_files_a2plus/prev1.jpg", "w": 1300, "h": 920}, {"src": "assets/banco/19_english_case_files_a2plus/prev2.jpg", "w": 1300, "h": 920}], "soon": false}, "20_english_case_files_b1plus": {"t": "English Case Files · Level B1+ (1.º Bachillerato)", "d": "Librito de casos de detective en inglés (A5, 24 páginas): cada caso se resuelve leyendo pistas y descartando sospechosos, con gramática y vocabulario del nivel B1+. Versión para imprimir y doblar, versión para proyectar y soluciones para el profe.", "nivel": "Bachillerato", "cursos": "1.º Bachillerato", "mcer": "B1+", "asig": "Inglés", "idioma": "Inglés", "tipo": "Librito imprimible + versión pizarra", "formato": "PDF (zip)", "free": false, "price": "4,90 € (o pack de los 5 niveles: 16,90 €)", "boton": "Comprar", "game": "", "pub": "", "files": [], "prevs": [{"src": "assets/banco/20_english_case_files_b1plus/prev1.jpg", "w": 1300, "h": 920}, {"src": "assets/banco/20_english_case_files_b1plus/prev2.jpg", "w": 1300, "h": 920}], "soon": false}, "21_english_case_files_b2": {"t": "English Case Files · Level B2 (2.º Bachillerato)", "d": "Librito de casos de detective en inglés (A5, 24 páginas): cada caso se resuelve leyendo pistas y descartando sospechosos, con gramática y vocabulario del nivel B2. Versión para imprimir y doblar, versión para proyectar y soluciones para el profe.", "nivel": "Bachillerato", "cursos": "2.º Bachillerato", "mcer": "B2", "asig": "Inglés", "idioma": "Inglés", "tipo": "Librito imprimible + versión pizarra", "formato": "PDF (zip)", "free": false, "price": "4,90 € (o pack de los 5 niveles: 16,90 €)", "boton": "Comprar", "game": "", "pub": "", "files": [], "prevs": [{"src": "assets/banco/21_english_case_files_b2/prev1.jpg", "w": 1300, "h": 920}, {"src": "assets/banco/21_english_case_files_b2/prev2.jpg", "w": 1300, "h": 920}], "soon": false}};
-  var bkm = document.getElementById('bkm'), trk = document.getElementById('bkm-track'), dots = document.getElementById('bkm-dots');
-  function esc(t){ var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-  function pretty(n){ return n.replace(/\.[a-z0-9]+$/i,'').replace(/_teacherandcoffee_?/i,'').replace(/[_-]+/g,' ').trim(); }
-  function openBk(id){
-    var o = BANCO[id]; if(!o) return;
-    trk.innerHTML = o.prevs.map(function(p){ return '<img src="'+p.src+'" alt="" width="'+p.w+'" height="'+p.h+'">'; }).join('');
-    dots.innerHTML = o.prevs.length > 1 ? o.prevs.map(function(_,i){ return '<i'+(i? '':' class="on"')+'></i>'; }).join('') : '';
-    bkm.classList.toggle('one', o.prevs.length < 2);
-    document.getElementById('bkm-badges').innerHTML = (o.free ? '<span class="bk-badge free">GRATIS</span>' : '<span class="bk-badge pay">'+esc(o.price)+'</span>') + '<span class="t-sub">'+esc(o.tipo)+'</span>';
-    document.getElementById('bkm-t').textContent = o.t;
-    document.getElementById('bkm-d').textContent = o.d;
-    var dl = [['Cursos', o.cursos], ['Asignatura', o.asig], ['Idioma', o.idioma], ['Formato', o.formato]];
-    if(o.mcer) dl.splice(1,0,['MCER', o.mcer]);
-    document.getElementById('bkm-dl').innerHTML = dl.filter(function(x){ return x[1]; }).map(function(x){ return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>'; }).join('');
-    var b = o.boton.toLowerCase(), h = '';
-    if(o.soon) h += '<span class="bkb off">Muy pronto disponible</span>';
-    else {
-      if(b.indexOf('jugar') !== -1 && o.game) h += '<a class="bkb main" href="'+o.game+'" target="_blank" rel="noopener">🎮 Jugar en la pizarra <span>↗</span></a>';
-      if(b.indexOf('descargar') !== -1){
-        if(o.files.length === 1) h += '<a class="bkb '+(h? 'alt':'main')+'" href="'+o.files[0].href+'" download>⬇ Descargar <small>'+o.files[0].size+'</small></a>';
-        else if(o.files.length > 1) h += '<div class="bkfiles"><b>Descargar</b>' + o.files.map(function(f){ return '<a href="'+f.href+'" download><span>⬇ '+esc(pretty(f.name))+'</span><small>'+f.size+'</small></a>'; }).join('') + '</div>';
-        else if(o.pub) h += '<a class="bkb '+(h? 'alt':'main')+'" href="'+o.pub+'" target="_blank" rel="noopener">⬇ Descargar <span>↗</span></a>';
-      }
-      if(b.indexOf('comprar') !== -1) h += '<a class="bkb main buy" href="https://ig.me/m/teacherandcoffee_" target="_blank" rel="noopener">Comprar <span>↗</span></a><p class="bknote">Escríbeme por Instagram y te paso el pack.</p>';
-    }
-    document.getElementById('bkm-act').innerHTML = h;
-    trk.scrollLeft = 0;
-    if(bkm.showModal) bkm.showModal(); else bkm.setAttribute('open','');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeBk(){ bkm.close ? bkm.close() : bkm.removeAttribute('open'); }
-  bkm.addEventListener('close', function(){ document.body.style.overflow = ''; });
-  bkm.querySelector('.bkm-x').addEventListener('click', closeBk);
-  bkm.addEventListener('click', function(e){ if(e.target === bkm) closeBk(); });
-  bkm.querySelector('.prev').addEventListener('click', function(){ trk.scrollBy({left:-trk.clientWidth, behavior:'smooth'}); });
-  bkm.querySelector('.next').addEventListener('click', function(){ trk.scrollBy({left:trk.clientWidth, behavior:'smooth'}); });
-  trk.addEventListener('scroll', function(){ var i = Math.round(trk.scrollLeft / trk.clientWidth); Array.prototype.forEach.call(dots.children, function(d,k){ d.className = k === i ? 'on' : ''; }); });
-
-  /* Descargas: dentro de Claude usa la capacidad de descargas; en una web normal, el enlace funciona solo */
-  bkm.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[download]');
-    if(!a || !window.claude || !window.claude.use) return;
-    e.preventDefault();
-    var href = a.getAttribute('href'), name = href.split('/').pop();
-    var lab = a; var old = lab.innerHTML;
-    lab.textContent = 'Preparando la descarga…';
-    Promise.all([window.claude.use('downloads'), fetch(href).then(function(r){ return r.blob(); })]).then(function(v){
-      if(!v[0]) { window.open(href, '_blank'); return; }
-      return v[0].save({filename: name, data: v[1]});
-    }).catch(function(){}).then(function(){ lab.innerHTML = old; });
-  });
-  rcs.forEach(function(c){
-    c.addEventListener('click', function(){ openBk(c.getAttribute('data-id')); });
-    c.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openBk(c.getAttribute('data-id')); } });
   });
 
 })();

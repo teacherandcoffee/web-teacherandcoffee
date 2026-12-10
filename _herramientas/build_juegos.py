@@ -14,24 +14,21 @@ foot=home[home.index('<footer>'):home.index('</footer>')+9]
 contact=home[home.index('  <!-- CONTACTO -->'):home.index('</main>')]
 contact=contact.replace('href="#','href="../#')
 scr=home[home.index('<script>',home.index('</footer>')):]
-scr=scr[:scr.index("  if(document.getElementById('hero-screen')){")]+'})();\n</script>\n'
+scr=scr[:scr.index('</body>')]
 hero_photo=home[home.index('<svg class="hx-blob"'):home.index('<img class="hx-photo"')].rstrip()
 
-G=[('Vocabulario',[
+G=[('Inglés',[
  ('word-clash','Word Clash','Primaria y ESO','Combate de criaturas en inglés: acierta las palabras y gana el duelo.'),
  ('thunder-catchers','Thunder Catchers','Primaria y ESO','Atrapa las palabras que caen de la tormenta antes de que se escapen.'),
  ('spell-racers','Spell Racers','Primaria y ESO','Devuelve las letras a las palabras y gana la carrera.'),
  ('galaxy-blasters','Galaxy Blasters','Primaria y ESO','Defiende la galaxia: dispara al dibujo o a la palabra correcta.'),
- ('christmas-bingo','Christmas Picture Bingo','Primaria','Bingo navideño de vocabulario que la pizarra canta en voz alta.')]),
-('Gramática',[
+ ('christmas-bingo','Christmas Picture Bingo','Primaria','Bingo navideño de vocabulario que la pizarra canta en voz alta.'),
  ('grammar-arena-2','Grammar Arena · 4 niveles','Primaria y ESO','Starter, Explorer, Champion y Legend: temas de gramática por equipos o en modo clase.'),
  ('grammar-castle','Grammar Castle','Primaria y ESO','Defiende el castillo: cada respuesta bien hecha frena el asedio.'),
  ('gate-runner','Gate Runner','Primaria y ESO','Corre y cruza la puerta con la opción gramatical correcta.'),
  ('sentence-heist','Sentence Heist','Primaria y ESO','Recupera las palabras robadas y vuelve a ordenar las frases.'),
  ('grammar-arena-1','Grammar Arena','ESO y Bachillerato','La primera entrega: practica la gramática compitiendo por equipos.')])]
-SOON=[('grammar-arena-espanol','Grammar Arena · Español','ELE','La versión para aprender español como lengua extranjera.'),
- ('club-de-la-lupa','El Club de la Lupa','Primaria','La clase se convierte en un club de detectives.'),
- ('codigo-lupa','Código Lupa · Expedientes','5.º y 6.º Primaria','Casos para resolver con lógica y comprensión lectora.')]
+SOON=[]
 def card(slug,t,lvl,d,soon=False):
     tag='div' if soon else 'a'; href='' if soon else f' href="{slug}/"'
     btn='Muy pronto' if soon else 'Jugar <span class="arw">→</span>'
@@ -43,7 +40,6 @@ def card(slug,t,lvl,d,soon=False):
 sections=''
 for name,items in G:
     sections+=f'      <h3 class="gx-cat">{name}</h3>\n      <div class="gx-grid">\n'+''.join(card(*x) for x in items)+'      </div>\n'
-sections+='      <h3 class="gx-cat">Muy pronto</h3>\n      <div class="gx-grid">\n'+''.join(card(*x,soon=True) for x in SOON)+'      </div>\n'
 CSS='''<style>
 /* ===== Página de juegos ===== */
 .gx-photo{}
