@@ -13,8 +13,8 @@ concurrency:
   group: pages
   cancel-in-progress: true
 env:
-  BASE: /web-teacherandcoffee
-  SITE: https://teacherandcoffee.github.io/web-teacherandcoffee
+  BASE: ""
+  SITE: https://teacherandcoffee.com
 jobs:
   deploy:
     runs-on: ubuntu-latest

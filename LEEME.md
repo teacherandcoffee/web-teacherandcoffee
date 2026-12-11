@@ -14,6 +14,6 @@ Web estática (sin servidor). Se publica sola en Cloudflare cada vez que se guar
 - Archivos en public/assets/banco/<id>/ (solo recursos de acceso libre; nunca subir aquí los packs de pago). Ascensor de mates (37 MB) va por Drive porque pasa del límite de 25 MB.
 
 ## Publicación (desde el 11 dic 2026)
-La web se publica en GitHub Pages con `.github/workflows/pages.yml` en cada push a main: https://teacherandcoffee.github.io/web-teacherandcoffee/
+La web se publica en GitHub Pages con `.github/workflows/pages.yml` en cada push a main: https://teacherandcoffee.com/
 Se dejó Cloudflare porque en España las operadoras bloquean sus IPs en días de partido (LaLiga) y algunas redes de centros bloquean *.workers.dev.
 Al conectar el dominio propio: poner `BASE` vacío y `SITE` con el dominio en el workflow, y añadir el dominio en Settings → Pages → Custom domain.
