@@ -12,3 +12,8 @@ Web estática (sin servidor). Se publica sola en Cloudflare cada vez que se guar
 ## Recursos descargables (10 dic)
 - /recursos/ = página de material descargable, generada con `python3 _herramientas/build_recursos.py` (ejecutar después de build_juegos.py).
 - Archivos en public/assets/banco/<id>/ (solo recursos de acceso libre; nunca subir aquí los packs de pago). Ascensor de mates (37 MB) va por Drive porque pasa del límite de 25 MB.
+
+## Publicación (desde el 11 dic 2026)
+La web se publica en GitHub Pages con `.github/workflows/pages.yml` en cada push a main: https://teacherandcoffee.github.io/web-teacherandcoffee/
+Se dejó Cloudflare porque en España las operadoras bloquean sus IPs en días de partido (LaLiga) y algunas redes de centros bloquean *.workers.dev.
+Al conectar el dominio propio: poner `BASE` vacío y `SITE` con el dominio en el workflow, y añadir el dominio en Settings → Pages → Custom domain.
