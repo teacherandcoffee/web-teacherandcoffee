@@ -22,9 +22,9 @@ G=[('Inglés',[
  ('word-clash','Word Clash','Primaria y ESO','Dos equipos, dos criaturas y un combate épico donde el arma es el vocabulario. Cada acierto es un golpe. ¿Quién resistirá hasta el final?'),
  ('thunder-catchers','Thunder Catchers','Primaria y ESO','Se ha desatado la tormenta y llueven palabras en inglés. Atrapa las buenas antes de que toquen el suelo: reflejos, nervios y vocabulario a toda velocidad.'),
  ('spell-racers','Spell Racers','Primaria y ESO','Motores en marcha: las palabras han perdido sus letras y solo acelera quien las escribe bien. Una carrera en la que el spelling decide quién cruza la meta.'),
- ('galaxy-blasters','Galaxy Blasters','Primaria y ESO','Una flota alienígena se acerca y solo hay una forma de frenarla: disparar al dibujo o a la palabra correcta. Atención, cadetes: la galaxia está en vuestras manos.'),
- ('grammar-arena-2','Grammar Arena','Primaria y ESO','Entra en la arena y demuestra quién manda en gramática. De Starter a Legend, cada grupo encuentra su reto, por equipos o con toda la clase a la vez.'),
- ('grammar-castle','Grammar Castle','Primaria y ESO','El enemigo está a las puertas. Cada respuesta correcta frena el asedio y mantiene en pie las murallas. ¿Aguantará vuestro castillo?'),
+ ('galaxy-blasters','Galaxy Blasters','Primaria y ESO','Una flota alienígena se acerca y solo hay una forma de frenarla: dominar el vocabulario. Atención, cadetes: la galaxia está en vuestras manos.'),
+ ('grammar-arena-2','Grammar Arena','Primaria y ESO','Saca tu espíritu de gladiador: entra en la arena y demuestra quién manda en gramática. De Starter a Legend, por equipos o todos a la vez.'),
+ ('grammar-castle','Grammar Castle','Primaria y ESO','El enemigo está a las puertas del castillo. Cada respuesta correcta refuerza las murallas. ¿Resistiréis el asedio?'),
  ('gate-runner','Gate Runner','Primaria y ESO','Corre sin frenar: delante hay varias puertas y solo una esconde la opción gramatical correcta. Piensa rápido, elige bien… y no mires atrás.'),
  ('sentence-heist','Sentence Heist','Primaria y ESO','¡Golpe en la ciudad! Una banda ha robado las palabras de las frases. Vuestra misión: recuperarlas y devolver cada una a su sitio. Detectives, a trabajar.')])]
 SOON=[]
