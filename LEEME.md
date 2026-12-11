@@ -11,6 +11,7 @@ Web estática (sin servidor). Se publica sola en Cloudflare cada vez que se guar
 
 ## Recursos descargables (10 dic)
 - /recursos/ = página de material descargable, generada con `python3 _herramientas/build_recursos.py` (ejecutar después de build_juegos.py).
+- Juegos ligeros: las imágenes de los 7 juegos van en public/juegos/_img/ (compartidas, una por fichero). Si se sustituye el index.html de un juego por una versión nueva con imágenes dentro, ejecutar `python3 _herramientas/aligerar_juegos.py` antes de publicar.
 - Archivos en public/assets/banco/<id>/ (solo recursos de acceso libre; nunca subir aquí los packs de pago). Ascensor de mates (37 MB) va por Drive porque pasa del límite de 25 MB.
 
 ## Publicación (desde el 11 dic 2026)
