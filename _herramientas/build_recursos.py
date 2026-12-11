@@ -119,7 +119,7 @@ main=f'''<main id="inicio">
   <section id="juegos" class="descargas-wrap">
     <div class="wrap" id="descargas">
       <h2>Elige un <span class="accent">recurso</span></h2>
-      <p class="gx-sub">Usa los filtros para encontrar lo que necesitas. ¿Buscas juegos para la pizarra? Están en <a href="../juegos/" class="rd-in">Juegos</a>.</p>
+      <p class="gx-sub">Usa los filtros para encontrar lo que necesitas. ¿Buscas juegos interactivos? Están en <a href="../juegos/" class="rd-in">Juegos</a>.</p>
       <div class="rd-filtros" role="search" aria-label="Filtrar recursos">
         <label><span>Etapa</span><select id="fE"><option value="">Todas</option><option value="infantil">Infantil</option><option value="primaria">Primaria</option><option value="eso">ESO</option><option value="bach">Bachillerato</option><option value="fp">FP</option></select></label>
         <label><span>Asignatura</span><select id="fA"><option value="">Todas</option><option value="ingles">Inglés</option><option value="mates">Matemáticas</option><option value="plastica">Plástica</option></select></label>

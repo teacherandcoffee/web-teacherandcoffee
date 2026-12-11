@@ -4,9 +4,9 @@ ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public')
 home=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
 head=home[:home.index('</head>')]
 head=head.replace('url(assets/','url(../assets/')
-head=re.sub(r'<title>.*?</title>','<title>Juegos para la pizarra · Teacher &amp; Coffee</title>',head,flags=re.S)
-head=re.sub(r'<meta name="description"[^>]*>','<meta name="description" content="Juegos para aprender inglés en Primaria y Secundaria, pensados para la pizarra digital. De profe a profe.">',head)
-head=re.sub(r'<meta property="og:title"[^>]*>','<meta property="og:title" content="Juegos para tu pizarra · Teacher &amp; Coffee">',head)
+head=re.sub(r'<title>.*?</title>','<title>Juegos para clase · Teacher &amp; Coffee</title>',head,flags=re.S)
+head=re.sub(r'<meta name="description"[^>]*>','<meta name="description" content="Juegos para aprender inglés en Primaria y Secundaria, para jugar en la pizarra digital, el ordenador, la tablet o el móvil. De profe a profe.">',head)
+head=re.sub(r'<meta property="og:title"[^>]*>','<meta property="og:title" content="Juegos para clase · Teacher &amp; Coffee">',head)
 head=re.sub(r'<meta property="og:description"[^>]*>','<meta property="og:description" content="Juegos para aprender inglés en Primaria y Secundaria.">',head)
 hdr=home[home.index('<header class="pn"'):home.index('</header>')+9]
 hdr=hdr.replace('href="#inicio"','href="../"').replace('href="#','href="../#')
@@ -70,15 +70,15 @@ main=f'''<main id="inicio">
   <section class="hx" aria-label="Juegos para la pizarra">
     <div class="hx-card">
       <div class="hx-copy">
-        <h1 class="in in2">Juegos para tu pizarra, <em>de profe a profe</em></h1>
-        <p class="hx-lede in in3">Juegos para aprender inglés en Primaria y Secundaria. Elige uno, ponlo a pantalla completa y a jugar con toda la clase.</p>
+        <h1 class="in in2">Que empiece el juego, <em>de profe a profe</em></h1>
+        <p class="hx-lede in in3">Juegos para Primaria, Secundaria y Bachillerato, en clase o en casa.</p>
         <div class="hx-ctas in in3">
           <a class="pbtn light" href="#juegos">Elegir un juego <span class="arw">↓</span></a>
         </div>
         <div class="hx-sub in in4">
           <ul class="hx-meta">
             <li>📚 Primaria, Secundaria y Bachillerato</li>
-            <li>🖥️ Pizarra, ordenador y móvil</li>
+            <li>🖥️ Pizarra, ordenador, tablet y móvil</li>
           </ul>
         </div>
       </div>
@@ -94,7 +94,7 @@ main=f'''<main id="inicio">
     <div class="wrap">
       <h2>Elige un <span class="accent">juego</span></h2>
       <p class="gx-sub">Por equipos, en duelo o con toda la clase a la vez.</p>
-{sections}      <p class="gx-tip"><b>Truco para la pizarra:</b> abre el juego y pulsa el botón de pantalla completa (arriba a la derecha). La primera vez puede tardar unos segundos en cargar, porque cada juego lo lleva todo dentro.</p>
+{sections}      <p class="gx-tip"><b>Truco:</b> abre el juego y pulsa el botón de pantalla completa (arriba a la derecha). La primera vez puede tardar unos segundos en cargar, porque cada juego lo lleva todo dentro.</p>
     </div>
   </section>
 
