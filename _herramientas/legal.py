@@ -54,14 +54,15 @@ page('privacidad','Política de privacidad','''
 <h2>Responsable</h2>
 <p>{NOMBRE} (Teacher &amp; Coffee). Contacto: {EMAIL}.</p>
 <h2>Qué datos se tratan</h2>
-<ul><li><b>Datos técnicos de la visita.</b> Como en cualquier web, el servidor que la aloja recibe tu dirección IP y datos de tu navegador para poder mostrarte las páginas y protegerlas frente a ataques. Esta web está alojada en Cloudflare, Inc., que actúa como encargado del tratamiento y está adherido al Marco de Privacidad de Datos UE-EE. UU.</li>
+<ul><li><b>Datos técnicos de la visita.</b> Como en cualquier web, el servidor que la aloja recibe tu dirección IP y datos de tu navegador para poder mostrarte las páginas y protegerlas frente a ataques. Esta web está alojada en GitHub Pages (GitHub, Inc.), que actúa como encargado del tratamiento y está adherido al Marco de Privacidad de Datos UE-EE. UU.</li>
+<li><b>Estadísticas de visitas.</b> Uso GoatCounter para saber cuántas visitas tiene cada página, de qué país aproximado y desde qué web llegan, y el tipo de navegador o pantalla. No usa cookies, no guarda tu dirección IP y no permite saber quién eres: solo da cifras de conjunto.</li>
 <li><b>Si me escribes</b> por correo o por Instagram, usaré lo que me envíes solo para responderte. En Instagram se aplica además la política de privacidad de Meta.</li></ul>
 <h2>Para qué y con qué base legal</h2>
-<p>Los datos técnicos se tratan para que la web funcione y sea segura (interés legítimo, art. 6.1.f del RGPD). Los mensajes que me envíes, para contestarte (tu consentimiento al escribirme, art. 6.1.a del RGPD).</p>
+<p>Los datos técnicos se tratan para que la web funcione y sea segura, y las estadísticas, para saber qué contenidos son útiles y mejorarlos (interés legítimo, art. 6.1.f del RGPD). Los mensajes que me envíes, para contestarte (tu consentimiento al escribirme, art. 6.1.a del RGPD).</p>
 <h2>Cuánto tiempo</h2>
 <p>Los datos técnicos, el tiempo que fije el proveedor de alojamiento para seguridad. Tus mensajes, mientras dure la conversación y después el tiempo necesario por si hubiera alguna responsabilidad legal.</p>
 <h2>Con quién se comparten</h2>
-<p>Con nadie más, salvo el proveedor de alojamiento indicado y, si me escribes, la plataforma que uses para ello (Gmail, de Google, o Instagram, de Meta), o si una ley lo exige. No vendo ni cedo datos.</p>
+<p>Con nadie más, salvo el proveedor de alojamiento y el servicio de estadísticas indicados y, si me escribes, la plataforma que uses para ello (Gmail, de Google, o Instagram, de Meta), o si una ley lo exige. No vendo ni cedo datos.</p>
 <h2>Alumnado y menores</h2>
 <p>Los juegos están pensados para usarse en clase guiados por el profesorado. No recogen nombres ni datos del alumnado. Si un juego guarda el progreso, lo hace solo en el propio navegador del dispositivo (ver <a href="/legal/cookies/">Cookies</a>) y nunca se envía a ningún servidor.</p>
 <h2>Tus derechos</h2>
@@ -73,7 +74,7 @@ page('cookies','Política de cookies','''
 <h2>Almacenamiento en tu navegador</h2>
 <p>Algunos juegos guardan en tu propio navegador (almacenamiento local) cosas como el progreso, el récord o si el sonido está activado, para que no las pierdas al volver. Esa información se queda en tu dispositivo, no me llega a mí ni a nadie, y solo sirve para que el juego funcione como has elegido. Puedes borrarla cuando quieras desde los ajustes de tu navegador (borrar datos de sitios).</p>
 <h2>Servicios externos</h2>
-<p>Las tipografías van alojadas en esta misma web, así que no se conecta a Google ni a otros servicios al cargarla. Los botones de Instagram son enlaces normales: solo te llevan a Instagram si los pulsas y, a partir de ahí, se aplican sus propias cookies.</p>
+<p>Las tipografías van alojadas en esta misma web, así que no se conecta a Google al cargarla. Para contar las visitas uso GoatCounter, que no usa cookies ni identifica a nadie (más información en <a href="/legal/privacidad/">Privacidad</a>). Los botones de Instagram son enlaces normales: solo te llevan a Instagram si los pulsas y, a partir de ahí, se aplican sus propias cookies.</p>
 <h2>Si esto cambia</h2>
 <p>Si algún día añado cookies que no sean imprescindibles, lo indicaré aquí y te pediré permiso antes de usarlas.</p>''')
 

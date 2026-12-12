@@ -20,7 +20,7 @@ for slug, (name, desc) in G.items():
              f'<meta property="og:site_name" content="Teacher &amp; Coffee">\n<meta property="og:title" content="{t}">\n'
              f'<meta property="og:description" content="{d}">\n<meta property="og:url" content="{url}">\n'
              f'<meta property="og:image" content="{SITE}/assets/og/juego-{slug}.jpg">\n<meta property="og:image:width" content="1200">\n'
-             f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image"><!--/OG-->\n')
+             f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<script data-goatcounter=\"https://teacherandcoffee.goatcounter.com/count\" async src=\"//gc.zgo.at/count.js\"></script><!--/OG-->\n')
     i = s.find('</title>')
     i = s.find('\n', i) + 1
     s = s[:i] + block + s[i:]
