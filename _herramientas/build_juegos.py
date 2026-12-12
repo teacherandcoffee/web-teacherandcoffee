@@ -4,6 +4,7 @@ ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public')
 home=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
 head=home[:home.index('</head>')]
 head=head.replace('url(assets/','url(../assets/')
+head=head.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta name="robots" content="noindex">',1)
 head=re.sub(r'<title>.*?</title>','<title>Juegos de inglés · Teacher &amp; Coffee</title>',head,flags=re.S)
 head=re.sub(r'<meta name="description"[^>]*>','<meta name="description" content="Juegos de inglés para Primaria, Secundaria y Bachillerato, en clase o en casa. De profe a profe.">',head)
 head=re.sub(r'<meta property="og:title"[^>]*>','<meta property="og:title" content="Que empiece el juego, de profe a profe">',head)
@@ -12,6 +13,16 @@ head=head.replace('https://teacherandcoffee.com/assets/og/home.jpg','https://tea
 hdr=home[home.index('<header class="pn"'):home.index('</header>')+9]
 hdr=hdr.replace('href="#inicio"','href="../"').replace('href="#','href="../#')
 hdr=hdr.replace('class="pn-l" href="/juegos/"','class="pn-l" href="/juegos/" aria-current="page"')
+# PUBLICO=False: página de juegos "aparte" (solo se llega por el enlace del mensaje directo): sin menú ni enlaces al resto de la web.
+# El día que los juegos sean públicos, poner PUBLICO=True: la dirección /juegos/ no cambia.
+PUBLICO=False
+if not PUBLICO:
+    hdr=re.sub(r'\s*<ul class="pn-menu">.*?</ul>','',hdr,flags=re.S)
+    hdr=re.sub(r'\s*<a class="pn-cta"[^>]*>.*?</a>','',hdr,count=1,flags=re.S)
+    hdr=re.sub(r'\s*<button class="pn-burger".*?</button>','',hdr,flags=re.S)
+    hdr=re.sub(r'\s*<div class="pn-sheet".*?</header>','\n</header>',hdr,flags=re.S)
+    hdr=hdr.replace('class="brand pn-brand" href="../"','class="brand pn-brand" href="#inicio"')
+    hdr=hdr.replace('\n</header>','\n  <button id="pn-burger" hidden></button><div id="pn-sheet" hidden></div>\n</header>')
 foot=home[home.index('<footer>'):home.index('</footer>')+9]
 contact=home[home.index('  <!-- CONTACTO -->'):home.index('</main>')]
 contact=contact.replace('href="#','href="../#')
@@ -95,11 +106,11 @@ main=f'''<main id="inicio">
     <div class="wrap">
       <h2>Elige un <span class="accent">juego</span></h2>
       <p class="gx-sub">Por equipos, en duelo o con toda la clase a la vez.</p>
-{sections}      <p class="gx-tip"><b>Truco:</b> abre el juego y pulsa el botón de pantalla completa (arriba a la derecha). La primera vez puede tardar unos segundos en cargar, porque cada juego lo lleva todo dentro.</p>
+{sections}      <p class="gx-tip"><b>Truco:</b> abre el juego y pulsa el botón de pantalla completa (arriba a la derecha). La primera vez puede tardar unos segundos en cargar.</p>
     </div>
   </section>
 
-{contact}</main>
+{contact if PUBLICO else ''}</main>
 '''
 out=head+CSS+'</head>\n<body>\n\n'+hdr+'\n\n'+main+'\n'+foot+'\n\n'+scr
 open(os.path.join(ROOT,'juegos','index.html'),'w',encoding='utf-8').write(out)

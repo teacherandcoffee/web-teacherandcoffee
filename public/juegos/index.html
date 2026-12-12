@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Juegos de inglés · Teacher &amp; Coffee</title>
@@ -1185,27 +1186,12 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
 
 <header class="pn" id="pn">
   <nav class="pn-bar" aria-label="Principal">
-    <a class="brand pn-brand" href="../" aria-label="Teacher &amp; Coffee, inicio"><svg class="cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h18v7a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z" fill="#efe7ff" stroke="currentColor" stroke-width="2.2"/><path d="M8 16h12" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M23 14h2.5a3.5 3.5 0 0 1 0 7H23" fill="none" stroke="currentColor" stroke-width="2.2"/><path class="st s1" d="M11 9c-1.4-2 1.4-3 0-5" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"/><path class="st s2" d="M16 9c-1.4-2 1.4-3 0-5" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"/></svg><span>Teacher <em>&amp;</em> Coffee</span></a>
-    <ul class="pn-menu">
-      <li><a class="pn-l" href="../#sobre-mi">Sobre mí</a></li>
-      <li><a class="pn-l" href="/recursos/">Recursos</a></li>
-      <li><a class="pn-l" href="/juegos/" aria-current="page">Juegos</a></li>
-      <li><a class="pn-l" href="../#formacion">Formación</a></li>
-    </ul>
+    <a class="brand pn-brand" href="#inicio" aria-label="Teacher &amp; Coffee, inicio"><svg class="cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h18v7a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z" fill="#efe7ff" stroke="currentColor" stroke-width="2.2"/><path d="M8 16h12" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M23 14h2.5a3.5 3.5 0 0 1 0 7H23" fill="none" stroke="currentColor" stroke-width="2.2"/><path class="st s1" d="M11 9c-1.4-2 1.4-3 0-5" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"/><path class="st s2" d="M16 9c-1.4-2 1.4-3 0-5" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"/></svg><span>Teacher <em>&amp;</em> Coffee</span></a>
     <div class="pn-right">
       <a class="pn-ig" href="https://www.instagram.com/teacherandcoffee_/" target="_blank" rel="noopener" aria-label="Instagram @teacherandcoffee_"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-      <a class="pn-cta" href="../#contacto">Contacto <span>↗</span></a>
-      <button class="pn-burger" id="pn-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="pn-sheet"><i></i><i></i><i></i></button>
     </div>
   </nav>
-  <div class="pn-sheet" id="pn-sheet" hidden>
-    <a class="big" href="../#sobre-mi">Sobre mí</a>
-    <a class="big" href="/recursos/">Recursos</a>
-    <a class="big" href="/juegos/">Juegos</a>
-    <a class="big" href="../#formacion">Formación</a>
-    <a class="big" href="../#contacto">Contacto</a>
-    <div class="pn-sheet-foot"><a class="pn-ig" href="https://www.instagram.com/teacherandcoffee_/" target="_blank" rel="noopener" aria-label="Instagram @teacherandcoffee_"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a class="pn-cta" href="../#contacto">Pedir formación <span>↗</span></a></div>
-  </div>
+  <button id="pn-burger" hidden></button><div id="pn-sheet" hidden></div>
 </header>
 
 <main id="inicio">
@@ -1272,23 +1258,10 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
           <span class="gx-info"><span class="gx-lvl">Primaria y ESO</span><span class="gx-t">Sentence Heist</span><span class="gx-d">¡Golpe en la ciudad! Una banda ha robado las palabras de las frases. Vuestra misión: recuperarlas y devolver cada una a su sitio. Detectives, a trabajar.</span><span class="gx-btn">Jugar <span class="arw">→</span></span></span>
         </a>
       </div>
-      <p class="gx-tip"><b>Truco:</b> abre el juego y pulsa el botón de pantalla completa (arriba a la derecha). La primera vez puede tardar unos segundos en cargar, porque cada juego lo lleva todo dentro.</p>
+      <p class="gx-tip"><b>Truco:</b> abre el juego y pulsa el botón de pantalla completa (arriba a la derecha). La primera vez puede tardar unos segundos en cargar.</p>
     </div>
   </section>
 
-  <!-- CONTACTO -->
-  <section id="contacto">
-    <div class="wrap">
-      <div class="cbx">
-        <div>
-          <h2>Hablemos</h2>
-          <p>Formación para tu centro, propuestas o dudas sobre los recursos. Te respondo personalmente.</p>
-        </div>
-        <div class="cbtns"><a class="cbtn cmail" href="mailto:infoteacherandcoffee@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>infoteacherandcoffee@gmail.com</a>
-        <a class="cbtn" href="https://www.instagram.com/teacherandcoffee_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Escríbeme en Instagram</a></div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>

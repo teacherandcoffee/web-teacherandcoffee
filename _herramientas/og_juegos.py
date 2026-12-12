@@ -16,7 +16,7 @@ for slug, (name, desc) in G.items():
     s = re.sub(r'<!--OG-->.*?<!--/OG-->\n?', '', s, flags=re.S)
     t, d = html.escape(f'{name} · Teacher & Coffee'), html.escape(desc)
     url = f'{SITE}/juegos/{slug}/'
-    block = (f'<!--OG--><meta name="description" content="{d}">\n<meta property="og:type" content="website">\n'
+    block = (f'<!--OG--><meta name="robots" content="noindex">\n<meta name="description" content="{d}">\n<meta property="og:type" content="website">\n'
              f'<meta property="og:site_name" content="Teacher &amp; Coffee">\n<meta property="og:title" content="{t}">\n'
              f'<meta property="og:description" content="{d}">\n<meta property="og:url" content="{url}">\n'
              f'<meta property="og:image" content="{SITE}/assets/og/juego-{slug}.jpg">\n<meta property="og:image:width" content="1200">\n'
