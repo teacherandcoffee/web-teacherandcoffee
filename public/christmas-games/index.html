@@ -628,8 +628,8 @@ function endGift(){var g=$('gf'+gCur);if(g)g.className='gift done';gCur=-1;gLeft
 
 /* ======== 3. WHAT'S BEHIND THE SNOW ======== */
 var SN=[['v_tree','a Christmas tree'],['v_sleigh','a sleigh'],['v_gingerbread','a gingerbread man'],['v_candycane','a candy cane'],['v_stocking','a stocking'],['v_bell','a bell'],['v_candle','a candle'],['v_wreath','a wreath'],['v_mittens','mittens'],['v_hotchoc','hot chocolate'],['v_sledge','a sledge'],['v_cookies','cookies'],['v_snowglobe','a snow globe'],['v_star','a star'],['v_bauble','a bauble'],['v_card','a Christmas card'],
- ['elf_hi','an elf'],['deer_hi','a reindeer'],['snow_hi','a snowman'],['peng_hi','a penguin'],['santa_hi','Santa Claus'],['gift1','a present'],['coal','coal'],['ic_clock','an alarm clock'],
- ['a_skate','ice skating'],['a_ski','skiing'],['a_sledge','sledging'],['a_sing','singing'],['a_sleep','sleeping'],['a_snowman','building a snowman'],['a_wrap','wrapping a present'],['a_decorate','decorating the tree'],['a_letter','writing a letter'],['a_cookie','eating a cookie'],['a_snowball','throwing a snowball'],['a_open','opening a present']];
+ ['elf_hi','an elf'],['deer_hi','a reindeer'],['snow_hi','a snowman'],['peng_hi','a penguin'],['santa_hi','Santa Claus'],['gift1','a present'],['coal','coal'],
+ ['t_lights','Christmas lights'],['t_angel','an angel'],['t_ribbon','a bow'],['t_snowflake','a snowflake'],['t_tinsel','tinsel'],['c_scarf','a scarf'],['c_hat','a woolly hat'],['c_jumper','a Christmas jumper'],['c_earmuffs','earmuffs'],['f_turkey','a turkey'],['f_pudding','a Christmas pudding'],['f_nougat','nougat'],['r_fireplace','a fireplace'],['an_polarbear','a polar bear'],['p_teddy','a teddy bear']];
 var sIdx=-1,sBag=[],sCtx=$('sCanvas').getContext('2d'),sRevealed=false;
 function paintSnow(){var x=sCtx;x.globalCompositeOperation='source-over';var g=x.createLinearGradient(0,0,0,520);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#dce9f7');x.fillStyle=g;x.fillRect(0,0,560,520);
  for(var i=0;i<260;i++){x.fillStyle='rgba('+(200+rnd(55))+','+(220+rnd(35))+',255,'+(.3+Math.random()*.5)+')';x.beginPath();x.arc(rnd(560),rnd(520),6+rnd(30),0,6.283);x.fill();}
@@ -699,12 +699,12 @@ var WY=[
  [['a_sleep','sleep all day'],['a_open','open presents all day']],
  [['v_gingerbread','eat a gingerbread man'],['v_candycane','eat a candy cane']],
  [['santa_hi','be Santa for a day'],['elf_hi','be an elf for a day']],
- [[null,'stay at home by the fire'],[null,'play outside in the snow']],
- [[null,'live at the North Pole'],[null,'live on a tropical beach']],
- [[null,'have Christmas in winter'],[null,'have Christmas in summer']],
- [[null,'never feel cold again'],[null,'never feel hot again']],
- [[null,'get a video game'],[null,'get a new bike']],
- [[null,'open your presents on Christmas Eve'],[null,'open your presents on Christmas morning']],
+ [['r_fireplace','stay at home by the fire'],['a_snowangel','play outside in the snow']],
+ [['an_polarbear','live with polar bears'],['an_husky','live with huskies']],
+ [['f_nougat','eat nougat'],['f_chocolate','eat chocolate']],
+ [['w_cold','never feel cold again'],['w_sun','never feel hot again']],
+ [['p_videogame','get a video game'],['p_bike','get a new bike']],
+ [['v_candle','open your presents on Christmas Eve'],['ic_clock','open your presents on Christmas morning']],
  [['v_snowglobe','live in a snow globe'],['v_stocking','sleep in a giant stocking']],
  [['v_mittens','wear mittens all year'],['v_card','write 50 Christmas cards']]];
 var wIdx=-1,wBag=[],wVoted=false;
