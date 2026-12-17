@@ -15,6 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script data-goatcounter="https://teacherandcoffee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!--/OG-->
+
 <title>Christmas Games · @teacherandcoffee_</title>
 <meta name="claude:search" content="A pack of five Christmas classroom games for the interactive whiteboard, in English: Christmas Top 10, Mystery Gifts, What's Behind the Snow?, Back to the Board! and Would You Rather?. 3D cartoon Santa host and four team mascots (elf, reindeer, snowman, penguin) that jump when they score, festive red and green scenes, timers and a shared scoreboard. Similar to a quiz show, a scratch card and a party game.">
 <style>
@@ -33,6 +34,14 @@ canvas.layer{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-ev
 .an{display:block;background-repeat:no-repeat;}
 .credit{position:absolute;left:14px;bottom:8px;font-family:'Lilita';font-size:21px;color:#fff;background:rgba(90,8,14,.82);border:2px solid #f6c343;border-radius:14px;padding:2px 12px 3px;text-shadow:0 1px 2px rgba(0,0,0,.6);z-index:35;}
 #teams.many{left:110px;width:1490px;}
+.tp.sel img{filter:drop-shadow(0 0 14px #3ddc6a) drop-shadow(0 0 4px #3ddc6a);transform:scale(1.08);}
+.tp.sel b{color:#1f8a43;}.tp.sel b:after{content:' ✔';}
+.tp.off{opacity:.3;cursor:default;}
+#undo{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:45;background:rgba(90,8,14,.95);border:3px solid #f6c343;border-radius:20px;padding:6px 10px 6px 22px;font-family:'Lilita';font-size:30px;color:#fff;white-space:nowrap;display:none;box-shadow:0 8px 20px rgba(0,0,0,.45);}
+#undo.on{display:block;}#undo .btn{margin-left:14px;vertical-align:middle;}
+.medal{display:block;font-size:26px;color:#fff;background:#c81d26;border-radius:12px;margin:0 30px 6px;line-height:34px;}
+.podc.g1 .medal{background:#d9a514;}
+#tools.noteams .gold{display:none;}
 .btn{display:inline-block;font-family:'Lilita';font-size:32px;color:#fff;background:#1f8a43;border-radius:20px;padding:10px 30px 12px;
  cursor:pointer;box-shadow:0 7px 0 #125a2a,0 12px 18px rgba(0,0,0,.35);line-height:1.1;text-align:center;}
 .btn:active{transform:translateY(5px);box-shadow:0 2px 0 #125a2a;}
@@ -76,13 +85,13 @@ canvas.layer{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-ev
 .team .m .sh{position:absolute;left:12px;bottom:-4px;width:86px;height:16px;border-radius:50%;background:rgba(0,0,0,.35);}
 .team .p{position:absolute;left:96px;bottom:14px;width:232px;height:58px;background:#fff;border-radius:18px;color:#7a1016;box-shadow:0 6px 14px rgba(0,0,0,.35);}
 .team .p b{position:absolute;left:14px;top:-26px;font-family:'Lilita';font-weight:normal;font-size:22px;background:#c81d26;color:#fff;padding:0 12px;border-radius:10px;line-height:30px;}
-.team .sc{position:absolute;left:66px;top:0;width:100px;line-height:58px;font-family:'Lilita';font-size:40px;color:#1f8a43;text-align:center;}
-.team .pm{position:absolute;top:8px;width:42px;height:42px;line-height:40px;border-radius:50%;background:#1f8a43;color:#fff;font-family:'Lilita';font-size:30px;text-align:center;cursor:pointer;}
-.team .pm.minus{left:14px;background:#c81d26;}
-.team .pm.plus{right:14px;}
+.team .sc{position:absolute;left:70px;top:0;width:92px;line-height:58px;font-family:'Lilita';font-size:40px;color:#1f8a43;text-align:center;}
+.team .pm{position:absolute;top:3px;width:52px;height:52px;line-height:52px;border-radius:50%;background:#1f8a43;color:#fff;font-family:'Lilita';font-size:30px;text-align:center;cursor:pointer;}
+.team .pm.minus{left:6px;background:#c81d26;width:44px;height:44px;line-height:44px;top:7px;font-size:26px;}
+.team .pm.plus{right:4px;font-size:38px;box-shadow:0 4px 0 #125a2a;}
 .team.turn .p{box-shadow:0 0 0 5px #f6c343,0 0 26px 8px rgba(246,195,67,.8);}
 .team.turn .p b{background:#1f8a43;}
-.team .arrow{display:none;position:absolute;left:180px;top:-34px;font-family:'Lilita';font-size:22px;color:#ffe9a8;text-shadow:0 2px 4px rgba(0,0,0,.7);}
+.team .arrow{display:none;position:absolute;left:170px;top:-44px;font-family:'Lilita';font-size:26px;color:#7a1016;background:#f6c343;border-radius:12px;padding:0 12px;line-height:34px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.4);animation:bob 1.6s infinite ease-in-out;}
 .team.turn .arrow{display:block;}
 /* menú */
 #title{position:absolute;left:300px;top:70px;width:1000px;text-align:center;}
@@ -100,7 +109,7 @@ canvas.layer{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-ev
 .card .ico img{position:absolute;left:50%;top:50%;width:200px;height:180px;margin:-90px 0 0 -100px;object-fit:contain;transition:transform .3s;}
 .card:hover .ico img{transform:scale(1.1) rotate(-4deg);}
 .card h2{font-family:'Lilita';font-weight:normal;font-size:31px;line-height:1.05;padding:14px 12px 0;}
-.card p{font-size:18px;font-weight:600;color:#5b5b5b;line-height:1.2;padding:6px 16px 0;}
+.card p{font-size:21px;font-weight:600;color:#5b5b5b;line-height:1.2;padding:6px 16px 0;}
 #mSanta{left:40px;top:120px;height:330px;}
 #mElf{left:1380px;top:150px;height:280px;}
 /* top 10 */
@@ -165,7 +174,7 @@ canvas.layer{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-ev
 #ovTimer.alarm{animation:shk .5s infinite;}
 /* gifts */
 #gTitle{left:470px;top:92px;width:660px;height:82px;line-height:82px;font-size:50px;}
-#gTurn{left:600px;top:192px;width:400px;font-size:28px;line-height:46px;}
+#gTurn{left:560px;top:186px;width:480px;font-size:36px;line-height:56px;}
 #gGrid{position:absolute;left:380px;top:262px;width:840px;height:500px;}
 .gift{position:absolute;width:140px;height:150px;cursor:pointer;}
 .gift img{position:absolute;left:0;bottom:0;width:140px;height:140px;object-fit:contain;transition:transform .2s;}
@@ -209,8 +218,9 @@ canvas.layer{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-ev
 #cRing .t{position:absolute;left:0;top:0;width:220px;height:220px;line-height:220px;text-align:center;font-family:'Lilita';font-size:76px;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.3);}
 #cRing.alarm .t{color:#ffd84d;animation:shk .5s infinite;}
 #cCount{font-family:'Lilita';font-size:34px;margin-top:10px;color:#ffe9a8;text-shadow:0 3px 6px rgba(0,0,0,.6);}
-#cRight{position:absolute;left:1060px;top:260px;width:300px;text-align:center;}
-#cRight .btn{display:block;margin:0 auto 22px;width:280px;}
+#cRight{position:absolute;left:1050px;top:250px;width:350px;text-align:center;}
+#cRight .btn{display:block;margin:0 auto 22px;width:330px;white-space:nowrap;}
+#cRight .btn.small{display:inline-block;width:158px;margin:0 4px;}
 #cHint{left:400px;top:672px;width:800px;font-size:26px;line-height:48px;}
 /* would you rather */
 #wQ{left:480px;top:24px;width:640px;height:76px;line-height:76px;font-size:50px;}
@@ -228,8 +238,8 @@ canvas.layer{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-ev
 #wVS{left:735px;top:330px;width:130px;height:130px;border-radius:50%;background:#f6c343;color:#7a1016;font-family:'Lilita';font-size:58px;line-height:134px;text-align:center;box-shadow:0 8px 0 #c98f12,0 14px 30px rgba(0,0,0,.5);}
 #wBtns{position:absolute;left:0;top:664px;width:1600px;text-align:center;}
 #wBtns .btn{margin:0 12px;}
-#wWhy{left:200px;top:14px;width:1110px;padding:8px 20px 10px;font-size:40px;line-height:1.1;display:none;z-index:4;}
-#wWhy small{display:block;font-size:26px;color:#1f8a43;margin-top:4px;}
+#wWhy{left:200px;top:8px;width:1110px;padding:6px 20px 8px;font-size:36px;line-height:1.1;display:none;z-index:4;}
+#wWhy small{display:block;font-size:24px;color:#1f8a43;margin-top:4px;}
 #wHint{left:430px;top:600px;width:740px;font-size:24px;line-height:42px;z-index:3;}
 #wWhy.on{display:block;}
 /* ganadores */
@@ -278,7 +288,7 @@ canvas.layer{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-ev
   <div class="banner abs" id="t10Cat"><div id="t10Txt"></div></div>
   <div id="board"></div>
   <div id="ring"><svg viewBox="0 0 270 270"><circle cx="135" cy="135" r="117" fill="rgba(60,4,8,.85)" stroke="rgba(255,255,255,.2)" stroke-width="20"/><circle id="arc" cx="135" cy="135" r="117" fill="none" stroke="#f6c343" stroke-width="20" stroke-linecap="round" stroke-dasharray="735" stroke-dashoffset="0"/></svg><div class="t" id="t10T">1:00</div></div>
-  <div id="t10Btns"><span class="btn" id="goBtn" onclick="toggleTimer()">¡Empezar!</span><br><span class="btn white small" onclick="resetTimer()">↺</span><span class="btn gold small" onclick="revealAll()">Destapar todo</span><br><span class="btn white small" onclick="prevCat()">◀</span><span class="btn white small" onclick="nextCat()">Siguiente ▶</span></div>
+  <div id="t10Btns"><span class="btn" id="goBtn" style="white-space:nowrap" onclick="toggleTimer()">¡Empezar!</span><br><span class="btn white small" onclick="resetTimer()">↺</span><span class="btn gold small" onclick="revealAll()">Destapar todo</span><br><span class="btn white small" onclick="prevCat()">◀</span><span class="btn white small" onclick="nextCat()">Siguiente ▶</span></div>
   <img class="spr flipx" id="t10Host" alt="" onclick="tapHost()" style="cursor:pointer;pointer-events:auto">
   <div class="pill abs" id="t10Hint">Write the words on paper!</div>
  </div>
@@ -288,7 +298,7 @@ canvas.layer{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-ev
   <div class="banner abs" id="gTitle">Pick a present!</div>
   <div class="pill abs" id="gTurn"></div>
   <div id="gGrid"></div>
-  <div class="abs" style="left:1290px;top:700px"><span class="btn gold small" onclick="newGifts()">Nueva ronda</span></div>
+  <div class="abs" style="left:1290px;top:700px"><span class="btn gold small" onclick="askNewGifts()">Nueva ronda</span></div>
  </div>
 
  <div class="screen" id="snowr">
@@ -297,7 +307,7 @@ canvas.layer{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-ev
   <div id="sFrame"><img id="sPic" alt=""><canvas id="sCanvas" width="560" height="520"></canvas></div>
   <div class="banner abs" id="sAns"></div>
   <div id="sLeft"><div class="hint">Scratch the snow<br>with your finger!</div><br><span class="btn white" onclick="melt()">Quitar nieve</span><span class="btn" id="sAuto" onclick="autoMelt()">Derretir sola ▶</span><div class="pill" id="sPts" style="position:relative">3 points</div></div>
-  <div id="sRight"><span class="btn gold" onclick="showSnowAns()">Respuesta</span><span class="btn" onclick="nextSnow()">Siguiente ▶</span></div>
+  <div id="sRight"><span class="btn white" onclick="boardsUp()">Boards up! ✋</span><span class="btn gold" onclick="showSnowAns()">Respuesta</span><span class="btn" onclick="nextSnow()">Siguiente ▶</span></div>
  </div>
 
  <div class="screen" id="char">
@@ -319,7 +329,7 @@ canvas.layer{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-ev
   <div class="wopt" id="wB" onclick="wPick(1)"><div class="badge">B</div><img id="wBi" alt=""><div class="w"><div id="wBt"></div></div></div>
   <div class="banner abs" id="wWhy"></div>
   <div class="pill abs" id="wHint"></div>
-  <div id="wBtns"><span class="btn gold" onclick="wVote()">¡A votar!</span><span class="btn" onclick="wNext()">Siguiente ▶</span></div>
+  <div id="wBtns"><span class="btn gold" onclick="wVote()">¡A votar!</span><span class="btn white" id="wBest" style="display:none" onclick="wBestGo()">+1 mejor frase</span><span class="btn" onclick="wNext()">Siguiente ▶</span></div>
  </div>
 
  <div class="screen" id="winScr">
@@ -327,10 +337,11 @@ canvas.layer{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-ev
   <div class="abs" id="winTitle">And the winner is...</div>
   <div id="winPod"></div>
   <div class="spr" id="winSanta"></div>
-  <div class="topL"><span class="btn white small" onclick="go('menu')">◀ Menú</span></div>
+  <div class="topL"><span class="btn white small" onclick="go('menu')">◀ Menú</span><span class="btn small" onclick="newGame()">Nueva partida</span></div>
  </div>
 
  <div id="teams"></div>
+ <div id="undo"></div>
  <div id="tools"><span class="btn gold small" onclick="showWinners()">Winners</span><span class="btn white small" onclick="openSettings()">Settings</span></div>
  <div class="credit">Creación @teacherandcoffee_</div>
 
@@ -344,7 +355,7 @@ canvas.layer{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-ev
   <div class="row">Time: Christmas Top 10</div><div id="optT10"></div>
   <div class="row">Time: Back to the Board!</div><div id="optChar"></div>
   <div class="row">Sound</div><div id="optSnd"></div>
-  <span class="btn red small" style="position:absolute;right:250px;bottom:46px" onclick="resetScores()">Reset scores</span>
+  <span class="btn red small" style="position:absolute;right:250px;bottom:46px" id="rsBtn" onclick="resetScores()">Reset scores</span>
   <span class="btn close" onclick="closeSettings()">Done</span>
  </div></div>
 </div></div>
@@ -433,16 +444,29 @@ var TEAMS=[{n:'Elves',k:'elf'},{n:'Reindeer',k:'deer'},{n:'Snowmen',k:'snow'},{n
 function drawTeams(){var h='';for(var i=0;i<nT;i++){var t=TEAMS[i];
   h+='<div class="team'+(showTurn&&turn===i?' turn':'')+'" id="tm'+i+'"><div class="m" onclick="tapTeam('+i+')" style="cursor:pointer"><div class="sh"></div>'+(AN[t.k]?'<div class="an" id="tmA'+i+'" style="position:absolute;left:0;bottom:0">'+animInner(t.k,122)+'</div>':'')+'<img id="tmI'+i+'" src="'+A(t.k+'_hi')+'" alt=""'+(AN[t.k]?' style="display:none"':'')+'></div><div class="arrow">YOUR TURN!</div>'+
    '<div class="p"><b>'+t.n+'</b><span class="pm minus" onclick="pts('+i+',-1)">–</span><span class="sc" id="tmS'+i+'">'+score[i]+'</span><span class="pm plus" onclick="pts('+i+',1)">+</span></div></div>';}
- $('teams').innerHTML=h;$('teams').style.display=nT?'block':'none';$('teams').className=nT>4?'many':'';}
+ $('teams').innerHTML=h;$('teams').style.display=nT?'block':'none';$('teams').className=nT>4?'many':'';var tl=$('tools');if(tl)tl.className=nT?'':'noteams';}
 var moodT=[];
 function mood(i,kind,ms){var im=$('tmI'+i);if(!im)return;clearTimeout(moodT[i]);var k=TEAMS[i].k;
  var an=$('tmA'+i);if(an)an.style.display='none';im.style.display='block';
  im.src=A(k+'_'+(kind==='hop'?'hi':kind));im.className='';void im.offsetWidth;im.className=kind==='yay'?'jump':kind==='sad'?'shake':'hop';
  moodT[i]=setTimeout(function(){im.src=A(k+'_hi');im.className='';if(an){an.style.display='block';im.style.display='none';}},ms||1500);}
-function pts(i,d){if(i>=nT)return;score[i]=Math.max(0,score[i]+d);var s=$('tmS'+i);if(s)s.innerHTML=score[i];
+function tTurn(i){var n=TEAMS[i].n;return n+(n.slice(-1)==='s'?"'":"'s")+' turn!';}
+function save(){try{localStorage.setItem('cg_scores',JSON.stringify({s:score,n:nT}));}catch(e){}}
+(function(){try{var o=JSON.parse(localStorage.getItem('cg_scores')||'null');if(o&&o.s&&o.s.length===6){score=o.s;nT=o.n;}}catch(e){}})();
+var undoL=[],undoT=null,undoing=false;
+function showUndo(){clearTimeout(undoT);var sum={},ord=[],k;for(k=0;k<undoL.length;k++){var u=undoL[k];if(!(u[0] in sum)){sum[u[0]]=0;ord.push(u[0]);}sum[u[0]]+=u[1];}
+ var t=[];for(k=0;k<ord.length;k++)if(sum[ord[k]])t.push(TEAMS[ord[k]].n+' '+(sum[ord[k]]>0?'+':'')+sum[ord[k]]);
+ if(!t.length){$('undo').className='';return;}
+ $('undo').innerHTML=t.join(' · ')+'<span class="btn white small" onclick="doUndo()">↶ Deshacer</span>';$('undo').className='on';
+ undoT=setTimeout(function(){$('undo').className='';undoL=[];},5000);}
+function doUndo(){clearTimeout(undoT);for(var k=undoL.length-1;k>=0;k--){var u=undoL[k];score[u[0]]=Math.max(0,score[u[0]]-u[1]);var e=$('tmS'+u[0]);if(e)e.innerHTML=score[u[0]];}
+ undoL=[];$('undo').className='';save();sMinus();}
+function pts(i,d){if(i<0||i>=nT)return;var old=score[i];score[i]=Math.max(0,score[i]+d);var s=$('tmS'+i);if(s)s.innerHTML=score[i];
+ if(score[i]!==old){undoL.push([i,score[i]-old]);showUndo();save();}
  if(d>0){sPlus();mood(i,'yay',1600);var p=stagePt($('tm'+i),60,30);burst(p[0],p[1],24,true);}
  else{sMinus();mood(i,'sad',1600);}}
-function setTurn(i){turn=nT?(i%nT):0;drawTeams();if(nT)mood(turn,'hop',800);}
+function setTurn(i){turn=nT?(i%nT):0;drawTeams();if(nT)mood(turn,'hop',800);turnHook();}
+function turnHook(){if(curScr==='gifts')gTurnTxt();else if(curScr==='char'&&!cOn)$('cCount').innerHTML=nT?tTurn(turn):'';else if(curScr==='t10'&&t10Rescue&&nT)$('t10Hint').innerHTML=tTurn(turn)+' Say ONE word from your list.';}
 function nextTurn(){if(nT)setTurn(turn+1);}
 /* los que no tienen animación hacen una acción (celebrar) de vez en cuando */
 setInterval(function(){if(!nT)return;var c=[];for(var i=0;i<nT;i++)if(!AN[TEAMS[i].k]&&$('tmI'+i)&&$('tmI'+i).className==='')c.push(i);if(c.length)mood(c[rnd(c.length)],'yay',1300);},3600);
@@ -459,6 +483,7 @@ function sJingle(){tone(659,0,.35,.045);tone(880,.09,.45,.04);}
 function sHoho(){tone(196,0,.22,.14,'triangle',170);tone(196,.28,.22,.14,'triangle',170);tone(175,.56,.4,.14,'triangle',150);sJingle();}
 function tapHost(){var now=Date.now();if(now-lastTap<500)return;lastTap=now;host('laugh',1600);sHoho();bubble($('t10Host'),SAYS.santa[rnd(5)]);}
 function tapTeam(i){var now=Date.now();if(now-lastTap<500)return;lastTap=now;var k=TEAMS[i].k;
+ if(showTurn&&turn!==i&&!cOn&&gCur<0){setTurn(i);}
  mood(i,'yay',1500);sJingle();var m=$('tm'+i).querySelector('.m');bubble(m,SAYS[k][rnd(SAYS[k].length)]);}
 function tapBig(el,k,img){var now=Date.now();if(now-lastTap<500)return;lastTap=now;
  var inner=el.innerHTML;el.innerHTML='<img src="'+A(img)+'" style="max-height:'+el.offsetHeight+'px;max-width:100%" alt="">';
@@ -487,25 +512,28 @@ function ovShowAns(){var a=$('ovAns');if(a){a.className='ans on';sBell();}}
 
 /* ======== CÓMO SE JUEGA (para el profe) ======== */
 var HOW={
- t10:['Christmas Top 10',['Haced equipos. Cada equipo necesita <b>papel y boli</b> (o una pizarrita).','Pulsa <b>¡Empezar!</b>: tienen 1 minuto para escribir en inglés todas las palabras del tema que sepan.','Al sonar, <b>por turnos</b>, cada equipo lee en voz alta UNA palabra de su lista. Si está en el tablero, <b>tócala</b> y elige el equipo: +1. Si no está o ya está destapada, pasa el turno.','Seguid hasta que nadie tenga más palabras. <b>Destapar todo</b> enseña las que faltan.']],
- gifts:['Mystery Gifts',['Por turnos, cada equipo <b>elige un regalo</b> por su número.','Dentro hay un <b>reto</b>. Si lo hacen bien, pulsa <b>¡Bien! +1</b>. Con <b>Respuesta</b> ves la solución.','Sorpresas: <b>estrella</b> +2, <b>ticket dorado</b> +3, <b>robar</b> 1 punto a otro equipo, <b>regalo para todos</b> (+1 a cada equipo) y <b>carbón</b> −1.','Cuando se abren los 12 regalos, empieza una ronda nueva.']],
- snowr:['What\'s Behind the Snow?',['Un alumno <b>rasca un poquito de nieve</b> con el dedo, o pulsa <b>Derretir sola</b> y la nieve se va quitando poco a poco.','Los equipos levantan la mano para <b>adivinar en inglés</b> qué hay debajo.','<b>Cuanto antes, más puntos</b>: 3, 2 o 1 según la nieve que quede. Pulsa <b>Respuesta</b> y elige el equipo que acertó.','Pulsa <b>Siguiente</b> para otra imagen.']],
- char:['Back to the Board!',['Un alumno de un equipo se sienta <b>de espaldas a la pizarra</b>.','Elige el modo arriba: la clase hace <b>mímica</b>, lo <b>dibuja</b> en la pizarra o lo <b>explica en inglés</b> sin decir la palabra.','Quien está de espaldas tiene que <b>decir la palabra en inglés</b>. Si acierta, pulsa ✔. Si es muy difícil, Pasar.','Al acabar el tiempo, el equipo suma 1 punto por tarjeta acertada. Luego le toca al siguiente equipo.']],
- wyr:['Would You Rather?',['Lee las <b>dos opciones</b> en voz alta.','Pulsa <b>¡A votar!</b>: tras la cuenta atrás, cada alumno levanta la mano por A o por B.','<b>Toca la opción ganadora</b>: aparece la frase para hablar con ideas debajo.','Varios alumnos dicen la frase completa: <b>"I\'d rather... because..."</b>. Aquí no hay puntos.']]};
+ t10:['Christmas Top 10',['Haced equipos. Cada equipo necesita <b>papel y boli</b> (o una pizarrita).','Pulsa <b>¡Empezar!</b>: tienen 1 minuto para escribir en inglés todas las palabras del tema que sepan.','Al sonar, <b>por turnos</b>, cada equipo dice UNA palabra. ¿Está en el tablero? <b>Tócala</b>: +1. Si no, pulsa <b>Siguiente equipo</b>. (Tocar una mascota también le da el turno.)','Aceptad singular o plural, pequeños fallos de ortografía y la idea principal ("snowman"). <b>Destapar todo</b> enseña las que faltan.']],
+ gifts:['Mystery Gifts',['Por turnos, cada equipo <b>elige un regalo</b> por su número.','Dentro hay un <b>reto</b>. Si lo hacen bien, pulsa <b>¡Bien! +1</b>. Si fallan, hay <b>rebote</b>: el equipo siguiente puede contestar y ganar el punto.','Sorpresas: <b>estrella</b> +1, <b>ticket dorado</b> +2, <b>robar</b> 1 punto, <b>regalo para todos</b> (+1 a cada equipo) y <b>carbón</b> −1.','Todos los equipos abren el mismo número de regalos. Al acabar, empieza otra ronda.']],
+ snowr:['What\'s Behind the Snow?',['La profe <b>rasca un poquito de nieve</b> con el dedo, pulsa <b>Quitar nieve</b> o <b>Derretir sola</b>.','Cada equipo escribe su respuesta en inglés en un papel o pizarrita. Pulsa <b>Boards up!</b>: a la de 3, todos la enseñan a la vez.','<b>Cuanto antes, más puntos</b>: 3, 2 o 1 según la nieve que quede. Pulsa <b>Respuesta</b> y marca <b>todos</b> los equipos que acertaron.','Pulsa <b>Siguiente</b> para otra imagen.']],
+ char:['Back to the Board!',['Un alumno de un equipo se sienta <b>de espaldas a la pizarra</b>.','Elige el modo arriba: <b>su equipo</b> hace <b>mímica</b>, lo <b>dibuja en un papel o pizarrita</b> y se lo enseña, o lo <b>explica en inglés</b> sin decir la palabra.','Quien está de espaldas tiene que <b>decir la palabra en inglés</b>. Si acierta, pulsa ✔. Si es muy difícil, pulsa <b>Pasar</b>.','Al acabar el tiempo, el equipo suma 1 punto por tarjeta acertada. Luego le toca al siguiente equipo.']],
+ wyr:['Would You Rather?',['Lee las <b>dos opciones</b> en voz alta.','Pulsa <b>¡A votar!</b>: tras la cuenta atrás, con los ojos cerrados, <b>1 dedo = A</b> y <b>2 dedos = B</b> (así nadie se copia).','<b>Toca la opción ganadora</b>: aparece la frase para hablar con ideas debajo.','Varios alumnos dicen la frase completa: <b>"I\'d rather... because..."</b>. Con <b>+1 mejor frase</b> das un punto a la mejor.']]};
 function howTo(g){sClick();var h=HOW[g],l='<ol class="how">';for(var i=0;i<h[1].length;i++)l+='<li>'+h[1][i]+'</li>';
  card({kind:'Cómo se juega',kc:'#c81d26',q:'',html:'<div class="q" style="font-size:48px;margin-bottom:18px">'+h[0]+'</div>'+l+'</ol>',btns:'<span class="btn" onclick="closeCard()">¡Entendido!</span>'});}
 /* ======== ¿QUIÉN LO HA ACERTADO? ======== */
-var pickCb=null;
-function pickTeam(title,cb,excl){if(!nT){cb(-1);return;}pickCb=cb;var h='<div class="q" style="font-size:52px;margin-bottom:24px">'+title+'</div><div>';
- for(var i=0;i<nT;i++){if(i===excl)continue;h+='<span class="tp" onclick="pickDo('+i+')"><img src="'+A(TEAMS[i].k+'_hi')+'" alt=""><b>'+TEAMS[i].n+'</b></span>';}
- h+='</div>';card({kind:'Points!',kc:'#1f8a43',html:h,btns:'<span class="btn white small" onclick="pickDo(-1)">Nadie</span>'});}
-function pickDo(i){closeCard();var f=pickCb;pickCb=null;if(f)f(i);}
+var pickCb=null,pickMulti=false,pickSel=[];
+function pickTeam(title,cb,excl,multi,dis){if(!nT){cb(multi?[]:-1);return;}pickCb=cb;pickMulti=!!multi;pickSel=[];
+ var h='<div class="q" style="font-size:52px;margin-bottom:'+(multi?'4':'24')+'px">'+title+'</div>'+(multi?'<div style="font-size:26px;font-weight:700;color:#1f8a43;margin-bottom:14px">Toca todos los equipos que acertaron y pulsa OK</div>':'')+'<div'+(nT>4?' style="zoom:.8"':'')+'>';
+ for(var i=0;i<nT;i++){if(i===excl)continue;var off=dis&&dis(i);h+='<span class="tp'+(off?' off':'')+'" id="tp'+i+'"'+(off?'':' onclick="pickDo('+i+')"')+'><img src="'+A(TEAMS[i].k+'_hi')+'" alt=""><b>'+TEAMS[i].n+'</b></span>';}
+ h+='</div>';card({kind:'Points!',kc:'#1f8a43',html:h,btns:'<span class="btn white small" onclick="pickNone()">Nadie</span>'+(multi?'<span class="btn small" onclick="pickOk()">OK ✔</span>':'')});}
+function pickDo(i){if(pickMulti){var k=pickSel.indexOf(i);if(k<0)pickSel.push(i);else pickSel.splice(k,1);$('tp'+i).className='tp'+(k<0?' sel':'');sClick();return;}closeCard();var f=pickCb;pickCb=null;if(f)f(i);}
+function pickOk(){closeCard();var f=pickCb,l=pickSel.slice();pickCb=null;pickSel=[];if(f)f(l);}
+function pickNone(){if(pickMulti){pickSel=[];pickOk();}else pickDo(-1);}
 /* ======== NAVEGACIÓN ======== */
 var BG={menu:'bg_menu',t10:'bg_t10',gifts:'bg_gifts',snowr:'bg_snowr',char:'bg_char',wyr:'bg_wyr',winScr:'bg_menu'};
 var curScr='menu';
 function go(id){sClick();var s=document.querySelectorAll('.screen');for(var i=0;i<s.length;i++)s[i].className='screen';$(id).className='screen on';curScr=id;
  $('bg').src=A(BG[id]);stopTimer();cStop();closeCard();
- showTurn=(id==='gifts'||id==='char');drawTeams();
+ showTurn=(id==='gifts'||id==='char'||(id==='t10'&&t10Rescue));drawTeams();
  if(id==='t10'&&cur<0)nextCat();if(id==='gifts'){if(!gDone)newGifts();else gTurnTxt();}if(id==='snowr'&&sIdx<0)nextSnow();if(id==='char')cInit();if(id==='wyr'&&wIdx<0)wNext();}
 
 /* ======== MENÚ ======== */
@@ -513,7 +541,7 @@ var GAMES=[
  {id:'t10',t:'Christmas Top 10',p:'Write the words in 1 minute. Are they on the board?',c:'#c81d26'},
  {id:'gifts',t:'Mystery Gifts',p:'Open a present: a challenge, a bonus... or coal!',c:'#1f8a43'},
  {id:'snowr',t:"What's Behind the Snow?",p:'Scratch the snow and guess the picture.',c:'#2a6fb9'},
- {id:'char',t:'Back to the Board!',p:'One player turns around. The class acts, draws or describes!',c:'#d9781a'},
+ {id:'char',t:'Back to the Board!',p:'One player turns around. The team acts, draws or describes!',c:'#d9781a'},
  {id:'wyr',t:'Would You Rather?',p:'Vote A or B and say why in English.',c:'#14663a'}];
 (function(){var t='Christmas Games',h='';for(var i=0;i<t.length;i++){h+=t[i]===' '?' ':'<span style="animation-delay:'+(i*.12)+'s">'+t[i]+'</span>';}$('tt').innerHTML=h;
  var c='';for(var j=0;j<GAMES.length;j++){var g=GAMES[j];
@@ -522,78 +550,82 @@ var GAMES=[
 
 /* ======== 1. CHRISTMAS TOP 10 ======== */
 var CATS=[
- ['things on a <b>Christmas tree</b>',[['star','v_star'],['lights','t_lights'],['baubles','v_bauble'],['tinsel','t_tinsel'],['angel','t_angel'],['bells','v_bell'],['candy canes','v_candycane'],['ribbons','t_ribbon'],['snowflakes','t_snowflake'],['presents','gift1']]],
+ ['things on a <b>Christmas tree</b>',[['star','v_star'],['lights','t_lights'],['balls / baubles','v_bauble'],['tinsel','t_tinsel'],['angel','t_angel'],['bells','v_bell'],['candy canes','v_candycane'],['ribbons','t_ribbon'],['snowflakes','t_snowflake'],['presents','gift1']]],
  ['<b>winter</b> clothes',[['coat','c_coat'],['scarf','c_scarf'],['hat','c_hat'],['gloves','c_gloves'],['boots','c_boots'],['jumper','c_jumper'],['socks','c_socks'],['mittens','v_mittens'],['earmuffs','c_earmuffs'],['trousers','c_trousers']]],
- ['<b>Christmas</b> food and drinks',[['turkey','f_turkey'],['cookies','v_cookies'],['chocolate','f_chocolate'],['gingerbread','v_gingerbread'],['cake','f_cake'],['sweets','f_sweets'],['nougat','f_nougat'],['grapes','f_grapes'],['hot chocolate','v_hotchoc'],['Christmas pudding','f_pudding']]],
- ['<b>animals</b> that live where it is cold',[['polar bear','an_polarbear'],['penguin','peng_hi'],['reindeer','deer_hi'],['seal','an_seal'],['arctic fox','an_fox'],['walrus','an_walrus'],['whale','an_whale'],['wolf','an_wolf'],['owl','an_owl'],['husky','an_husky']]],
- ['things in the <b>living room</b> at Christmas',[['Christmas tree','v_tree'],['presents','gift3'],['fireplace','r_fireplace'],['sofa','r_sofa'],['stockings','v_stocking'],['candles','v_candle'],['TV','r_tv'],['lamp','r_lamp'],['armchair','r_armchair'],['rug','r_rug']]],
+ ['<b>Christmas</b> foods and drinks',[['turkey','f_turkey'],['cookies','v_cookies'],['chocolate','f_chocolate'],['gingerbread','v_gingerbread'],['cake','f_cake'],['sweets','f_sweets'],['nougat','f_nougat'],['grapes','f_grapes'],['hot chocolate','v_hotchoc'],['candy canes','v_candycane']]],
+ ['<b>animals</b> that live in cold places',[['polar bear','an_polarbear'],['penguin','peng_hi'],['reindeer','deer_hi'],['seal','an_seal'],['fox','an_fox'],['walrus','an_walrus'],['whale','an_whale'],['wolf','an_wolf'],['owl','an_owl'],['husky / dog','an_husky']]],
+ ['things in the <b>living room</b> at Christmas',[['Christmas tree','v_tree'],['presents','gift3'],['fireplace','r_fireplace'],['sofa','r_sofa'],['stockings','v_stocking'],['candles','v_candle'],['TV','r_tv'],['lamp','r_lamp'],['armchair','r_armchair'],['lights','t_lights']]],
  ['<b>presents</b> children want',[['bike','p_bike'],['video game','p_videogame'],['mobile phone','p_phone'],['ball','p_ball'],['book','p_book'],['teddy bear','p_teddy'],['headphones','p_headphones'],['board game','p_boardgame'],['skateboard','p_skateboard'],['doll','p_doll']]],
- ['things you can do in the <b>snow</b>',[['make a snowman','a_snowman'],['throw snowballs','a_snowball'],['ski','a_ski'],['ice skate','a_skate'],['go sledging','a_sledge'],['make a snow angel','a_snowangel'],['snowboard','a_snowboard'],['build an igloo','a_igloo'],['take photos','a_photo'],['drink hot chocolate','v_hotchoc']]],
- ['<b>weather</b> words',[['snow','w_snow'],['rain','w_rain'],['sun','w_sun'],['wind','w_wind'],['clouds','w_clouds'],['fog','w_fog'],['storm','w_storm'],['ice','w_ice'],['rainbow','w_rainbow'],['cold','w_cold']]]];
+ ['things you can do in the <b>snow</b>',[['make a snowman','a_snowman'],['throw snowballs','a_snowball'],['ski','a_ski'],['ice skate','a_skate'],['go sledging','a_sledge'],['make a snow angel','a_snowangel'],['snowboard','a_snowboard'],['build an igloo','a_igloo'],['take photos','a_photo'],['get cold','w_cold']]],
+ ['<b>weather</b> words',[['snow / snowy','w_snow'],['rain / rainy','w_rain'],['sun / sunny','w_sun'],['wind / windy','w_wind'],['clouds / cloudy','w_clouds'],['fog / foggy','w_fog'],['storm / stormy','w_storm'],['ice / icy','w_ice'],['rainbow','w_rainbow'],['cold','w_cold']]]];
 var order=[],cur=-1,hist=[],opened=0;
 function nextCat(){if(!order.length){order=shuffle(idxs(CATS));if(order[0]===cur&&order.length>1)order.push(order.shift());}
  if(cur>=0)hist.push(cur);cur=order.shift();showCat();}
 function prevCat(){if(!hist.length)return;order.unshift(cur);cur=hist.pop();showCat();}
-function showCat(){sClick();var c=CATS[cur];$('t10Txt').innerHTML='Name 10 '+c[0];$('t10Num').innerHTML='Topic '+(hist.length%CATS.length+1)+' of '+CATS.length;
+var t10Start=-1;
+function showCat(){sClick();var c=CATS[cur];$('t10Txt').innerHTML='Name 10 '+c[0];var tf=42;$('t10Txt').style.fontSize=tf+'px';while($('t10Cat').scrollHeight>100&&tf>26){tf-=2;$('t10Txt').style.fontSize=tf+'px';}t10Start++;$('t10Num').innerHTML='Topic '+(hist.length%CATS.length+1)+' of '+CATS.length;
  var cols=['',''];for(var n=0;n<10;n++){cols[n<5?0:1]+='<div class="tile" id="tl'+n+'" onclick="flip('+n+')"><div class="in"><div class="f"><span>'+(n+1)+'</span></div><div class="b"><i>'+(n+1)+'</i>'+(A(c[1][n][1])?'<img src="'+A(c[1][n][1])+'" alt="">':'')+c[1][n][0]+'</div></div></div>';}
  $('board').innerHTML='<div class="col">'+cols[0]+'</div><div class="col">'+cols[1]+'</div>';opened=0;
- t10Rescue=false;fitTiles();resetTimer();host('point');$('t10Hint').innerHTML='Write the words on paper! You have '+fmt(DUR)+'.';retrig($('t10Cat'),'zoomin');}
+ fitTiles();resetTimer();host('point');$('t10Hint').innerHTML='Write the words on paper! You have '+fmt(DUR)+'.';retrig($('t10Cat'),'zoomin');}
 function fitTiles(){var b=document.querySelectorAll('.tile .b');for(var i=0;i<b.length;i++){var e=b[i],fs=32;e.style.fontSize=fs+'px';while(e.scrollWidth>e.clientWidth&&fs>18){fs-=2;e.style.fontSize=fs+'px';}}}
 var hostT=null;
 function host(p,ms){var h=$('t10Host');h.src=A('santa_'+p);h.className='spr flipx';void h.offsetWidth;h.className='spr flipx hop';clearTimeout(hostT);
  hostT=setTimeout(function(){h.className='spr flipx';if(ms)h.src=A('santa_point');},ms||700);}
 setInterval(function(){if(curScr!=='t10'||$('pop').className)return;var ps=['ok','clap','point','point'];host(ps[rnd(4)],1800);},5200);
 var t10Rescue=false;
-function flip(n,auto){var t=$('tl'+n);if(t.className.indexOf('open')>=0){if(!auto){t.className='tile';opened--;}return;}t.className='tile open';opened++;sBell();
- if(t10Rescue&&!auto&&nT)setTimeout(function(){pickTeam('Who said it?',function(i){if(i>=0)pts(i,1);});},700);
+function flip(n,auto){var t=$('tl'+n);if(t.className.indexOf('open')>=0)return;
+ if(!auto&&!t10Rescue){retrig($('t10Hint'),'shake');$('t10Hint').innerHTML=tmr?'Wait! Write first. Open the words at the end.':'Press ¡Empezar! first. Then write the words!';return;}
+ t.className='tile open';opened++;sBell();
+ if(t10Rescue&&!auto&&nT){var tm=turn;setTimeout(function(){pts(tm,1);},500);setTimeout(nextTurn,1300);}
  var p=stagePt(t,200,30);burst(p[0],p[1],14,true);
  if(opened===10){host('laugh',2500);rain();}else if(Math.random()<.35)host(Math.random()<.5?'ok':'clap',1600);}
 function revealAll(){var k=0;for(var n=0;n<10;n++){(function(n){if($('tl'+n).className.indexOf('open')<0){setTimeout(function(){flip(n,1);},k*260);k++;}})(n);}}
 var DUR=60,left=60,tmr=null,endAt=0;
 function fmt(s){s=Math.ceil(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
 function drawT(){$('t10T').innerHTML=fmt(left);$('arc').setAttribute('stroke-dashoffset',(735*(1-left/DUR)).toFixed(1));$('ring').className=(left<=10&&left>0&&tmr)?'alarm':'';}
-function toggleTimer(){ac();if(tmr){stopTimer();$('goBtn').innerHTML='Seguir';return;}
+function toggleTimer(){ac();if(t10Rescue&&!tmr){nextTurn();sClick();return;}if(tmr){stopTimer();$('goBtn').innerHTML='Seguir';return;}
  if(left<=0)left=DUR;endAt=Date.now()+left*1000;$('goBtn').innerHTML='Pausa';sClick();var last=Math.ceil(left);
  tmr=setInterval(function(){left=Math.max(0,(endAt-Date.now())/1000);var c=Math.ceil(left);if(c!==last){last=c;if(c<=5&&c>0)sTick();}
-  drawT();if(left<=0){stopTimer();$('goBtn').innerHTML='¡Empezar!';sEnd();santa('clock',"TIME'S UP!",'Pens down!',2400);t10Rescue=true;$('t10Hint').innerHTML='Teams, take turns: say ONE word from your list. Is it on the board?';}},100);drawT();}
+  drawT();if(left<=0){stopTimer();sEnd();santa('clock',"TIME'S UP!",'Pens down!',2400);t10Rescue=true;
+  if(nT){$('goBtn').innerHTML='<span style="font-size:26px">Siguiente equipo ▶</span>';showTurn=true;setTurn(t10Start);}else{$('goBtn').innerHTML='¡Empezar!';$('t10Hint').innerHTML='Say ONE word from your list. Is it on the board?';}}},100);drawT();}
 function stopTimer(){if(tmr){clearInterval(tmr);tmr=null;}drawT();}
-function resetTimer(){stopTimer();left=DUR;$('goBtn').innerHTML='¡Empezar!';drawT();}
+function resetTimer(){stopTimer();left=DUR;$('goBtn').innerHTML='¡Empezar!';drawT();if(t10Rescue){t10Rescue=false;showTurn=false;drawTeams();$('t10Hint').innerHTML='Write the words on paper! You have '+fmt(DUR)+'.';}}
 
 /* ======== 2. MYSTERY GIFTS ======== */
 var CH=[
  {q:'Say 5 Christmas words in 20 seconds!',t:20},
- {q:'Spell this word!',img:'v_candle',ans:'C - A - N - D - L - E'},
- {q:'Spell this word!',img:'v_bell',ans:'B - E - L - L'},
- {q:'Spell this word!',img:'v_star',ans:'S - T - A - R'},
- {q:'Spell this word!',img:'v_stocking',ans:'S - T - O - C - K - I - N - G'},
- {q:'Spell this word!',img:'snow_hi',ans:'S - N - O - W - M - A - N'},
- {q:'Spell this word!',img:'deer_hi',ans:'R - E - I - N - D - E - E - R'},
- {q:'Spell this word!',img:'v_mittens',ans:'M - I - T - T - E - N - S'},
+ {q:'Spell this word in English!',img:'v_candle',ans:'C - A - N - D - L - E'},
+ {q:'Count from 10 to 0 in English, fast!',t:10},
+ {q:'Name 3 things on a Christmas tree in 15 seconds!',t:15},
+ {q:'Spell this word in English!',img:'v_stocking',ans:'S - T - O - C - K - I - N - G'},
+ {q:'Spell this word in English!',img:'snow_hi',ans:'S - N - O - W - M - A - N'},
+ {q:'Spell this word in English!',img:'deer_hi',ans:'R - E - I - N - D - E - E - R'},
+ {q:'Spell this word in English!',img:'v_mittens',ans:'M - I - T - T - E - N - S'},
  {q:"What's this in English?",img:'v_gingerbread',ans:'a gingerbread man'},
  {q:"What's this in English?",img:'v_sleigh',ans:'a sleigh'},
  {q:"What's this in English?",img:'v_candycane',ans:'a candy cane'},
  {q:"What's this in English?",img:'v_snowglobe',ans:'a snow globe'},
  {q:"What's this in English?",img:'v_wreath',ans:'a wreath'},
  {q:"What's this in English?",img:'v_hotchoc',ans:'hot chocolate'},
- {q:"What's this in English?",img:'v_bauble',ans:'a bauble'},
- {q:"What's this in English?",img:'v_sledge',ans:'a sledge'},
+ {q:"What's this in English?",img:'v_bauble',ans:'a bauble / a Christmas ball'},
+ {q:"What's this in English?",img:'v_sledge',ans:'a sledge / a sled'},
  {q:'Sing a Christmas song for 10 seconds!',img:'a_sing',t:10},
  {q:'Name 3 things that are RED.'},{q:'Name 3 things that are WHITE.'},{q:'Name 3 things that are GREEN.'},
  {q:'Finish the sentence:',big:'For Christmas, I want...'},
  {q:'Finish the sentence:',big:'At Christmas, I usually...'},
  {q:'Finish the sentence:',big:'My favourite Christmas food is...'},
  {q:'Finish the sentence:',big:'In winter, I like to...'},
- {q:'Say "Merry Christmas" in 3 languages!'},
+ {q:'Say "Merry Christmas" and "Happy New Year" with a big smile!'},
  {q:'Say the months of the year from December to June!',t:20},
  {q:'Make a sentence with this word:',big:'SNOW'},{q:'Make a sentence with this word:',big:'PRESENTS'},{q:'Make a sentence with this word:',big:'COLD'},
- {q:'Do 5 jumping jacks and shout "Ho ho ho!"'},
+ {q:'Do 5 star jumps and shout "Ho ho ho!"'},
  {q:'Say a word that rhymes with...',big:'TREE',ans:'me, see, three, free, tea...'},
  {q:'Say a word that rhymes with...',big:'BELL',ans:'tell, well, sell, shell...'},
  {q:'Say a word that rhymes with...',big:'STAR',ans:'car, far, guitar, jar...'},
  {q:'Say a word that rhymes with...',big:'CAKE',ans:'make, lake, snake, bake...'},
  {q:'Say it 3 times, fast!',big:'Santa\'s sleigh slides on slippery snow.'},
  {q:'Say it 3 times, fast!',big:'Six snowmen sing silly songs.'},
- {q:'Say it 3 times, fast!',big:'Red ribbons, green ribbons.'},
+ {q:'Say it 3 times, fast!',big:'Fresh fried fish for Father Christmas.'},
  {q:'Name 4 winter clothes in 15 seconds!',t:15},
  {q:'Say the opposite!',big:'HOT · BIG · HAPPY',ans:'cold · small · sad'},
  {q:'Describe the picture in 2 sentences.',img:'a_skate'},
@@ -603,50 +635,62 @@ var CH=[
  {q:'What is the elf doing?',img:'a_snowball',ans:"He's throwing a snowball."},
  {q:'What is the elf doing?',img:'a_cookie',ans:"He's eating a cookie."}];
 var gDone=false,gBag=[],gItems=[],gLeft=0,gCur=-1;
-function newGifts(){gDone=true;gCur=-1;var k=[];for(var i=0;i<(nT>=2?6:8);i++)k.push('c');k.push('star','star','ticket','coal');if(nT>=2)k.push('steal','all');k=shuffle(k);
- if(gBag.length<8)gBag=shuffle(CH);gItems=k.map(function(x){return x==='c'?{k:'c',c:gBag.pop()}:{k:x};});gLeft=12;
- var h='';for(var r=0;r<2;r++)for(var c=0;c<6;c++){var i2=r*6+c;h+='<div class="gift" id="gf'+i2+'" style="left:'+(c*140)+'px;top:'+(r*200+(c%2)*30)+'px" onclick="openGift('+i2+')"><div class="n">'+(i2+1)+'</div><img src="'+A('gift'+((i2*3)%8+1))+'" alt=""></div>';}
+var gN=12;
+function askNewGifts(){if(gLeft===gN||gLeft<=0){newGifts();return;}card({kind:'Nueva ronda',kc:'#d9781a',q:'Start a new round?',big:'The presents that are still closed will be lost.',btns:'<span class="btn white" onclick="closeCard()">No</span><span class="btn gold" onclick="closeCard();newGifts()">Yes!</span>'});}
+function newGifts(){gDone=true;gCur=-1;var N=nT>=2?12-(12%nT):12,k=[],sp=!nT?[]:N>=12?['star','ticket','coal','steal','all']:['star','ticket','coal','all'];if(nT===1)sp=['star','ticket','coal'];
+ for(var i=0;i<N-sp.length;i++)k.push('c');k=shuffle(k.concat(sp));gN=N;
+ if(gBag.length<N)gBag=shuffle(CH);gItems=k.map(function(x){return x==='c'?{k:'c',c:gBag.pop()}:{k:x};});gLeft=N;
+ var cols=N/2,off=(6-cols)*70,h='';for(var r=0;r<2;r++)for(var c=0;c<cols;c++){var i2=r*cols+c;h+='<div class="gift" id="gf'+i2+'" style="left:'+(off+c*140)+'px;top:'+(r*200+(c%2)*30)+'px" onclick="openGift('+i2+')"><div class="n">'+(i2+1)+'</div><img src="'+A('gift'+((i2*3)%8+1))+'" alt=""></div>';}
  $('gGrid').innerHTML=h;setTurn(0);gTurnTxt();sClick();}
-function gTurnTxt(){$('gTurn').innerHTML=nT?('Turn: '+TEAMS[turn].n):'Pick a present!';}
+function gTurnTxt(){$('gTurn').innerHTML=nT?tTurn(turn):'Pick a present!';}
 function openGift(i){if(gCur>=0)return;gCur=i;var g=$('gf'+i);ac();retrig(g,'wobble');sDrum(6);
  setTimeout(function(){sPop();g.querySelector('img').src=A('gift_open');var p=stagePt(g,70,60);burst(p[0],p[1],50);
   setTimeout(function(){showGift(i);},550);},750);}
 function teamTxt(){return nT?'the '+TEAMS[turn].n:'you';}
 function showGift(i){var it=gItems[i];
- if(it.k==='star'){santa('ok','BONUS!','+2 points for '+teamTxt(),2400);if(nT){var t=turn;pts(t,1);setTimeout(function(){pts(t,1);},400);}rain();setTimeout(endGift,2500);return;}
- if(it.k==='ticket'){santa('clap','GOLDEN TICKET!','+3 points for '+teamTxt(),2600);if(nT){var t2=turn;pts(t2,1);setTimeout(function(){pts(t2,1);},350);setTimeout(function(){pts(t2,1);},700);}rain();setTimeout(endGift,2700);return;}
+ if(it.k==='star'){santa('ok','BONUS!','+1 point for '+teamTxt(),2400);if(nT)pts(turn,1);rain();setTimeout(endGift,2500);return;}
+ if(it.k==='ticket'){santa('clap','GOLDEN TICKET!','+2 points for '+teamTxt(),2600);if(nT){var t2=turn;pts(t2,1);setTimeout(function(){pts(t2,1);},400);}rain();setTimeout(endGift,2700);return;}
  if(it.k==='all'){santa('clap','PRESENTS FOR EVERYONE!','+1 point for every team',2600);rain();for(var q=0;q<nT;q++)(function(q){setTimeout(function(){pts(q,1);},q*300);})(q);setTimeout(endGift,2700);return;}
- if(it.k==='steal'){var me=turn;card({kind:'Surprise!',kc:'#d9781a',img:'ticket',q:'STEAL!',big:'Take 1 point from another team.',btns:'<span class="btn gold" onclick="stealGo('+me+')">¿A quién?</span>'});return;}
+ if(it.k==='steal'){var me=turn,any=false;for(var q2=0;q2<nT;q2++)if(q2!==me&&score[q2]>0)any=true;if(!any){santa('ok','STEAL!','Nobody has points yet... +1 for '+teamTxt(),2600);pts(me,1);setTimeout(endGift,2700);return;}card({kind:'Surprise!',kc:'#d9781a',img:'ticket',q:'STEAL!',big:'Take 1 point from another team.',btns:'<span class="btn gold" onclick="stealGo('+me+')">¿A quién?</span>'});return;}
  if(it.k==='coal'){sCoal();card({kind:'Oh no!',kc:'#333',img:'coal',q:'COAL!',big:'You lose 1 point.',btns:'<span class="btn white" onclick="coalOk()">OK...</span>'});return;}
- var c=it.c;card({kind:'Challenge',img:c.img,q:c.q,big:c.big,ans:c.ans,
+ var c=it.c;gChal=c;card({kind:'Challenge',img:c.img,q:c.q,big:c.big,ans:c.ans,
   btns:(c.t?'<span class="btn white" onclick="ovTime('+c.t+')">Tiempo: '+c.t+' s</span>':'')+(c.ans?'<span class="btn gold" onclick="ovShowAns()">Respuesta</span>':'')+'<span class="btn" onclick="gOk(1)">¡Bien! +1</span><span class="btn red" onclick="gOk(0)">Fallo</span>'});}
-function stealGo(me){closeCard();pickTeam('Steal from...',function(i){if(i>=0){pts(i,-1);setTimeout(function(){pts(me,1);},500);}setTimeout(endGift,900);},me);}
+var gChal=null;
+function stealGo(me){closeCard();pickTeam('Steal from...',function(i){if(i>=0&&score[i]>0){pts(i,-1);setTimeout(function(){pts(me,1);},500);}setTimeout(endGift,900);},me,false,function(i){return score[i]<=0;});}
 function coalOk(){if(nT)pts(turn,-1);closeCard();endGift();}
-function gOk(ok){closeCard();if(ok){if(nT)pts(turn,1);burst(800,400,60);}else if(nT)mood(turn,'sad',1500);endGift();}
+function gOk(ok){closeCard();if(ok){if(nT)pts(turn,1);burst(800,400,60);endGift();return;}
+ if(nT)mood(turn,'sad',1500);if(nT<2){endGift();return;}var nx=(turn+1)%nT,c=gChal||{};
+ card({kind:'Rebound!',kc:'#d9781a',img:c.img,q:c.q,big:(c.big?c.big+'<br>':'')+'<span style="color:#a3151d">The '+TEAMS[nx].n+' can answer for +1!</span>',ans:c.ans,
+  btns:(c.ans?'<span class="btn gold" onclick="ovShowAns()">Respuesta</span>':'')+'<span class="btn" onclick="gReb(1)">¡Bien! +1</span><span class="btn white" onclick="gReb(0)">No</span>'});}
+function gReb(ok){closeCard();if(ok){pts((turn+1)%nT,1);burst(800,400,60);}endGift();}
 function endGift(){var g=$('gf'+gCur);if(g)g.className='gift done';gCur=-1;gLeft--;nextTurn();gTurnTxt();
  if(gLeft<=0)setTimeout(function(){santa('laugh','HO HO HO!','All the presents are open!',2600);setTimeout(newGifts,2700);},600);}
 
 /* ======== 3. WHAT'S BEHIND THE SNOW ======== */
 var SN=[['v_tree','a Christmas tree'],['v_sleigh','a sleigh'],['v_gingerbread','a gingerbread man'],['v_candycane','a candy cane'],['v_stocking','a stocking'],['v_bell','a bell'],['v_candle','a candle'],['v_wreath','a wreath'],['v_mittens','mittens'],['v_hotchoc','hot chocolate'],['v_sledge','a sledge'],['v_cookies','cookies'],['v_snowglobe','a snow globe'],['v_star','a star'],['v_bauble','a bauble'],['v_card','a Christmas card'],
- ['elf_hi','an elf'],['deer_hi','a reindeer'],['snow_hi','a snowman'],['peng_hi','a penguin'],['santa_hi','Santa Claus'],['gift1','a present'],['coal','coal'],
- ['t_lights','Christmas lights'],['t_angel','an angel'],['t_ribbon','a bow'],['t_snowflake','a snowflake'],['t_tinsel','tinsel'],['c_scarf','a scarf'],['c_hat','a woolly hat'],['c_jumper','a Christmas jumper'],['c_earmuffs','earmuffs'],['f_turkey','a turkey'],['f_pudding','a Christmas pudding'],['f_nougat','nougat'],['r_fireplace','a fireplace'],['an_polarbear','a polar bear'],['p_teddy','a teddy bear']];
+ ['elf_hi','an elf'],['deer_hi','a reindeer'],['snow_hi','a snowman'],['peng_hi','a penguin'],['santa_hi','Santa Claus'],['gift1','a present'],['coal','coal'],['c_boots','boots'],['c_gloves','gloves'],
+ ['t_lights','Christmas lights'],['t_angel','an angel'],['t_ribbon','a ribbon'],['t_snowflake','a snowflake'],['c_scarf','a scarf'],['c_hat','a hat'],['c_jumper','a Christmas jumper'],['c_earmuffs','earmuffs'],['f_turkey','a turkey'],['r_fireplace','a fireplace'],['an_polarbear','a polar bear'],['p_teddy','a teddy bear']];
 var sIdx=-1,sBag=[],sCtx=$('sCanvas').getContext('2d'),sRevealed=false;
-function paintSnow(){var x=sCtx;x.globalCompositeOperation='source-over';var g=x.createLinearGradient(0,0,0,520);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#dce9f7');x.fillStyle=g;x.fillRect(0,0,560,520);
- for(var i=0;i<260;i++){x.fillStyle='rgba('+(200+rnd(55))+','+(220+rnd(35))+',255,'+(.3+Math.random()*.5)+')';x.beginPath();x.arc(rnd(560),rnd(520),6+rnd(30),0,6.283);x.fill();}
- for(var j=0;j<120;j++){x.fillStyle='rgba(255,255,255,.95)';x.beginPath();x.arc(rnd(560),rnd(520),1+Math.random()*2.5,0,6.283);x.fill();}
+function paintSnow(){var x=sCtx;x.globalCompositeOperation='source-over';var g=x.createLinearGradient(0,0,0,520);g.addColorStop(0,'#fbfdff');g.addColorStop(1,'#e6eef8');x.fillStyle=g;x.fillRect(0,0,560,520);
+ for(var i=0;i<70;i++){var cx=rnd(560),cy=rnd(520),r=30+rnd(70),rg=x.createRadialGradient(cx,cy-r*.3,r*.1,cx,cy,r);rg.addColorStop(0,'rgba(255,255,255,.9)');rg.addColorStop(.7,'rgba(240,246,253,.5)');rg.addColorStop(1,'rgba(205,220,238,0)');x.fillStyle=rg;x.beginPath();x.arc(cx,cy,r,0,6.283);x.fill();}
+ for(var k=0;k<40;k++){x.strokeStyle='rgba(170,195,225,'+(.12+Math.random()*.15)+')';x.lineWidth=2+rnd(4);x.beginPath();var sx=rnd(560),sy=rnd(520);x.arc(sx,sy,25+rnd(50),3.4+Math.random(),5.4+Math.random());x.stroke();}
+ for(var j=0;j<220;j++){x.fillStyle='rgba(255,255,255,'+(.7+Math.random()*.3)+')';x.beginPath();x.arc(rnd(560),rnd(520),.6+Math.random()*1.8,0,6.283);x.fill();}
+ for(var m=0;m<26;m++){x.fillStyle='rgba(190,225,255,.9)';var px=rnd(560),py=rnd(520);x.fillRect(px-.5,py-3,1,6);x.fillRect(px-3,py-.5,6,1);}
  x.fillStyle='rgba(150,180,220,.55)';x.font='150px Lilita, sans-serif';x.textAlign='center';x.fillText('?',280,320);}
 function nextSnow(){if(!sBag.length)sBag=shuffle(idxs(SN));sIdx=sBag.pop();$('sPic').src=A(SN[sIdx][0]);paintSnow();sRevealed=false;
  $('sAns').className='banner abs';var c=$('sCanvas');c.style.transition='';c.style.opacity=1;sClick();stopMelt();sP=3;$('sPts').innerHTML='3 points';}
 var sDown=false,sLast=null;
 function sPos(e){var r=$('sCanvas').getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)*560/r.width,(t.clientY-r.top)*520/r.height];}
-function scr(p){var x=sCtx;x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineWidth=70;
- if(sLast){x.beginPath();x.moveTo(sLast[0],sLast[1]);x.lineTo(p[0],p[1]);x.stroke();}x.beginPath();x.arc(p[0],p[1],35,0,6.283);x.fill();sLast=p;}
+function blob(x,cx,cy,r){x.beginPath();for(var a=0;a<=12;a++){var an=a/12*6.283,rr=r*(.75+Math.random()*.4);x.lineTo(cx+Math.cos(an)*rr,cy+Math.sin(an)*rr);}x.closePath();x.fill();}
+function scr(p){var x=sCtx;x.globalCompositeOperation='destination-out';
+ var pts2=[p];if(sLast){var dx=p[0]-sLast[0],dy=p[1]-sLast[1],d=Math.sqrt(dx*dx+dy*dy),n=Math.ceil(d/12);for(var k=1;k<n;k++)pts2.push([sLast[0]+dx*k/n,sLast[1]+dy*k/n]);}
+ for(var q=0;q<pts2.length;q++){blob(x,pts2[q][0]+rnd(9)-4,pts2[q][1]+rnd(9)-4,26+rnd(8));}sLast=p;}
 function sStart(e){if(e.cancelable)e.preventDefault();ac();sDown=true;sLast=null;scr(sPos(e));sWhoosh();}
 function sMove(e){if(!sDown)return;if(e.cancelable)e.preventDefault();scr(sPos(e));if(Math.random()<.12)sWhoosh();}
 function sEndS(){if(sDown)sPoints();sDown=false;sLast=null;}
 (function(){var c=$('sCanvas');c.addEventListener('mousedown',sStart);c.addEventListener('mousemove',sMove);window.addEventListener('mouseup',sEndS);
  c.addEventListener('touchstart',sStart,{passive:false});c.addEventListener('touchmove',sMove,{passive:false});window.addEventListener('touchend',sEndS);})();
-function melt(n){ac();sWhoosh();var x=sCtx;x.globalCompositeOperation='destination-out';for(var i=0;i<(n||3);i++){x.beginPath();x.arc(40+rnd(480),40+rnd(440),40+rnd(30),0,6.283);x.fill();}sPoints();}
+function melt(n){ac();sWhoosh();var x=sCtx;x.globalCompositeOperation='destination-out';for(var i=0;i<(n||3);i++){blob(x,40+rnd(480),40+rnd(440),40+rnd(30));}sPoints();}
 var sAutoT=null,sP=3;
 function sCleared(){try{var d=sCtx.getImageData(0,0,560,520).data,c=0,t=0;for(var i=3;i<d.length;i+=64){t++;if(d[i]<40)c++;}return c/t;}catch(e){return 0;}}
 function sPoints(){var f=sCleared();sP=f<.25?3:f<.5?2:1;$('sPts').innerHTML=sP+(sP===1?' point':' points');}
@@ -654,17 +698,18 @@ function autoMelt(){ac();if(sAutoT){stopMelt();return;}$('sAuto').innerHTML='Pau
 function stopMelt(){clearInterval(sAutoT);sAutoT=null;var b=$('sAuto');if(b)b.innerHTML='Derretir sola ▶';}
 function showSnowAns(){if(sRevealed)return;sRevealed=true;var c=$('sCanvas');c.style.transition='opacity .8s';c.style.opacity=0;
  stopMelt();var won=sP;$('sAns').innerHTML=SN[sIdx][1];$('sAns').className='banner abs on zoomin';sBell();burst(800,350,60);
- if(nT)setTimeout(function(){pickTeam('Who guessed it? +'+won,function(i){if(i>=0)for(var k=0;k<won;k++)(function(k){setTimeout(function(){pts(i,1);},k*350);})(k);});},1300);}
+ if(nT)setTimeout(function(){pickTeam('Who guessed it? +'+won,function(l){for(var j=0;j<l.length;j++)pts(l[j],won);},-1,true);},1300);}
+function boardsUp(){ac();stopMelt();var n=3;var iv=setInterval(function(){if(n>0){santa('ok',String(n),'',800);sTick();n--;}else{clearInterval(iv);santa('point','BOARDS UP!','Show your answers!',1800);sBell();}},850);}
 
 /* ======== 4. BACK TO THE BOARD! ======== */
-var CW=[['a_decorate','decorate the tree'],['a_wrap','wrap a present'],['a_snowball','throw a snowball'],['a_skate','ice skate'],['a_sledge','ride a sledge'],['a_sing','sing a song'],['a_cookie','eat a cookie'],['a_open','open a present'],['a_ski','ski'],['a_sleep','sleep'],['a_snowman','build a snowman'],['a_letter','write a letter'],['a_snowangel','make a snow angel'],['a_snowboard','snowboard'],['a_igloo','build an igloo'],['a_photo','take a photo'],
- ['elf_hi','an elf'],['deer_hi','a reindeer'],['snow_hi','a snowman'],['peng_hi','a penguin'],['santa_laugh','Santa Claus'],['an_polarbear','a polar bear'],['an_owl','an owl'],['v_tree','a Christmas tree'],['v_bell','a bell'],['v_candle','a candle'],['v_gingerbread','a gingerbread man'],['v_hotchoc','hot chocolate'],['v_mittens','mittens'],['v_star','a star'],['v_stocking','a stocking'],['v_snowglobe','a snow globe'],['v_sleigh','a sleigh'],['gift7','a present'],['c_scarf','a scarf'],['c_boots','boots'],['p_bike','a bike'],['p_teddy','a teddy bear'],['r_fireplace','a fireplace'],['ic_clock','an alarm clock']];
-var CMODES=[['Act it!','The class acts it out. No talking!'],['Draw it!','The class draws it on the board. No letters!'],['Describe it!','The class describes it in English. Don\'t say the word!']];
+var CW=[['a_decorate','decorate the tree'],['a_wrap','wrap a present'],['a_snowball','throw a snowball'],['a_skate','ice skate'],['a_sledge','go sledging'],['a_sing','sing a song'],['a_cookie','eat a cookie'],['a_open','open a present'],['a_ski','ski'],['v_card','write a Christmas card'],['a_snowman','build a snowman'],['a_letter','write a letter'],['a_snowangel','make a snow angel'],['a_snowboard','snowboard'],['a_igloo','build an igloo'],['a_photo','take a photo'],
+ ['elf_hi','an elf'],['deer_hi','a reindeer'],['snow_hi','a snowman'],['peng_hi','a penguin'],['santa_laugh','Santa Claus'],['an_polarbear','a polar bear'],['an_owl','an owl'],['v_tree','a Christmas tree'],['v_bell','a bell'],['v_candle','a candle'],['v_gingerbread','a gingerbread man'],['v_hotchoc','hot chocolate'],['v_mittens','mittens'],['v_star','a star'],['v_stocking','a stocking'],['v_snowglobe','a snow globe'],['v_sleigh','a sleigh'],['gift7','a present'],['c_scarf','a scarf'],['c_boots','boots'],['p_bike','a bike'],['p_teddy','a teddy bear'],['r_fireplace','a fireplace']];
+var CMODES=[['Act it!','The team acts it out. No talking!'],['Draw it!','The team draws it on paper and shows it. No letters!'],['Describe it!','The team describes it in English. Don\'t say the word!']];
 var cMode=0,cDur=60,cLeft=60,cTmr=null,cBag=[],cGot=0,cOn=false;
 function cChips(){var h='';for(var i=0;i<CMODES.length;i++)h+='<span class="chip'+(i===cMode?' sel':'')+'" onclick="cSetMode('+i+')">'+CMODES[i][0]+'</span>';$('cModes').innerHTML=h;}
 function cInit(){cChips();if(!cOn)cIdle();}
 function cSetMode(i){cMode=i;sClick();cChips();if(cOn)$('cHint').innerHTML=CMODES[cMode][1];else cIdle();}
-function cIdle(){cOn=false;$('cCard').className='';$('cSteps').style.display='block';$('cCardWrap').style.display='none';cLeft=cDur;cDraw();$('cCount').innerHTML=nT?('Team: '+TEAMS[turn].n):'';
+function cIdle(){cOn=false;$('cCard').className='';$('cSteps').style.display='block';$('cCardWrap').style.display='none';cLeft=cDur;cDraw();$('cCount').innerHTML=nT?tTurn(turn):'';
  $('cStep2').innerHTML=CMODES[cMode][1];
  $('cRight').innerHTML='<span class="btn gold" onclick="cReady()">¡Empezar!</span>';
  $('cHint').innerHTML='Ready? The guesser sits with their back to the board.';}
@@ -672,61 +717,67 @@ function cDraw(){$('cT').innerHTML=fmt(cLeft);$('cArc').setAttribute('stroke-das
 function cReady(){ac();$('cRight').innerHTML='';var n=3;$('cSteps').style.display='none';$('cCardWrap').style.display='block';
  $('cHint').innerHTML='Guesser: back to the board! Don\'t look!';santa('point','TURN AROUND!','Don\'t look at the board!',1800);
  setTimeout(function(){var iv=setInterval(function(){if(n>0){santa('ok',String(n),'',800);sTick();n--;}else{clearInterval(iv);hideSanta();cStart();}},850);},1900);}
-function cStart(){cOn=true;cGot=0;cDeal();var end=Date.now()+cDur*1000,last=cDur;sBell();
- $('cRight').innerHTML='<span class="btn" onclick="cHit()">¡Acertado! ✔</span><span class="btn white" onclick="cDeal(1)">Pasar ▶</span>';
- $('cHint').innerHTML=CMODES[cMode][1];
- cTmr=setInterval(function(){cLeft=Math.max(0,(end-Date.now())/1000);var c=Math.ceil(cLeft);if(c!==last){last=c;if(c<=5&&c>0)sTick();}cDraw();if(cLeft<=0)cFinish();},100);cCnt();}
+var cPaused=false;
+function cStart(){cOn=true;cGot=0;cPaused=false;cLeft=cDur;cDeal();sBell();
+ $('cRight').innerHTML='<span class="btn" onclick="cHit()">¡Acertado! ✔</span><span class="btn white" onclick="cDeal(1)">Pasar ▶</span><span class="btn white small" id="cPz" onclick="cPause()">❚❚ Pausa</span><span class="btn white small" onclick="cUndo()">↶ Quitar</span>';
+ $('cHint').innerHTML=CMODES[cMode][1];cRun();cCnt();}
+function cRun(){var end=Date.now()+cLeft*1000,last=Math.ceil(cLeft);clearInterval(cTmr);
+ cTmr=setInterval(function(){cLeft=Math.max(0,(end-Date.now())/1000);var c=Math.ceil(cLeft);if(c!==last){last=c;if(c<=5&&c>0)sTick();}cDraw();if(cLeft<=0)cFinish();},100);}
+function cPause(){if(!cOn)return;sClick();if(cPaused){cPaused=false;$('cPz').innerHTML='❚❚ Pausa';cRun();}else{cPaused=true;clearInterval(cTmr);cTmr=null;$('cPz').innerHTML='▶ Seguir';}}
+function cUndo(){if(!cOn||cGot<=0)return;cGot--;cCnt();sMinus();}
 function cCnt(){$('cCount').innerHTML=(nT?TEAMS[turn].n+': ':'')+cGot+(cGot===1?' card':' cards');}
 function cDeal(skip){if(skip)sWhoosh();if(!cBag.length)cBag=shuffle(idxs(CW));var w=CW[cBag.pop()];while(!A(w[0])&&cBag.length)w=CW[cBag.pop()];var cd=$('cCard');
  cd.className='';setTimeout(function(){$('cImg').src=A(w[0]);$('cWord').innerHTML=w[1];cd.className='open';sClick();},380);}
-function cHit(){if(!cOn)return;cGot++;cCnt();sPlus();burst(800,380,40,true);if(nT)mood(turn,'yay',1200);cDeal();}
-function cStop(){if(cTmr){clearInterval(cTmr);cTmr=null;}cOn=false;}
+function cHit(){if(!cOn||cPaused)return;cGot++;cCnt();sPlus();burst(800,380,40,true);if(nT)mood(turn,'yay',1200);cDeal();}
+function cStop(){if(cTmr){clearInterval(cTmr);cTmr=null;}cOn=false;cPaused=false;}
 function cFinish(){cStop();sEnd();var n=cGot,tm=turn;santa('clock',"TIME'S UP!",n+(n===1?' card':' cards')+(nT?' for the '+TEAMS[tm].n:'')+'!',2600);
  if(nT)for(var i=0;i<n;i++)(function(i){setTimeout(function(){pts(tm,1);},2700+i*300);})(i);
  setTimeout(function(){nextTurn();cIdle();},2800+n*300);}
 
 /* ======== 5. WOULD YOU RATHER ======== */
 var WY=[
- [['v_hotchoc','drink hot chocolate'],['v_cookies','eat Christmas cookies']],
- [['a_ski','go skiing'],['a_skate','go ice skating']],
- [['a_snowman','build a snowman'],['a_snowball','have a snowball fight']],
- [['v_sleigh','ride in Santa\'s sleigh'],['v_sledge','ride a sledge']],
- [['elf_hi','be an elf'],['deer_hi','be a reindeer']],
- [['snow_hi','be a snowman'],['peng_hi','be a penguin']],
- [['gift7','get one BIG present'],['gift1','get five small presents']],
- [['a_sing','sing Christmas songs'],['a_letter','write a letter to Santa']],
- [['a_decorate','decorate the tree'],['a_wrap','wrap the presents']],
- [['a_sleep','sleep all day'],['a_open','open presents all day']],
- [['v_gingerbread','eat a gingerbread man'],['v_candycane','eat a candy cane']],
- [['santa_hi','be Santa for a day'],['elf_hi','be an elf for a day']],
- [['r_fireplace','stay at home by the fire'],['a_snowangel','play outside in the snow']],
- [['an_polarbear','live with polar bears'],['an_husky','live with huskies']],
- [['f_nougat','eat nougat'],['f_chocolate','eat chocolate']],
- [['w_cold','never feel cold again'],['w_sun','never feel hot again']],
- [['p_videogame','get a video game'],['p_bike','get a new bike']],
- [['v_candle','open your presents on Christmas Eve'],['ic_clock','open your presents on Christmas morning']],
- [['v_snowglobe','live in a snow globe'],['v_stocking','sleep in a giant stocking']],
- [['v_mittens','wear mittens all year'],['v_card','write 50 Christmas cards']]];
+ [['v_hotchoc','drink hot chocolate'],['v_cookies','eat Christmas cookies'],'food'],
+ [['a_ski','go skiing'],['a_skate','go ice skating'],'snow'],
+ [['a_snowman','build a snowman'],['a_snowball','have a snowball fight'],'snow'],
+ [['v_sleigh','ride in Santa\'s sleigh'],['deer_hi','fly with the reindeer'],'adv'],
+ [['elf_hi','be an elf'],['deer_hi','be a reindeer'],'be'],
+ [['snow_hi','be a snowman'],['peng_hi','be a penguin'],'be'],
+ [['gift7','get one BIG present'],['gift1','get five small presents'],'gift'],
+ [['a_sing','sing Christmas songs'],['a_letter','write a letter to Santa'],'gen'],
+ [['a_decorate','decorate the tree'],['a_wrap','wrap the presents'],'gen'],
+ [['a_skate','go ice skating all day'],['a_open','open presents all day'],'gen'],
+ [['v_gingerbread','eat a gingerbread man'],['v_candycane','eat a candy cane'],'food'],
+ [['santa_hi','be Santa for a day'],['elf_hi','be an elf for a day'],'be'],
+ [['r_fireplace','stay at home by the fire'],['a_snowangel','play outside in the snow'],'cosy'],
+ [['an_polarbear','live with polar bears'],['an_husky','live with huskies'],'animal'],
+ [['f_cake','eat Christmas cake'],['f_chocolate','eat chocolate'],'food'],
+ [['w_cold','never feel cold again'],['w_sun','never feel hot again'],'cosy'],
+ [['p_videogame','get a video game'],['p_bike','get a new bike'],'gift'],
+ [['santa_hi','open your presents on Christmas Day'],['v_star','open your presents on Three Kings\' Day'],'gift'],
+ [['v_snowglobe','live in a snow globe'],['v_stocking','sleep in a giant stocking'],'adv'],
+ [['v_mittens','wear mittens all year'],['c_jumper','wear a Christmas jumper all year'],'gen']];
 var wIdx=-1,wBag=[],wVoted=false;
-var WIDEAS=["it's fun","it's yummy","it's exciting","it's cosy","I love it","I don't like the cold","it's easy","it's cool"];
+var WIDEAS={food:["it's yummy","it's sweet","I love it","it's my favourite"],snow:["it's fun","it's exciting","I love snow","it's easy"],adv:["it's exciting","it's an adventure","it's magic","it's cool"],be:["it's funny","it's magic","they're cute","I can fly"],gift:["it's more fun","I can share","I love surprises","I can wait"],gen:["it's fun","it's relaxing","I love it","it's cool"],cosy:["it's warm","it's relaxing","I don't like the cold","it's cosy"],animal:["I love animals","they're cute","they're strong","it's an adventure"]};
 function wNext(){if(!wBag.length)wBag=shuffle(idxs(WY));wIdx=wBag.pop();var w=WY[wIdx];wVoted=false;
- setOpt('A',w[0]);setOpt('B',w[1]);$('wWhy').className='banner abs';$('wQ').style.display='block';$('wQ').innerHTML='Would you rather...';
+ setOpt('A',w[0]);setOpt('B',w[1]);$('wWhy').className='banner abs';$('wBest').style.display='none';$('wQ').style.display='block';$('wQ').innerHTML='Would you rather...';
  $('wA').className='wopt'+(w[0][0]?'':' noimg');$('wB').className='wopt'+(w[1][0]?'':' noimg');
- retrig($('wA'),'zoomin');retrig($('wB'),'zoomin');$('wHint').innerHTML='Read both options. Then press ¡A votar!';sClick();}
+ retrig($('wA'),'zoomin');retrig($('wB'),'zoomin');$('wHint').innerHTML='Read both options aloud. Then vote!';sClick();}
+function wBestGo(){pickTeam('Best sentence? +1',function(l){for(var j=0;j<l.length;j++)pts(l[j],1);},-1,true);}
 function setOpt(k,o){$('w'+k+'i').src=o[0]?A(o[0]):'';$('w'+k+'t').innerHTML=o[1];}
 function wVote(){ac();var n=3;$('wHint').innerHTML='Get ready to vote...';
- var iv=setInterval(function(){if(n>0){santa('ok',String(n),'',800);sTick();n--;}else{clearInterval(iv);santa('point','VOTE!','Hands up: A or B?',2200);sBell();wVoted=true;$('wHint').innerHTML='Count the hands and tap the winning option.';}},850);}
+ var iv=setInterval(function(){if(n>0){santa('ok',String(n),'',800);sTick();n--;}else{clearInterval(iv);santa('point','VOTE!','Eyes closed! 1 finger = A · 2 fingers = B',2400);sBell();wVoted=true;$('wHint').innerHTML='Count the hands and tap the winning option.';}},850);}
 function wPick(s){sClick();var a=$('wA'),b=$('wB');a.className=a.className.replace(' win','');b.className=b.className.replace(' win','');(s?b:a).className+=' win';burst(s?1190:410,300,40,true);
  var t=WY[wIdx][s][1];$('wQ').style.display='none';
- $('wWhy').innerHTML="I'd rather <b>"+t+"</b> because...<small>"+shuffle(WIDEAS).slice(0,4).join(' · ')+"...</small>";$('wWhy').className='banner abs on zoomin';
- $('wHint').innerHTML='Some students say the whole sentence with their reason.';}
+ $('wWhy').innerHTML="I'd rather <b>"+t+"</b> because...<small>"+shuffle(WIDEAS[WY[wIdx][2]]||WIDEAS.gen).slice(0,4).join(' · ')+"...</small>";$('wWhy').className='banner abs on zoomin';
+ $('wHint').innerHTML='Some students say the whole sentence with their reason.';$('wBest').style.display=nT?'inline-block':'none';}
 
 /* ======== GANADORES ======== */
 var winInt=null;
 function showWinners(){if(!nT){openSettings();return;}go('winScr');var idx=idxs(score.slice(0,nT));idx.sort(function(a,b){return score[b]-score[a];});
  var top=score[idx[0]],ord=idx.length>=3?[idx[1],idx[0],idx[2]].concat(idx.slice(3)):idx,h='';
  for(var j=0;j<ord.length;j++){var t=ord[j],win=score[t]===top,hgt=win?250:(t===idx[1]?180:130);
-  h+='<div class="podc"><img class="'+(win?'jump':'')+'" id="wp'+t+'" src="'+A(TEAMS[t].k+(win?'_yay':'_hi'))+'" alt="" style="height:'+(nT>4?(win?200:140):(win?250:180))+'px"><div class="blk" style="height:'+hgt+'px">'+TEAMS[t].n+'<span>'+score[t]+'</span></div></div>';}
+  var place=1;for(var z=0;z<nT;z++)if(score[z]>score[t])place++;
+  h+='<div class="podc g'+place+'"><img class="'+(win?'jump':'')+'" id="wp'+t+'" src="'+A(TEAMS[t].k+(win?'_yay':'_hi'))+'" alt="" style="height:'+(nT>4?(win?200:140):(win?250:180))+'px"><div class="blk" style="height:'+(hgt+40)+'px"><b class="medal">'+['1st','2nd','3rd','4th','5th','6th'][place-1]+'</b>'+TEAMS[t].n+'<span>'+score[t]+'</span></div></div>';}
  $('winPod').innerHTML=h;$('winPod').className=nT>4?'many':'';var wn=[];for(var q=0;q<nT;q++)if(score[q]===top)wn.push(TEAMS[q].n);$('winTitle').innerHTML='And the winner is...';setTimeout(function(){$('winTitle').innerHTML=(wn.length>1?'It\'s a tie!':'The '+wn[0]+' win!');retrig($('winTitle'),'zoomin');sFanfare();burst(800,150,80,true);},1300);$('winSanta').innerHTML=animHTML('santa',340,'santa_clap');$('teams').style.display='none';sFanfare();rain();setTimeout(rain,1500);
  clearInterval(winInt);winInt=setInterval(function(){if(curScr!=='winScr'){clearInterval(winInt);return;}for(var k=0;k<nT;k++)if(score[k]===top){var e=$('wp'+k);if(e)retrig(e,'jump');}burst(300+rnd(1000),200,20,true);},1800);}
 
@@ -737,8 +788,11 @@ function opts(){var h='',tn=[0,2,3,4,5,6],i;for(i=0;i<tn.length;i++)h+='<span cl
  $('optSnd').innerHTML='<span class="opt'+(SND?' sel':'')+'" onclick="SND=true;opts()">On</span><span class="opt'+(SND?'':' sel')+'" onclick="SND=false;opts()">Off</span>';}
 function openSettings(){sClick();opts();$('settings').className='on';}
 function closeSettings(){$('settings').className='';}
-function setTeams(n){nT=n;if(turn>=n)turn=0;drawTeams();if(curScr==='winScr')$('teams').style.display='none';opts();}
-function resetScores(){score=[0,0,0,0,0,0];turn=0;drawTeams();sClick();}
+function setTeams(n){nT=n;if(turn>=n)turn=0;save();gDone=false;drawTeams();if(curScr==='winScr')$('teams').style.display='none';opts();}
+var rsT=null;
+function resetScores(){var b=$('rsBtn');sClick();if(b.innerHTML!=='Sure? Yes, reset'){b.innerHTML='Sure? Yes, reset';clearTimeout(rsT);rsT=setTimeout(function(){b.innerHTML='Reset scores';},3500);return;}
+ clearTimeout(rsT);b.innerHTML='Reset scores';score=[0,0,0,0,0,0];turn=0;undoL=[];$('undo').className='';save();drawTeams();}
+function newGame(){score=[0,0,0,0,0,0];turn=0;undoL=[];save();gDone=false;go('menu');}
 drawTeams();
 
 document.addEventListener('keydown',function(e){if(curScr!=='t10')return;
