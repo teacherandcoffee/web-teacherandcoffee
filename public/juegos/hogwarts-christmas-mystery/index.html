@@ -217,6 +217,7 @@ html.lite .opt.good:after{display:none}
   </div>
   <div class="btn press cz" id="bPlay" style="left:calc(var(--u)*58);top:calc(var(--u)*56);width:calc(var(--u)*44);height:calc(var(--u)*24);font-size:calc(var(--u)*4.2)"><span>PLAY!</span></div>
   <div class="btn press cz" id="bCont" style="left:calc(var(--u)*110);top:calc(var(--u)*62);width:calc(var(--u)*30);height:calc(var(--u)*16);font-size:calc(var(--u)*2.4);display:none"><span>CONTINUE</span></div>
+  <div class="tool" id="cFull" style="position:absolute;right:calc(var(--u)*1.6);top:calc(var(--u)*1.6);width:calc(var(--u)*8);height:calc(var(--u)*8);font-size:calc(var(--u)*3.8);line-height:calc(var(--u)*7.2);z-index:5">⛶</div>
   <div id="credit" class="abs sh">Creación @teacherandcoffee_</div>
  </div>
  <!-- PREPARACIÓN -->
@@ -683,8 +684,8 @@ btnBg('bPlay','ui_gold');btnBg('bCont','ui_green');btnBg('bGo','ui_green');btnBg
 $('rname').style.backgroundImage='url('+IMG.ui_ribbon+')';
 $('read').style.backgroundImage='url('+IMG.ui_scroll+')';$('recipe').style.backgroundImage='url('+IMG.ui_scroll+')';$('clueCard').style.backgroundImage='url('+IMG.ui_scroll+')';
 var sv=loadSave();if(sv&&sv.r>0)$('bCont').style.display='block';
-var INTRO_BUSY=0;tap($('bPlay'),async function(){if(INTRO_BUSY)return;INTRO_BUSY=1;sTap();unlock();musicStart();show('game');['tools','hud','rname'].forEach(function(k){$(k).style.visibility='hidden'});$('hero').style.visibility='hidden';await wizardsIntro('bg_castle');['tools','hud','rname'].forEach(function(k){$(k).style.visibility=''});$('hero').style.visibility='';INTRO_BUSY=0;show('setup')});
-tap($('bCont'),function(){unlock();musicStart();var v=loadSave();if(!v)return;GRADE=v.G||({1:1,2:4,3:6})[v.L]||4;LEVEL=TIER[GRADE];MODE=v.M;PICKH=v.H;startGame(v)});
+var INTRO_BUSY=0;tap($('bPlay'),async function(){if(INTRO_BUSY)return;INTRO_BUSY=1;goFull();sTap();unlock();musicStart();show('game');['tools','hud','rname'].forEach(function(k){$(k).style.visibility='hidden'});$('hero').style.visibility='hidden';await wizardsIntro('bg_castle');['tools','hud','rname'].forEach(function(k){$(k).style.visibility=''});$('hero').style.visibility='';INTRO_BUSY=0;show('setup')});
+tap($('bCont'),function(){goFull();unlock();musicStart();var v=loadSave();if(!v)return;GRADE=v.G||({1:1,2:4,3:6})[v.L]||4;LEVEL=TIER[GRADE];MODE=v.M;PICKH=v.H;startGame(v)});
 tap($('bBack'),function(){show('cover')});
 // ---------- preparación
 (function(){var box=$('lvls');var pos={1:[6,14.5],2:[44,14.5],3:[82,14.5],4:[120,14.5],5:[25,38],6:[63,38],7:[101,38]};
@@ -702,6 +703,9 @@ tap($('bGo'),function(){sTap();clearSave();startGame(null)});
 function paintSnd(){$('tSnd').classList.toggle('off',MUTE)}paintSnd();
 tap($('tSnd'),function(){MUTE=!MUTE;try{localStorage.setItem('hcm_mute',MUTE?'1':'0')}catch(e){}paintSnd();musicMute()});
 if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)$('tFull').style.display='none';
+function goFull(){try{var d=document,e=d.documentElement;if(!(d.fullscreenElement||d.webkitFullscreenElement)){var f=e.requestFullscreen||e.webkitRequestFullscreen;if(f){var pr=f.call(e);if(pr&&pr.catch)pr.catch(function(){})}}}catch(x){}}
+tap($('cFull'),function(){var d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else goFull()});
+if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)$('cFull').style.display='none';
 tap($('tFull'),function(){var d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}});
 var homeArm=0;tap($('tHome'),function(){var t=Date.now();if(t-homeArm<2500){GID++;S=null;resetUI();show('cover');var v=loadSave();$('bCont').style.display=v&&v.r>0?'block':'none';return}homeArm=t;flashText('Toca otra vez ⌂ para salir',2.2)});
 function flashText(t,s,top){var d=document.createElement('div');d.className='big cz sh';d.style.fontSize='calc(var(--u)*'+(s||5)+')';d.style.top='calc(var(--u)*'+(top||40)+')';var p=document.createElement('span');p.className='pill';p.textContent=t;d.appendChild(p);$('fx').appendChild(d);anim(1900,function(k){d.style.opacity=k<.08?k/.08:k>.85?(1-k)/.15:1},function(){d.remove()})}
