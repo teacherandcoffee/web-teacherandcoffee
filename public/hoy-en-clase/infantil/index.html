@@ -238,6 +238,10 @@ body{font-family:'Baloo 2','Trebuchet MS',Arial,sans-serif;color:#2b2d5c;-webkit
 #atHi{position:absolute;display:none;z-index:8;padding:10px 30px;border-radius:40px;background:#ff5d9e;color:#fff;font-family:'Titan One',sans-serif;font-size:44px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.25);-webkit-animation:pop .45s cubic-bezier(.2,1.6,.4,1);animation:pop .45s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
 #atEmpty{position:absolute;left:0;right:0;top:420px;text-align:center;color:#fff;font-size:40px;font-weight:800;text-shadow:0 3px 8px rgba(43,20,120,.4)}
 #atEmpty .sbt{position:relative;top:30px;display:inline-block}
+#atHint{position:absolute;left:50%;bottom:70px;-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:8;background:#ffb020;color:#fff;font-weight:800;font-size:34px;padding:12px 34px;border-radius:40px;box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap;display:none}
+#att.chg .ak{opacity:1;-webkit-animation:akw 1.2s ease-in-out infinite;animation:akw 1.2s ease-in-out infinite}
+@-webkit-keyframes akw{0%,100%{-webkit-transform:rotate(-3deg)}50%{-webkit-transform:rotate(3deg)}}@keyframes akw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+html.calm #att.chg .ak{-webkit-animation:none!important;animation:none!important;outline:6px dashed #ffb020;border-radius:30px}
 #atPk,#atEd{position:absolute;left:210px;top:120px;width:1500px;height:880px;border-radius:50px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35);display:none;z-index:9;text-align:center}
 #atPk h3,#atEd h3{margin:26px 0 6px;font-family:'Titan One',sans-serif;font-weight:400;font-size:52px;color:#6a4cf0}
 #atPk .pg{font-size:0;padding:0 30px}
@@ -629,7 +633,7 @@ textarea.inp{height:100px;resize:none}
 /* ===== PIEL VIDEOJUEGO (Primaria) ===== */
 .pri .ti{text-transform:uppercase}
 .pri .sbt{background:#fff!important;color:#1b2050!important;border:4px solid #1b2050;box-shadow:0 5px 0 #1b2050!important;font-family:'Luckiest Guy',sans-serif;font-weight:400!important;text-transform:uppercase;letter-spacing:1px}
-.pri .sbt.go{background:linear-gradient(#5ee39a,#21b26b)!important;color:#fff!important;text-shadow:0 2px 0 #1b2050}
+.pri .sbt.on{background:linear-gradient(#ffcf33,#ff8a1a)!important;color:#1a1030!important}.pri #atHint{font-family:'Luckiest Guy',sans-serif;font-weight:400;letter-spacing:1px;border:4px solid #1b2050;box-shadow:0 5px 0 #1b2050}.pri .sbt.go{background:linear-gradient(#5ee39a,#21b26b)!important;color:#fff!important;text-shadow:0 2px 0 #1b2050}
 .pri .x{border:4px solid #1b2050;box-shadow:0 5px 0 #1b2050;background:#fff!important;color:#1b2050!important;box-sizing:border-box;line-height:58px!important}
 .pri .btn{border:4px solid #1b2050;box-shadow:0 6px 0 #1b2050;font-family:'Luckiest Guy',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:1px}
 
@@ -1734,7 +1738,7 @@ function atOpen(){var w=$('att'),en=S.lang==='en';AT();
     (emOk()?'<div class="sbt" id="atEmB" style="left:50px;top:166px;font-size:20px;height:44px;line-height:48px"></div>':'')+'<div class="sbt" id="atRnd" style="right:130px;left:auto;top:36px">'+(en?'Who\'s next?':'¿Quién sale?')+'</div><div class="sbt" id="atGrB" style="right:130px;left:auto;top:106px;font-size:22px;height:48px;line-height:52px">'+(en?'Make teams':'Hacer equipos')+'</div>'+
     '<div class="x" id="atX">×</div><div id="atEm"></div><div id="atPk"></div><div id="atEd"></div><div id="atWin"></div><div id="atGr"></div>';
   w.className='big';w.style.display='block';atMode=false;atAll=false;
-  on($('atX'),atClose);on($('atEdB'),atEdit);on($('atAvB'),function(){atMode=!atMode;this.className='sbt'+(atMode?' on':'');});
+  on($('atX'),atClose);on($('atEdB'),atEdit);on($('atAvB'),function(){atMode=!atMode;atChg();});
   on($('atG'),atTap);on($('atEm'),atEmTap);on($('atRnd'),atRand);on($('atGrB'),function(){atGroups(0);});on($('atWin'),function(){this.style.display='none';});if($('atEmB')){emBtn();on($('atEmB'),function(){var nx={priv:'pub',pub:'off',off:'priv'}[emMode()];if(nx==='pub'&&!confirm(S.lang==='en'?'Show everyone\'s feelings on the board?':'¿Mostrar las emociones de todo el grupo en la pizarra?'))nx='priv';S.emo=nx;save();emBtn();atDraw();});}atDraw();fanfare();}
 function emOk(){return !!IMG['em_feliz'];}
 function emBtn(){var b=$('atEmB'),en=S.lang==='en',m=emMode();if(b)b.innerHTML=(en?'Feelings: ':'Emociones: ')+(m==='priv'?(en?'private':'privadas'):m==='pub'?(en?'visible':'visibles'):(en?'off':'no'));}
@@ -1762,14 +1766,18 @@ function atTap(e){var el=up(e.target,this,'data-ak');if(!el)return;var i=+el.get
     hi.style.left=Math.max(20,Math.min(1900-hi.offsetWidth,el.offsetLeft+el.offsetWidth/2-hi.offsetWidth/2))+'px';hi.style.top=Math.max(120,el.offsetTop-70)+'px';
     clearTimeout(atTap.t);atTap.t=setTimeout(function(){hi.style.display='none';},1600);atEmo(i,el);}
   save();atCount();}
+function atChg(){var w=$('att'),en=S.lang==='en',b=$('atAvB'),h=$('atHint');if(!w||!b)return;b.className='sbt'+(atMode?' on':'');
+  if(!h){h=document.createElement('div');h.id='atHint';w.appendChild(h);}
+  h.innerHTML=en?'Tap a pupil to change their animal':'Toca a quien quiera cambiar de animal';h.style.display=atMode?'block':'none';
+  if(atMode)w.classList.add('chg');else w.classList.remove('chg');}
 function atPicker(i){var g=AT(),en=S.lang==='en',used={},j,h;atPick=i;
   
   h='<h3>'+esc(g.kids[i].n)+(en?', choose your animal!':', ¡elige tu animal!')+'</h3><div class="pg">';
   for(j=0;j<AVN.length;j++){if(!IMG.av[AVN[j]])continue;h+='<span data-av="'+AVN[j]+'" class="'+(used[AVN[j]]?'used':'')+(g.kids[i].av===AVN[j]?' me':'')+'"><img src="'+IMG.av[AVN[j]]+'"></span>';}
   h+='</div><span class="bb" id="atPkX" style="left:50%;margin-left:-110px;width:220px;background:#eee;color:#6a6c94;bottom:18px;height:54px;line-height:58px;font-size:26px">'+(en?'Cancel':'Cancelar')+'</span>';
   var pk=$('atPk');pk.innerHTML=h;pk.style.display='block';
-  on($('atPkX'),function(){pk.style.display='none';});
-  on(pk.querySelector('.pg'),function(e){var s2=up(e.target,this,'data-av');if(!s2)return;var gg=AT();gg.kids[atPick].av=s2.getAttribute('data-av');if(gg.att.h.indexOf(atPick)<0)gg.att.h.push(atPick);save();pk.style.display='none';atMode=false;$('atAvB').className='sbt';atDraw();chime();
+  on($('atPkX'),function(){pk.style.display='none';atMode=false;atChg();});
+  on(pk.querySelector('.pg'),function(e){var s2=up(e.target,this,'data-av');if(!s2)return;var gg=AT();gg.kids[atPick].av=s2.getAttribute('data-av');if(gg.att.h.indexOf(atPick)<0)gg.att.h.push(atPick);save();pk.style.display='none';atMode=false;atChg();atDraw();chime();
     var el=$('atG').querySelector('[data-ak="'+atPick+'"]');if(el){el.className='ak on hop';burst(el.offsetLeft+el.offsetWidth/2,el.offsetTop+60,30);}});}
 function atEdit(){var g=AT(),en=S.lang==='en',t=[],i,ed=$('atEd');for(i=0;i<g.kids.length;i++)t.push(g.kids[i].n+(g.kids[i].bd?' '+g.kids[i].bd:''));
   ed.innerHTML='<h3>'+(en?'Class list':'Lista de la clase')+'</h3><p>'+(en?'One name per line (up to 30). Use first names only. Add the birthday if you like (e.g. Ana 12/3 = 12 March) and the birthday screen appears automatically on the day.':'Un nombre por línea (hasta 30). Pon solo el nombre de pila. Si añades el cumpleaños (Ana 12/3), ese día sale la fiesta sola.')+'</p>'+emoSum()+'<textarea id="atTx" spellcheck="false">'+esc(t.join('\n'))+'</textarea>'+
