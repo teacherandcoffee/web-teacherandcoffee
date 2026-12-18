@@ -2046,7 +2046,7 @@ function welcome(){
   fanfare();
   for(i=0;i<L.length;i++)(function(i){setTimeout(function(){boing();burst(960+(i-(L.length-1)/2)*330,640,14);},700+i*220);})(i);
   clearInterval(welI);welI=setInterval(function(){burst(300+Math.random()*1320,200+Math.random()*300,10);},1300);
-  clearTimeout(welT);welT=setTimeout(closeWelcome,7000);
+  clearTimeout(welT);welT=setTimeout(function(){clearInterval(welI);},10000);
 }
 function closeWelcome(){var w=$('welcome');clearTimeout(welT);clearInterval(welI);if(w.style.display!=='block')return;w.className='big out';setTimeout(function(){w.style.display='none';w.innerHTML='';hello();},600);}
 on($('welcome'),closeWelcome);
