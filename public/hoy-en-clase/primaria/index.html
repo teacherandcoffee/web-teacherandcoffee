@@ -674,6 +674,10 @@ textarea.inp{height:100px;resize:none}
 .pri .lv.on .pill{background:linear-gradient(#ffcf33,#ff8a1a)!important;color:#1a1030!important;text-shadow:none!important;-webkit-transform:skewX(-8deg) scale(1.1);transform:skewX(-8deg) scale(1.1);box-shadow:0 6px 0 #1b2a6b,0 0 26px rgba(255,180,40,.9)!important}
 .pri .lv.on .pill b{background:#fff!important;color:#1a1030!important}
 .pri .lv .who{-webkit-filter:drop-shadow(0 16px 12px rgba(0,0,0,.45));filter:drop-shadow(0 16px 12px rgba(0,0,0,.45))}
+ #fsB{position:absolute;left:318px;top:136px;z-index:99990;height:46px;border-radius:23px;background:#fff;box-shadow:0 4px 14px rgba(43,45,92,.18);cursor:pointer;color:#1d5fd6;padding:0 18px 0 14px;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;white-space:nowrap}
+#fsB svg{display:block;margin-right:8px}#fsB span{font-size:21px;font-weight:800;line-height:46px}
+#fsB.fs{padding:0 14px}#fsB.ow,.pri #fsB.ow{left:24px;top:24px}#fsB.ov,.pri #fsB.ov{left:auto;top:auto;right:12px;bottom:12px;width:60px;height:60px;padding:0;border-radius:50%;-webkit-box-pack:center;justify-content:center}#fsB.ov svg{margin:0}#fsB.ov span{display:none}#fsB.fs span{font-size:19px}
+.pri #fsB{top:100px;left:330px;border:4px solid #1b2a6b;box-shadow:0 5px 0 #1b2a6b;height:44px;color:#1b2a6b}.pri #fsB span{font-family:'Luckiest Guy',sans-serif;font-weight:400;line-height:46px}
 #langB{position:absolute;left:206px;top:136px;z-index:30;height:46px;border-radius:23px;background:rgba(255,255,255,.88);box-shadow:0 4px 14px rgba(43,45,92,.15);font-size:0;cursor:pointer;overflow:hidden}
 #langB span{display:inline-block;height:46px;line-height:48px;padding:0 14px;font-size:21px;font-weight:800;color:#1d5fd6}#langB span.on{background:#1d5fd6;color:#fff}
 .pri #langB{border:4px solid #1b2a6b;box-shadow:0 5px 0 #1b2a6b;background:#fff;height:44px;left:212px}.pri #langB span{height:44px;line-height:46px;font-family:'Luckiest Guy',sans-serif;font-weight:400;color:#1b2a6b}.pri #langB span.on{background:linear-gradient(#ffcf33,#ff8a1a);color:#1a1030}
@@ -734,7 +738,7 @@ html.calm .big .flo,html.calm .burst,html.calm .wtap,html.calm .ani.hi,html.calm
   <div id="voice" class="abs"></div>
   <div id="credit">Creación @teacherandcoffee_</div>
 
-  <div id="mBtn"><span class="hb"><i></i><i></i><i></i></span>Menú</div><div id="langB"><span data-l="es">ES</span><span data-l="en">EN</span></div>
+  <div id="mBtn"><span class="hb"><i></i><i></i><i></i></span>Menú</div><div id="langB"><span data-l="es">ES</span><span data-l="en">EN</span></div><div id="fsB" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="fsT">Pantalla completa</span></div>
   <div id="bar">
     <button class="p" id="bEdit">Editar la pantalla</button>
     <div class="ml">Grupo</div><select id="bGroup"></select>
@@ -1954,7 +1958,18 @@ function setLang(l){if(l===S.lang)return;var o=S.lang,GN={es:'Clase A',en:'Class
       if(JSON.stringify(R0.steps)===JSON.stringify(d.steps)&&R0.start===d.start){var n=nrL(l,R0.name===RN[o]?RN[l]:R0.name);R0.steps=n.steps;R0.start=n.start;if(R0.name===RN[o])R0.name=RN[l];}}}
   S.lang=l;save();render();langDraw();}
 on($('langB'),function(e){var l=e.target.getAttribute&&e.target.getAttribute('data-l');if(l)setLang(l);});
-setTimeout(langDraw,50);
+setTimeout(langDraw,50); /* Pantalla completa 18-dic */
+(function(){var d=document,el=d.documentElement,b=$('fsB');
+function isFs(){return !!(d.fullscreenElement||d.webkitFullscreenElement||d.msFullscreenElement);}
+var can=el.requestFullscreen||el.webkitRequestFullscreen||el.msRequestFullscreen;
+if(!can||window.self!==window.top&&!(d.fullscreenEnabled||d.webkitFullscreenEnabled)){b.style.display='none';return;}
+var ov=false;setInterval(function(){var q=d.querySelectorAll('#stage > .big'),o=false;for(var i=0;i<q.length;i++){if(q[i].style.display==='block'||(q[i].currentStyle||getComputedStyle(q[i])).display!=='none'){o=true;break;}}var w=$('welcome');if(o&&w&&w.style.display==='block'){var onlyW=true;for(var j=0;j<q.length;j++){if(q[j]!==w&&q[j].style.display==='block')onlyW=false;}if(onlyW)o='w';}if(o!==ov){ov=o;draw();}},500);
+function draw(){var f=isFs(),en=S.lang==='en';b.className=(f?'fs':'')+(ov==='w'?' ow':ov?' ov':'');$('fsT').innerHTML=f?(en?'Exit':'Salir'):(en?'Full screen':'Pantalla completa');b.setAttribute('aria-label',$('fsT').innerHTML);}
+function tog(e){if(e&&e.stopPropagation)e.stopPropagation();try{if(isFs()){(d.exitFullscreen||d.webkitExitFullscreen||d.msExitFullscreen).call(d);}else{var r=can.call(el);if(r&&r['catch'])r['catch'](function(){});}}catch(x){}}
+b.addEventListener('click',tog);b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')tog(e);});
+d.addEventListener('fullscreenchange',draw);d.addEventListener('webkitfullscreenchange',draw);
+var ld=langDraw;langDraw=function(){ld();draw();};draw();})();
+
 /* ---------- JURADO 17-dic: menú traducido, modo calma, estaciones, editor en inglés ---------- */
 var MNU={bEdit:['Editar la pantalla','Edit screen'],bStn:['Rincones','Learning stations'],bAtt:['Pasar lista','Register'],bRnd:['¿Quién sale?',"Who's next?"],bGrp:['Hacer equipos','Make teams'],bJobs:['Responsables','Class jobs'],bJar:['Bote de la clase','Class jar'],bWel:['Ver la bienvenida','Show welcome screen'],bNew:['Nuevo día (desmarcar todo)','New day (untick all)'],bSave:['Guardar','Save'],bExp:['Descargar copia (para otro ordenador)','Download backup (for another computer)'],bImp:['Cargar copia','Load backup'],bFull:['Pantalla completa','Full screen'],lCopy:['Copias de seguridad','Backups'],lRoutine:['Rutina','Routine']};
 if(ED==='pri'){MNU.bStn[0]='Estaciones';TABS[6]='Estaciones';}
