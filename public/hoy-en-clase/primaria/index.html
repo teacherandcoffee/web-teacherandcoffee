@@ -1726,7 +1726,7 @@ var AVN=['zorro','panda','pinguino','gato','perro','buho','rana','unicornio','di
 function avHTML(k,sz){var src=IMG.av&&IMG.av[k],L=IMG.avl&&IMG.avl[k];
   if(!src)return '<div class="avq" style="width:'+sz+'px;height:'+sz+'px;line-height:'+(sz-10)+'px">?</div>';
   var w=L?L.w:220,h=L?L.h:220,sc=sz/Math.max(w,h),o='<div class="ani avi" style="width:'+Math.round(w*sc)+'px;height:'+Math.round(h*sc)+'px;margin-top:'+(sz-Math.round(h*sc))+'px"><img src="'+src+'">';
-  if(L)for(var i=0;i<L.lids.length;i++){var q=L.lids[i];o+='<i class="lid" style="left:'+Math.round(q[0]*sc)+'px;top:'+Math.round(q[1]*sc)+'px;width:'+Math.round(q[2]*sc)+'px;height:'+Math.round(q[3]*sc)+'px;background:'+q[4]+'"></i>';}
+  if(false&&L)for(var i=0;i<L.lids.length;i++){var q=L.lids[i];o+='<i class="lid" style="left:'+Math.round(q[0]*sc)+'px;top:'+Math.round(q[1]*sc)+'px;width:'+Math.round(q[2]*sc)+'px;height:'+Math.round(q[3]*sc)+'px;background:'+q[4]+'"></i>';}
   return o+'</div>';}
 function AT(){var g=G();if(!g.kids)g.kids=[];if(!g.att||g.att.d!==today())g.att={d:today(),h:[]};return g;}
 var atMode=false,atPick=-1,atAll=false;
