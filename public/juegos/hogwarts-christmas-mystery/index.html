@@ -35,7 +35,7 @@ body{font-family:'Baloo 2',Arial,sans-serif;color:#fff;font-size:calc(var(--u)*2
 #logoBox .l1{font-size:calc(var(--u)*4.2);letter-spacing:.18em}
 #logoBox .l2{font-size:calc(var(--u)*9.6);line-height:.95;margin-top:calc(var(--u)*.6)}
 #logoBox .l3{font-size:calc(var(--u)*3.2);margin-top:calc(var(--u)*1.2);color:#fff;letter-spacing:.08em}
-#credit{left:0;right:0;bottom:calc(var(--u)*1.5);text-align:center;font-size:calc(var(--u)*1.7);opacity:.85}
+#credit{left:0;right:0;bottom:calc(var(--u)*1.6);text-align:center;font-family:'Baloo 2',Arial,sans-serif;font-weight:700;font-size:calc(var(--u)*2.3);letter-spacing:.02em;opacity:.95}
 #snow{position:absolute;left:0;top:0;width:100%;height:100%;background-size:100% 100%;pointer-events:none}
 /* setup */
 #setup{background-color:#0a1030}
@@ -215,21 +215,21 @@ html.lite .opt.good:after{display:none}
    <div class="l2 deco gold">HOGWARTS<br>CHRISTMAS MYSTERY</div>
    <div class="l3 cz sh">AN ENGLISH ESCAPE ROOM</div>
   </div>
-  <div class="btn press cz" id="bPlay" style="left:calc(var(--u)*58);top:calc(var(--u)*56);width:calc(var(--u)*44);height:calc(var(--u)*24);font-size:calc(var(--u)*4.2)"><span>¡JUGAR!</span></div>
-  <div class="btn press cz" id="bCont" style="left:calc(var(--u)*110);top:calc(var(--u)*62);width:calc(var(--u)*30);height:calc(var(--u)*16);font-size:calc(var(--u)*2.4);display:none"><span>CONTINUAR</span></div>
+  <div class="btn press cz" id="bPlay" style="left:calc(var(--u)*58);top:calc(var(--u)*56);width:calc(var(--u)*44);height:calc(var(--u)*24);font-size:calc(var(--u)*4.2)"><span>PLAY!</span></div>
+  <div class="btn press cz" id="bCont" style="left:calc(var(--u)*110);top:calc(var(--u)*62);width:calc(var(--u)*30);height:calc(var(--u)*16);font-size:calc(var(--u)*2.4);display:none"><span>CONTINUE</span></div>
   <div id="credit" class="abs sh">Creación @teacherandcoffee_</div>
  </div>
  <!-- PREPARACIÓN -->
  <div class="scr" id="setup">
   <div class="veil"></div>
-  <div class="abs h1 deco gold" style="top:calc(var(--u)*2.5)">ELIGE EL NIVEL</div>
+  <div class="abs h1 deco gold" style="top:calc(var(--u)*2.5)">CHOOSE YOUR LEVEL</div>
   <div id="lvls"></div>
-  <div class="abs cz sh" style="left:calc(var(--u)*6);top:calc(var(--u)*59);font-size:calc(var(--u)*2.6)">¿CÓMO JUGÁIS?</div>
-  <div class="tg pl plg press" id="mClass" style="left:calc(var(--u)*6)">Toda la clase</div>
-  <div class="tg pl plw press" id="mHouse" style="left:calc(var(--u)*34)">Por casas</div>
+  <div class="abs cz sh" style="left:calc(var(--u)*6);top:calc(var(--u)*59);font-size:calc(var(--u)*2.6)">HOW DO YOU PLAY?</div>
+  <div class="tg pl plg press" id="mClass" style="left:calc(var(--u)*6)">Whole class</div>
+  <div class="tg pl plw press" id="mHouse" style="left:calc(var(--u)*34)">In houses</div>
   <div id="houses"></div>
-  <div class="abs sh" id="hHint" style="left:calc(var(--u)*64);top:calc(var(--u)*80);font-size:calc(var(--u)*2);display:none">Toca las casas que juegan (2-4)</div>
-  <div class="btn press cz" id="bGo" style="left:calc(var(--u)*126);top:calc(var(--u)*72);width:calc(var(--u)*30);height:calc(var(--u)*16);font-size:calc(var(--u)*2.8)"><span>¡EMPEZAR!</span></div>
+  <div class="abs sh" id="hHint" style="left:calc(var(--u)*64);top:calc(var(--u)*80);font-size:calc(var(--u)*2);display:none">Touch the houses that play (2-4)</div>
+  <div class="btn press cz" id="bGo" style="left:calc(var(--u)*126);top:calc(var(--u)*72);width:calc(var(--u)*30);height:calc(var(--u)*16);font-size:calc(var(--u)*2.8)"><span>START!</span></div>
   <div class="tool" id="bBack" style="position:absolute;left:calc(var(--u)*2);top:calc(var(--u)*2)">‹</div>
  </div>
  <!-- JUEGO -->
@@ -260,13 +260,13 @@ html.lite .opt.good:after{display:none}
   <div id="susT" class="deco gold"></div>
   <div id="sus"></div>
   <div id="cast">
-   <div id="castT"><div class="s1 cz sh">¡TODA LA CLASE A LA VEZ!</div><div class="s2 deco gold"></div><div class="s3 sh"></div></div>
+   <div id="castT"><div class="s1 cz sh">ALL TOGETHER!</div><div class="s2 deco gold"></div><div class="s3 sh"></div></div>
    <svg id="guide" viewBox="0 0 100 74"></svg>
    <canvas id="gcan"></canvas>
-   <div class="btn press cz" id="castBtn"><span>Lanzar sin dibujar</span></div>
+   <div class="btn press cz" id="castBtn"><span>Cast without drawing</span></div>
   </div>
   <canvas id="fxc"></canvas><div id="fx"></div>
-  <div class="btn press cz" id="nextBtn"><span>SEGUIR ▶</span></div>
+  <div class="btn press cz" id="nextBtn"><span>NEXT ▶</span></div>
   <div id="tools"><div class="tool" id="tHome">⌂</div><div class="tool" id="tSnd">♪</div><div class="tool" id="tFull">⛶</div></div>
  </div>
 </div>
@@ -401,13 +401,13 @@ trophy: {
 // TIER (motor de retos y textos de la historia): 1-2 → 1 · 3-4 → 2 · 5-7 → 3
 var TIER = {1:1, 2:1, 3:2, 4:2, 5:3, 6:3, 7:3};
 var GRADES = [
-  {g:1, n:'1.º', d:'Dibujos, colores y números. Sin leer.', i:'lvl1'},
-  {g:2, n:'2.º', d:'Dibujos, palabras y números hasta 10.', i:'lvl1'},
-  {g:3, n:'3.º-4.º', d:'Palabras, frases cortas en presente.', i:'lvl2'},
-  {g:4, n:'5.º-6.º', d:'Textos en pasado y spelling.', i:'lvl2'},
-  {g:5, n:'1.º-2.º', d:'Definiciones y pasado continuo.', i:'lvl3'},
-  {g:6, n:'3.º', d:'Historia en 3 partes y tiempos.', i:'lvl3'},
-  {g:7, n:'4.º', d:'Nivel alto: textos y gramática difícil.', i:'lvl3'}
+  {g:1, n:'1.º', d:'Pictures, colours and numbers. No reading.', i:'lvl1'},
+  {g:2, n:'2.º', d:'Pictures, words and numbers to 10.', i:'lvl1'},
+  {g:3, n:'3.º-4.º', d:'Words and short sentences in the present.', i:'lvl2'},
+  {g:4, n:'5.º-6.º', d:'Past tense texts and spelling.', i:'lvl2'},
+  {g:5, n:'1.º-2.º', d:'Definitions and past continuous.', i:'lvl3'},
+  {g:6, n:'3.º', d:'3-part story and verb tenses.', i:'lvl3'},
+  {g:7, n:'4.º', d:'Advanced: texts and hard grammar.', i:'lvl3'}
 ];
 var GB = {
 // ===================== 1.º PRIMARIA =====================
@@ -667,7 +667,7 @@ btnBg('bPlay','ui_gold');btnBg('bCont','ui_green');btnBg('bGo','ui_green');btnBg
 $('rname').style.backgroundImage='url('+IMG.ui_ribbon+')';
 $('read').style.backgroundImage='url('+IMG.ui_scroll+')';$('recipe').style.backgroundImage='url('+IMG.ui_scroll+')';$('clueCard').style.backgroundImage='url('+IMG.ui_scroll+')';
 var sv=loadSave();if(sv&&sv.r>0)$('bCont').style.display='block';
-tap($('bPlay'),function(){sTap();show('setup')});
+var INTRO_BUSY=0;tap($('bPlay'),async function(){if(INTRO_BUSY)return;INTRO_BUSY=1;sTap();show('game');['tools','hud','rname'].forEach(function(k){$(k).style.visibility='hidden'});$('hero').style.visibility='hidden';await wizardsIntro('bg_castle');['tools','hud','rname'].forEach(function(k){$(k).style.visibility=''});$('hero').style.visibility='';INTRO_BUSY=0;show('setup')});
 tap($('bCont'),function(){var v=loadSave();if(!v)return;GRADE=v.G||({1:1,2:4,3:6})[v.L]||4;LEVEL=TIER[GRADE];MODE=v.M;PICKH=v.H;startGame(v)});
 tap($('bBack'),function(){show('cover')});
 // ---------- preparación
@@ -701,7 +701,7 @@ function say(pose,en,es){var id=GID;return new Promise(function(res){
  var done=false;function go(){if(done)return;done=true;b.classList.remove('on');WAITK=null;sTap();res()}
  b.onpointerup=function(e){e.preventDefault();go()};WAITK=go})}
 function dumOut(){slide($('dum'),0);$('bub').classList.remove('on')}
-function nextBtn(label){return new Promise(function(res){var n=$('nextBtn');n.firstChild.textContent=label||'SEGUIR ▶';n.style.fontSize='calc(var(--u)*'+((label||'').length>11?2.6:3.3)+')';n.classList.add('on');var done=false;function go(){if(done)return;done=true;n.classList.remove('on');n.onpointerup=null;WAITK=null;sTap();res()}n.onpointerup=function(e){e.preventDefault();go()};WAITK=go})}
+function nextBtn(label){return new Promise(function(res){var n=$('nextBtn');n.firstChild.textContent=label||'NEXT ▶';n.style.fontSize='calc(var(--u)*'+((label||'').length>11?2.6:3.3)+')';n.classList.add('on');var done=false;function go(){if(done)return;done=true;n.classList.remove('on');n.onpointerup=null;WAITK=null;sTap();res()}n.onpointerup=function(e){e.preventDefault();go()};WAITK=go})}
 // ---------- efectos
 // animaciones de efectos por rAF (sin transiciones CSS: evita capas que la Newline no puede pintar)
 function anim(dur,fn,end){var t0=performance.now();function f(n){var t=Math.min(1,(n-t0)/dur);fn(t);if(t<1)requestAnimationFrame(f);else if(end)end()}requestAnimationFrame(f)}
@@ -766,9 +766,14 @@ function roomReact(R){var rm=$('room');
  if(R==='potions'){var cx=82,cy=56;setTimeout(function(){var sm=fxImg('fx_smoke',cx,cy-8,14);sm.o=0;anim(1100,function(k){sm.o=k<.3?k/.3*.8:.8*(1-(k-.3)/.7);sm.h=14+16*k;sm.y=cy-8-10*k},function(){sm.remove()});
    var its=['obj_potion','obj_feather','obj_book','v_cookies','v_star','v_candycane'],k=its[rnd(its.length)],it=fxImg(k,cx,cy-6,9),dx=(Math.random()<.5?-1:1)*(8+rnd(10));
    anim(1000,function(t){it.x=cx+dx*t;it.y=cy-6-26*Math.sin(t*Math.PI)+8*t;it.rot=t*3*(dx>0?1:-1);it.o=t>.8?(1-t)/.2:1},function(){it.remove();sparks(cx+dx,cy+2,6,'#8dff7a')});sparks(cx,cy-6,10,'#8dff7a');bubble()},300)}
- if(R==='library'){setTimeout(function(){sparks(80,50,8,'#ffd56a')},300)}
- if(R==='forest'){setTimeout(function(){sparks(20+rnd(60),40+rnd(30),10,'#cfe9ff')},300)}
- if(R==='trophy'){setTimeout(function(){sparks(15+rnd(70),25+rnd(30),10,'#ffe9a0')},300)}}
+ if(R==='hall'){setTimeout(function(){var x=18+rnd(64),y=18+rnd(16),c=fxImg('obj_candle_on',x,y,10);c.o=0;burst(x,y-3,10);sparks(x,y-3,LITE?4:12,'#ffb347');
+   anim(1600,function(k){c.o=k<.2?k/.2:k>.75?(1-k)/.25:1;c.y=y-4*k},function(){c.remove()})},300)}
+ if(R==='library'){setTimeout(function(){var x0=80,y0=48,dx=-(25+rnd(30)),b=fxImg('obj_book',x0,y0,8);
+   anim(1200,function(k){b.x=x0+dx*k;b.y=y0-22*Math.sin(k*Math.PI);b.rot=Math.sin(k*18)*.35;b.o=k>.8?(1-k)/.2:1;if(!LITE&&Math.random()<.35)sparks(b.x,b.y,1,'#ffd56a')},function(){b.remove();sparks(x0+dx,y0,6,'#ffd56a')})},300)}
+ if(R==='forest'){setTimeout(function(){var x0=15+rnd(70),o=fxImg('fx_orb',x0,72,6);
+   anim(1500,function(k){o.x=x0+Math.sin(k*9)*4;o.y=72-40*k;o.o=k>.7?(1-k)/.3:1;if(!LITE&&Math.random()<.4)sparks(o.x,o.y,1,'#cfe9ff')},function(){o.remove();sparks(x0,32,LITE?4:10,'#cfe9ff')})},300)}
+ if(R==='trophy'){setTimeout(function(){var x=18+rnd(64),y=30+rnd(20),t=fxImg('obj_trophy',x,y,4);t.o=0;
+   anim(1300,function(k){t.h=4+10*Math.min(1,k*3);t.o=k<.15?k/.15:k>.75?(1-k)/.25:1;t.rot=Math.sin(k*12)*.12*(1-k)},function(){t.remove()});setTimeout(function(){burst(x,y,16)},250)},300)}}
 function bubble(){[0,1,2].forEach(function(i){setTimeout(function(){sparks(80+rnd(5),50,3,'#b8ff9a')},i*120)})}
 function heroHop(){var h=$('hero');anim(420,function(k){h.style.bottom='calc(var(--u)*'+(Math.sin(k*Math.PI)*2.2)+')'},function(){h.style.bottom=''})}
 function meterHit(){var m=$('meter'),k=METER[ROOMS[S.r].k],im=m.children[S.mi];if(!im)return;im.src=IMG[k[1]];im.classList.add('hit');S.mi++;
@@ -783,13 +788,13 @@ function hudHide(on){['scores','meter'].forEach(function(k){$(k).style.visibilit
 function setQ(t,sub){var e=$('qtxt');e.style.display='block';e.innerHTML=t+(sub?'<small class="sh">'+sub+'</small>':'')}
 // 1.º-2.º: la pizarra lee la pregunta en voz alta (no saben leer)
 function sayQ(t){try{if(TIER[GRADE]!==1||!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,'').toLowerCase());u.lang='en-GB';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function turnSub(pre){return MODE==='house'?(pre||'')+'<img class="tc" src="'+IMG['h_'+PICKH[S.turn]]+'">Turno de '+turnName():''}
+function turnSub(pre){return MODE==='house'?(pre||'')+'<img class="tc" src="'+IMG['h_'+PICKH[S.turn]]+'">'+turnName()+'\'s turn':''}
 function optPic(k,ok){var d=document.createElement('div');d.className='opt pic pl plw press';var i=img('v_'+k);if(!IMG0['v_'+k])i=img(k);d.appendChild(i);d.dataset.ok=ok?1:0;return d}
 function optW(t,ok,cls){var d=document.createElement('div');d.className='opt w pl press '+(cls||'plw');d.innerHTML=t;d.dataset.ok=ok?1:0;return d}
 // elegir una opción: devuelve true cuando se acierta (con rebote entre casas)
 function choose(box,opts,first){var id=GID;return new Promise(function(res){var miss=0,done=false;
- opts.forEach(function(o){box.appendChild(o);tap(o,function(){if(done||!alive(id))return;if(o.dataset.ok==='1'){done=true;o.classList.add('good');sOk();addPts(miss?5:10);heroJoy();res(miss)}else if(opts.length===2||miss>=1){done=true;o.classList.add('bad');sKo();smokeAt(o);opts.forEach(function(x){if(x.dataset.ok==='1')x.classList.add('good')});miss++;var gt=opts.filter(function(x){return x.dataset.ok==='1'})[0].textContent.trim();flashText(gt?'¡Uy! La respuesta era '+gt:'¡Uy! ¡Esta era la buena!',3.4,78);setTimeout(function(){res(1)},1700)}
-  else{o.classList.add('bad');sKo();smokeAt(o);miss++;nextTurn();var s=$('qtxt').querySelector('small');if(s&&MODE==='house')s.innerHTML=turnSub('¡Rebote! ')}})})})}
+ opts.forEach(function(o){box.appendChild(o);tap(o,function(){if(done||!alive(id))return;if(o.dataset.ok==='1'){done=true;o.classList.add('good');sOk();addPts(miss?5:10);heroJoy();res(miss)}else if(opts.length===2||miss>=1){done=true;o.classList.add('bad');sKo();smokeAt(o);opts.forEach(function(x){if(x.dataset.ok==='1')x.classList.add('good')});miss++;var gt=opts.filter(function(x){return x.dataset.ok==='1'})[0].textContent.trim();flashText(gt?'Oops! The answer was '+gt:'Oops! This was the right one!',3.4,78);setTimeout(function(){res(1)},1700)}
+  else{o.classList.add('bad');sKo();smokeAt(o);miss++;nextTurn();var s=$('qtxt').querySelector('small');if(s&&MODE==='house')s.innerHTML=turnSub('Rebound! ')}})})})}
 function vword(k){return VNAME[k]||k}
 function pickN(pool,n,not){return shuffle(pool.filter(function(x){return not.indexOf(x)<0})).slice(0,n)}
 // ---------- tipos de reto
@@ -839,12 +844,12 @@ function qSpell(word,lv){var id=GID;return new Promise(function(res){clearAsk();
 async function qOdd(){clearAsk();var a=EASY[rnd(EASY.length)],b=pickN(EASY,1,[a])[0],ws=shuffle([a,a,a,b]);setQ('Which one is different?',turnSub());sayQ('Which one is different?');var o=$('opts');o.style.display='flex';await choose(o,ws.map(function(w){var d=optPic(w,w===b);d.style.width=d.style.height='calc(var(--u)*21)';return d}))}
 // caza el error
 var NMRE=/^(Harry|Hermione|Ron|Draco|Hagrid|Ginny|Dumbledore|Neville|Fred|George|Mrs|Norris|Hogwarts|Gryffindor|Hogsmeade|Quidditch|Sorting|Hat|Snape|London|Christmas|December|Malfoy|Eve)[.,?!]?$/;
-function qErr(it){var id=GID;return new Promise(function(res){clearAsk();var HINT=(it[0].some(function(w,i){return i!==it[1]&&NMRE.test(w)})?'Tocad el error (no los nombres)':'Tocad la palabra que está mal');setQ('Find the mistake!',(MODE==='house'?turnSub()+' · ':'')+HINT);var e=$('err');e.style.display='block';var miss=0,done=false;
+function qErr(it){var id=GID;return new Promise(function(res){clearAsk();var HINT=(it[0].some(function(w,i){return i!==it[1]&&NMRE.test(w)})?'Touch the mistake (not the names)':'Touch the wrong word');setQ('Find the mistake!',(MODE==='house'?turnSub()+' · ':'')+HINT);var e=$('err');e.style.display='block';var miss=0,done=false;
  it[0].forEach(function(w,i){var d=document.createElement('div');var nm=i!==it[1]&&NMRE.test(w);d.className=nm?'wd nm':'wd pl plw press';d.textContent=w;d.dataset.ok=i===it[1]?1:0;e.appendChild(d);if(nm)return;
-  tap(d,function(){if(done||!alive(id))return;if(i===it[1]){done=true;d.classList.add('good');d.innerHTML='<s style="opacity:.6">'+w+'</s> → '+it[2];sOk();addPts(miss?5:10);heroJoy();var f=document.createElement('div');f.className='fix';f.textContent='✔ '+(it[3]||fixed(it));e.appendChild(f);setTimeout(function(){nextBtn('¡ENTENDIDO!').then(res)},500)}
+  tap(d,function(){if(done||!alive(id))return;if(i===it[1]){done=true;d.classList.add('good');d.innerHTML='<s style="opacity:.6">'+w+'</s> → '+it[2];sOk();addPts(miss?5:10);heroJoy();var f=document.createElement('div');f.className='fix';f.textContent='✔ '+(it[3]||fixed(it));e.appendChild(f);setTimeout(function(){nextBtn('GOT IT!').then(res)},500)}
    else{sKo();miss++;d.classList.add('bad');shake(d);d.style.opacity='.5';d.style.pointerEvents='none';
-    if(miss>=2){done=true;var ok=e.querySelector('.wd[data-ok="1"]');ok.classList.add('good');ok.innerHTML='<s style="opacity:.6">'+ok.textContent+'</s> → '+it[2];flashText('¡Uy! Esta era la palabra que estaba mal',3.4,78);var f2=document.createElement('div');f2.className='fix';f2.textContent='✔ '+(it[3]||fixed(it));e.appendChild(f2);setTimeout(function(){nextBtn('¡ENTENDIDO!').then(res)},900);return}
-    nextTurn();var s=$('qtxt').querySelector('small');if(s&&MODE==='house')s.innerHTML=turnSub('¡Rebote! ')+' · '+HINT}})})})}
+    if(miss>=2){done=true;var ok=e.querySelector('.wd[data-ok="1"]');ok.classList.add('good');ok.innerHTML='<s style="opacity:.6">'+ok.textContent+'</s> → '+it[2];flashText('Oops! This was the wrong word',3.4,78);var f2=document.createElement('div');f2.className='fix';f2.textContent='✔ '+(it[3]||fixed(it));e.appendChild(f2);setTimeout(function(){nextBtn('GOT IT!').then(res)},900);return}
+    nextTurn();var s=$('qtxt').querySelector('small');if(s&&MODE==='house')s.innerHTML=turnSub('Rebound! ')+' · '+HINT}})})})}
 function fixed(it){var c=it[2];if(c.indexOf('…')===0)return it[0].slice(0,it[1]-1).join(' ')+' '+c.slice(1);if(c.indexOf('(no ')===0)return it[0].filter(function(_,i){return i!==it[1]}).join(' ');var m=c.match(/^(\w+) \(no '(\w+)'\)$/);if(m){var a=it[0].slice();a[it[1]]=m[1];a.splice(it[1]-1,1);return a.join(' ')}var a2=it[0].slice();a2[it[1]]=c;return a2.join(' ')}
 // ---------- plan de preguntas por sala y nivel
 function plan(R){var L=LEVEL,B=BANK[R];
@@ -863,7 +868,7 @@ var TXT={
   potions:{L1:['explica','Help Snape with his potion. Follow the recipe!','Ayudad a Snape con su poción. ¡Seguid la receta!'],L2:['explica','Snape\'s notes are all mixed up. Put them in order!'],L3:['explica','Snape says he was in the dungeons all night. Put his notes in order to check his story.']},
   forest:{L1:['sorpresa','The footprints go into the dark forest!','¡Las huellas se meten en el bosque oscuro!'],L2:['sorpresa','The footprints go into the Forbidden Forest! Spell the words to make your light stronger.'],L3:['sorpresa','The footprints lead into the Forbidden Forest. Spell each word correctly to power up your Patronus.']},
   trophy:{L1:['explica','The Hat is hidden in the Trophy Room!','¡El Sombrero está escondido en la Sala de Trofeos!'],L2:['explica','The Hat is in the Trophy Room. Fix the sentences on the trophies!'],L3:['explica','Accio only works if the words on the trophies are perfect. Find and fix every mistake.']}},
- spellHow:{LUMOS:'Dibujad una línea hacia ARRIBA ↑',ALOHOMORA:'Dibujad una CURVA, como un arco ⌒','WINGARDIUM LEVIOSA':'"Swish and flick": una ola y un golpe hacia abajo','EXPECTO PATRONUM':'Dibujad un CÍRCULO grande ○',ACCIO:'Tirad hacia VOSOTROS: una línea hacia ABAJO ↓','PETRIFICUS TOTALUS':'Dibujad un RAYO en zigzag ⚡'},
+ spellHow:{LUMOS:'Draw a line UP ↑',ALOHOMORA:'Draw a CURVE, like an arch ⌒','WINGARDIUM LEVIOSA':'Swish and flick: a wave and a flick down','EXPECTO PATRONUM':'Draw a big CIRCLE ○',ACCIO:'Pull it towards you: a line DOWN ↓','PETRIFICUS TOTALUS':'Draw a zigzag LIGHTNING BOLT ⚡'},
  clues:{
   hall:{img:['obj_candle_on'],L1:['Look! Wet footprints. The thief can walk. Peeves can\'t walk. He flies!','¡Huellas mojadas! El ladrón camina. Peeves no camina: ¡vuela!'],L2:['Wet footprints on the floor! The thief walked in from the snow. Peeves never walks: he flies!'],L3:['There are wet footprints on the floor: the thief walked in from the snow. Peeves never touches the floor.'],clear:2},
   library:{img:['sus_draco','obj_book'],L1:['Draco was in the library. He was reading!','¡Draco estaba en la biblioteca, leyendo!'],L2:['The diary says Draco was in the library from nine to twelve. It wasn\'t Draco!'],L3:['Madam Pince could see Draco from nine until midnight. He never left his table.'],clear:0},
@@ -875,7 +880,7 @@ function T(o){var L='L'+LEVEL;return o[L]||o.L2}
 function suspects(title,mode,tgt){var id=GID;return new Promise(function(res){var box=$('sus');box.innerHTML='';box._done=0;$('rooms').style.visibility='hidden';$('susT').textContent=title;$('susT').style.fontSize='calc(var(--u)*'+(title.length>26?3.8:title.length>20?4.2:4.6)+')';$('susT').classList.add('on');box.classList.add('on');$('ask').classList.remove('on');
  SUS.forEach(function(s,i){var d=document.createElement('div');d.className='sp'+(S.cleared.indexOf(i)>=0?' cleared':'');d.innerHTML='<img src="'+IMG['sus_'+s.k]+'"><b>'+s.n+'</b><div class="stamp">NOT GUILTY</div>';box.appendChild(d);
   if(mode==='clear'){d.dataset.ok=i===tgt?1:0;tap(d,function(){if(!alive(id)||box._done||d.classList.contains('cleared'))return;if(i===tgt){box._done=1;sOk();S.cleared.push(i);var st=d.querySelector('.stamp');d.classList.add('cleared');var r=d.getBoundingClientRect(),sg=$('stage').getBoundingClientRect();burst((r.left+r.width/2-sg.left)/sg.width*100,(r.top+r.height/2-sg.top)/sg.height*100,26);sBoom();setTimeout(function(){res(d)},700)}else{sKo();shake(d);flashText(LEVEL===1?'No… ¡Mirad otra vez la pista!':'No… Look at the clue again!',3.4,79)}})}
-  if(mode==='accuse')tap(d,function(){if(!alive(id)||box.querySelector('.guilty'))return;if(d.classList.contains('cleared')){flashText(LEVEL===1?'NOT GUILTY! · ¡Ya es inocente!':'NOT GUILTY! Look at the stamp.',3.4,79);return}if(i===3){sOk();[].forEach.call(q('#fx .big'),function(b){b.remove()});d.classList.add('guilty');d.querySelector('.stamp').textContent='GUILTY!';d.classList.add('cleared');res(d)}else{sKo();shake(d);var al=[['Draco was in the library!','¡Draco estaba en la biblioteca!'],(LEVEL===1?['Snape was making his potion!','¡Snape estaba haciendo su poción!']:['Snape was in the dungeons!','¡Snape estaba en las mazmorras!']),['Peeves flies. The thief walks!','Peeves vuela. ¡El ladrón camina!'],null,(LEVEL===1?['Fang is too BIG!','¡Fang es demasiado grande!']:LEVEL===3?['Fang\'s hair is black!','¡El pelo de Fang es negro!']:['Fang is far too big for the Hat!','¡Fang es demasiado grande para el Sombrero!'])][i];flashText(al[0]+(LEVEL<3?' · '+al[1]:''),LEVEL===1?3:3.2,79)}})});
+  if(mode==='accuse')tap(d,function(){if(!alive(id)||box.querySelector('.guilty'))return;if(d.classList.contains('cleared')){flashText(LEVEL===1?'NOT GUILTY! Look at the stamp.':'NOT GUILTY! Look at the stamp.',3.4,79);return}if(i===3){sOk();[].forEach.call(q('#fx .big'),function(b){b.remove()});d.classList.add('guilty');d.querySelector('.stamp').textContent='GUILTY!';d.classList.add('cleared');res(d)}else{sKo();shake(d);var al=[['Draco was in the library!','¡Draco estaba en la biblioteca!'],(LEVEL===1?['Snape was making his potion!','¡Snape estaba haciendo su poción!']:['Snape was in the dungeons!','¡Snape estaba en las mazmorras!']),['Peeves flies. The thief walks!','Peeves vuela. ¡El ladrón camina!'],null,(LEVEL===1?['Fang is too BIG!','¡Fang es demasiado grande!']:LEVEL===3?['Fang\'s hair is black!','¡El pelo de Fang es negro!']:['Fang is far too big for the Hat!','¡Fang es demasiado grande para el Sombrero!'])][i];flashText(al[0]+(LEVEL<3?' · '+al[1]:''),LEVEL===1?3:3.2,79)}})});
  if(mode==='show')res(box)})}
 function suspectsOff(){$('rooms').style.visibility='';$('sus').classList.remove('on');$('susT').classList.remove('on')}
 // ---------- lanzar hechizo con gesto
@@ -899,14 +904,14 @@ function recog(sp,P){if(P.length<6)return false;var x0=1e9,x1=-1e9,y0=1e9,y1=-1e
  if(sp==='EXPECTO PATRONUM')return w>12&&h>12&&chord<Math.max(w,h)*.55&&L>Math.max(w,h)*2.2;
  if(sp==='WINGARDIUM LEVIOSA')return w>14&&L>chord*1.2;
  if(sp==='PETRIFICUS TOTALUS')return turns>=2&&h>10;return true}
-function castSpell(sp){var id=GID;return new Promise(function(res){var c=$('cast');c.classList.add('on');hudHide(1);c.querySelector('.s2').textContent=sp+'!';c.querySelector('.s3').textContent='Decidlo en voz alta y '+TXT.spellHow[sp].charAt(0).toLowerCase()+TXT.spellHow[sp].slice(1);
+function castSpell(sp){var id=GID;return new Promise(function(res){var c=$('cast');c.classList.add('on');hudHide(1);c.querySelector('.s2').textContent=sp+'!';c.querySelector('.s3').textContent='Say it out loud and '+TXT.spellHow[sp].charAt(0).toLowerCase()+TXT.spellHow[sp].slice(1);
  $('guide').innerHTML='<path d="'+GUIDES[sp]+'"/>';var pth=$('guide').firstChild;try{var L=pth.getTotalLength(),pt=pth.getPointAtLength(L),pp=pth.getPointAtLength(L-3),an=Math.atan2(pt.y-pp.y,pt.x-pp.x)*180/Math.PI;$('guide').innerHTML+='<polygon class="arr" points="-3,-2.6 3,0 -3,2.6" transform="translate('+pt.x+' '+pt.y+') rotate('+an+')"/>'}catch(e){}
  sizeCan();gx.clearRect(0,0,gc.width,gc.height);var fails=0,done=false;sMagic();
  function fin(){if(done)return;done=true;c.classList.remove('on');hudHide(0);gc.onpointerdown=gc.onpointermove=gc.onpointerup=null;$('castBtn').onpointerup=null;gx.clearRect(0,0,gc.width,gc.height);res()}
  gc.onpointerdown=function(e){e.preventDefault();unlock();DRAW=true;PTS=[{x:e.offsetX*GK,y:e.offsetY*GK}];gx.clearRect(0,0,gc.width,gc.height);whoosh(.4,800,2000,.04)};
  gc.onpointermove=function(e){if(!DRAW)return;var p={x:e.offsetX*GK,y:e.offsetY*GK},l=PTS[PTS.length-1];PTS.push(p);var u=U()*GK;gx.lineCap='round';gx.strokeStyle='rgba(255,214,110,.35)';gx.lineWidth=u*2.6;gx.beginPath();gx.moveTo(l.x,l.y);gx.lineTo(p.x,p.y);gx.stroke();gx.strokeStyle='#fffbe6';gx.lineWidth=u*.8;gx.stroke();
   if(!LITE&&Math.random()<.35){gx.fillStyle='rgba(255,230,150,.9)';gx.beginPath();gx.arc(p.x+(Math.random()-.5)*u*3,p.y+(Math.random()-.5)*u*3,u*(.2+Math.random()*.4),0,6.3);gx.fill()}};
- gc.onpointerup=gc.onpointercancel=function(e){if(!DRAW)return;DRAW=false;if(!alive(id))return;if(recog(sp,PTS)||fails>=2){fin()}else{fails++;sKo();flashText(fails>=2?'¡Casi! Prueba otra vez':'¡Uy! Mira la guía y prueba otra vez',3.4);setTimeout(function(){gx.clearRect(0,0,gc.width,gc.height)},400)}};
+ gc.onpointerup=gc.onpointercancel=function(e){if(!DRAW)return;DRAW=false;if(!alive(id))return;if(recog(sp,PTS)||fails>=2){fin()}else{fails++;sKo();flashText(fails>=2?'Almost! Try again':'Oops! Follow the guide and try again',3.4);setTimeout(function(){gx.clearRect(0,0,gc.width,gc.height)},400)}};
  $('castBtn').onpointerup=function(e){e.preventDefault();fin()}})}
 // ---------- grandes efectos de cada hechizo
 async function effect(sp,R){var st=GID;sCast();flash();big(sp+'!');var TG={LUMOS:[50,30],ALOHOMORA:[80,52],'WINGARDIUM LEVIOSA':[50,72],'EXPECTO PATRONUM':[45,58],ACCIO:[78,50]}[sp]||[60,52];heroCast(TG[0],TG[1],'fx_bolt_gold');
@@ -922,7 +927,7 @@ async function effect(sp,R){var st=GID;sCast();flash();big(sp+'!');var TG={LUMOS
 // ---------- pista
 function clueShow(R){var id=GID;return new Promise(function(res){var c=TXT.clues[R],t=T(c),card=$('clueCard');$('ask').classList.remove('on');
  card.className=LEVEL===1?'l1':'';card.innerHTML='<div class="ct">CLUE '+(S.r+1)+'</div>'+c.img.map(function(k){return '<img src="'+IMG[k]+'">'}).join('')+'<div class="cx">'+t[0]+'</div>'+(LEVEL===1&&t[1]?'<div class="es">'+t[1]+'</div>':'');
- $('clue').classList.add('on');anim(600,function(k){var e=ease(k);card.style.top='calc(var(--u)*'+(6+40*(1-e))+')';card.style.opacity=Math.min(1,k*2)});sMagic();nextBtn().then(function(){$('clue').classList.remove('on');res()})})}
+ $('clue').classList.add('on');anim(600,function(k){var e=ease(k);card.style.top='calc(var(--u)*'+(6+40*(1-e))+')';card.style.opacity=Math.min(1,k*2)});sMagic();setTimeout(function(){burst(50,10,22);sparks(24,30,LITE?4:12,'#ffd56a');sparks(76,30,LITE?4:12,'#ffd56a')},450);nextBtn().then(function(){$('clue').classList.remove('on');res()})})}
 // ---------- montar sala
 function roomSet(R){var rm=$('room');rm.innerHTML='';$('dark').style.opacity='0';$('fog').style.opacity='0';
  if(R==='hall'){$('dark').style.opacity='.82';for(var i=0;i<9;i++){var c=img('obj_candle_off');c.className='candle';c.style.left=(8+i*10.5)+'%';c.style.top=(22+(i%3)*4)+'%';c.style.height='calc(var(--u)*'+(7+(i%2)*1.5)+')';rm.appendChild(c)}}
@@ -936,30 +941,30 @@ var BANK0=null;function applyGrade(){LEVEL=TIER[GRADE];if(!BANK0)BANK0=JSON.pars
  ['hall','library','potions','forest','trophy'].forEach(function(R){BANK[R]=JSON.parse(JSON.stringify(BANK0[R]));if(gb[R]!==undefined)BANK[R][LEVEL]=JSON.parse(JSON.stringify(gb[R]))});
  if(gb.easy){EASY.length=0;gb.easy.forEach(function(w){EASY.push(w)})}}
 function startGame(v){applyGrade();GID++;S={r:v?v.r:0,pts:v?v.pts:{},cleared:v?v.cl:[],turn:v?v.turn:0,hero:0,mi:0};resetUI();show('game');paintScores();run(GID).catch(function(e){if(e!=='stop')console.error(e)})}
-function wizardsIntro(){var id=GID;return new Promise(function(res){$('bg').style.backgroundImage='url('+IMG.bg_hall+')';$('room').innerHTML='';
+function wizardsIntro(bk){var id=GID;return new Promise(function(res){$('bg').style.backgroundImage='url('+IMG[bk||'bg_hall']+')';$('room').innerHTML='';
  var W=[{k:'hero_c_cast',x:80,y:88,h:34,fl:1,tx:64.6,ty:58.4,c:'fx_bolt_red'},{k:'dum_hechizo',x:50,y:100,h:58,tx:52.8,ty:64.6,c:'fx_bolt_gold'},{k:'hero_a_cast',x:6,y:100,h:46,tx:26.5,ty:59.8,c:'fx_bolt_blue'},{k:'hero_b_cast',x:94,y:100,h:46,fl:1,tx:73.0,ty:59.9,c:'fx_bolt_gold'}];
  var sp=W.map(function(w){var s=fxImg(w.k,w.x,w.y,w.h);s.ax=w.k==='dum_hechizo'?.5:0;s.ay=1;s.fl=w.fl;s.o=0;return s});
  anim(500,function(k){sp.forEach(function(s){s.o=k})});sMagic();
- W.forEach(function(w,i){setTimeout(function(){if(!alive(id))return;bolt(50,36,w.c,w.tx,w.ty,9);sparks(w.tx,w.ty,LITE?3:8,'#fff3c0')},600+i*170)});
- setTimeout(function(){if(!alive(id))return;sBoom();flash();burst(50,36,70);sparks(50,36,LITE?6:40,'#ffd56a');sparks(50,36,LITE?4:24,'#a8dcff');big('THE MYSTERY BEGINS!')},1450);
+ W.forEach(function(w,i){setTimeout(function(){if(!alive(id))return;bolt(50,36,w.c,w.tx,w.ty,9);sparks(w.tx,w.ty,LITE?3:8,'#fff3c0')},650+i*30)});
+ setTimeout(function(){if(!alive(id))return;sBoom();flash();burst(50,36,70);sparks(50,36,LITE?6:40,'#ffd56a');sparks(50,36,LITE?4:24,'#a8dcff');big('THE MYSTERY BEGINS!')},1180);
  setTimeout(function(){anim(500,function(k){sp.forEach(function(s){s.o=1-k})},function(){sp.forEach(function(s){s.remove()})})},2900);
  setTimeout(function(){[].forEach.call(q('#fx .big'),function(b){b.remove()});res()},3500)})}
-async function run(id){var g=guard(id);g(await wizardsIntro());
+async function run(id){var g=guard(id);
  if(S.r===0&&S.cleared.length===0){$('bg').style.backgroundImage='url('+IMG.bg_office+')';paintRooms();
   var hat=fxImg('obj_hat',85.5,52,19);g(await wait(1500));
   var sm=fxImg('fx_smoke',85.5,52,30,'opacity:0');anim(1400,function(k){sm.style.opacity=k<.3?k/.3:1-(k-.3)/.7;sm.style.height='calc(var(--u)*'+(30+12*k)+')';sm.style.top=(52-3*k)+'%'});whoosh(.9,2000,300,.14);
   g(await wait(450));anim(450,function(k){hat.style.opacity=1-k;hat.style.height='calc(var(--u)*'+(19-13*k)+')'});g(await wait(500));big('THE HAT IS GONE!');g(await wait(1500));hat.remove();sm.remove();
   for(var i=0;i<TXT.intro.length;i++){g(await say(TXT.intro[i][0],TXT.intro[i][1],TXT.intro[i][2]))}dumOut();
-  g(await suspects('THE SUSPECTS','show'));g(await nextBtn('¡A INVESTIGAR!'));suspectsOff()}
+  g(await suspects('THE SUSPECTS','show'));g(await nextBtn('INVESTIGATE!'));suspectsOff()}
  while(S.r<5){var o=ROOMS[S.r],R=o.k;S.hero=o.hero;save();paintRooms();$('bg').style.backgroundImage='url('+IMG[o.bg]+')';roomSet(R);
-  var rn=$('rname');rn.textContent=o.name;var my=++RNG;anim(2600,function(k){if(my!==RNG)return;rn.style.opacity=k<.15?k/.15:k>.85?(1-k)/.15:1;rn.style.top='calc(var(--u)*'+(11-4*Math.max(0,1-k/.15))+')'});
+  var rn=$('rname');rn.textContent=o.name;setTimeout(function(){sparks(36,16,LITE?4:12,'#ffd56a');sparks(64,16,LITE?4:12,'#ffd56a');whoosh(.4,600,2400,.08)},250);var my=++RNG;anim(2600,function(k){if(my!==RNG)return;rn.style.opacity=k<.15?k/.15:k>.85?(1-k)/.15:1;rn.style.top='calc(var(--u)*'+(11-4*Math.max(0,1-k/.15))+')'});
   var tx=T(TXT.rooms[R]);g(await say(tx[0],tx[1],tx[2]));dumOut();heroIn(S.hero);
   var P=plan(R);meter(P.length);askOn();
   for(var k=0;k<P.length;k++){g(await P[k]());meterHit();nextTurn();await wait(700);g()}
   $('ask').classList.remove('on');g(await wait(500));
   g(await castSpell(o.spell));g(await effect(o.spell,R));
   g(await clueShow(R));var c=TXT.clues[R].clear;
-  if(c>=0){g(await suspects(LEVEL===1?'WHO IS INNOCENT? ¿QUIÉN ES INOCENTE?':'WHO IS INNOCENT? TOUCH THE CARD!','clear',c));g(await nextBtn());suspectsOff()}
+  if(c>=0){g(await suspects(LEVEL===1?'WHO IS INNOCENT? TOUCH THE CARD!':'WHO IS INNOCENT? TOUCH THE CARD!','clear',c));g(await nextBtn());suspectsOff()}
   slide($('hero'),0);S.r++;save();
   if(S.r<5){g(await cutscene((S.hero+1)%3,'door_lock',72,48,''))}}
  // acusación
@@ -979,7 +984,7 @@ async function finale(id){clearSave();$('bg').style.backgroundImage='url('+IMG.b
   '<div style="margin-top:calc(var(--u)*.8);font-size:calc(var(--u)*2.6);font-weight:800">'+best.map(function(h){return HN[h]+' '+(S.pts[h]||0)}).join(' · ')+'</div>'}
  card.innerHTML='<div class="ct" style="font-size:calc(var(--u)*5)">CASE CLOSED!</div>'+(win||'<img src="'+IMG.obj_hat+'" style="height:calc(var(--u)*16)"><img src="'+IMG.obj_trophy+'" style="height:calc(var(--u)*16)"><div class="cx">Hogwarts thanks its brave detectives!</div>'+(LEVEL===1?'<div class="es">¡Gran trabajo, detectives! Hogwarts os da las gracias.</div>':''));$('clue').classList.add('on');
  setTimeout(function(){for(var k=0;k<3;k++)(function(k){setTimeout(function(){sparks([10,90,50][k],[45,45,92][k],24,['#ffd56a','#ff8a6a','#8fd0ff'][k])},k*300)})(k)},600);
- await nextBtn('MENÚ');if(!alive(id))return;$('clue').classList.remove('on');GID++;S=null;resetUI();$('bCont').style.display='none';show('cover')}
+ await nextBtn('MENU');if(!alive(id))return;$('clue').classList.remove('on');GID++;S=null;resetUI();$('bCont').style.display='none';show('cover')}
 fit();show('cover');
 })();
 
