@@ -754,7 +754,7 @@ html.calm .big .flo,html.calm .burst,html.calm .wtap,html.calm .ani.hi,html.calm
     <button class="p" id="bJar" style="background:#4d8dff">Bote de la clase</button>
     <button id="bWel">Ver la bienvenida</button>
     <button id="bNew">Nuevo día (desmarcar todo)</button>
-    <button id="bCalm">Modo calma: no</button>
+    <button id="bCalm">Modo calma: no</button>     <button id="bGreet">Saludo: automático</button>
     <div class="ml" id="lCopy">Copias de seguridad</div>
     <button id="bSave">Guardar</button>
     <button id="bExp">Descargar copia (para otro ordenador)</button>
@@ -1023,6 +1023,7 @@ function season(){
   if(md<=831)return 'verano';
   return 'otono';
 }
+function greetTx(T,now){if(S.greet==='m')return T.morning;if(S.greet==='t')return T.afternoon;return now.getHours()<(S.lang==='en'?12:14)?T.morning:T.afternoon;}
 function bgImg(){
   var s=season();
   if(s==='ninguna')return new Date().getHours()>=15?BGI.tarde:BGI.manana;
@@ -1131,7 +1132,7 @@ function render(first){
   $('mBtn').innerHTML='<span class="hb"><i></i><i></i><i></i></span>'+(S.lang==='en'?'Menu':'Menú');
   var T=TX[S.lang],g=G(),r=R(),now=new Date(),i,sp=SP();
   $('bg').style.backgroundImage='url('+bgImg()+')';
-  var gr=now.getHours()<(S.lang==='en'?12:14)?T.morning:T.afternoon;
+  var gr=greetTx(T,now);
   var greet=$('greet');greet.style.width='1160px';
   if(sp){
     var d=spById(sp.t),msg=sp.msg||d.msg[S.lang];
@@ -1985,12 +1986,12 @@ if(S.calm==null&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)
 function menuLang(){var en=S.lang==='en',k,e;for(k in MNU){e=$(k);if(e)e.innerHTML=esc(MNU[k][en?1:0]);}
   var gl=document.querySelector('#bar .ml');if(gl&&gl.id!=='lRoutine'&&gl.id!=='lCopy')gl.innerHTML=en?'Class':'Grupo';
   $('bSound').innerHTML=(en?'Sound: ':'Sonido: ')+(S.mute?(en?'off':'no'):(en?'on':'sí'));
-  $('bCalm').innerHTML=(en?'Calm mode: ':'Modo calma: ')+(S.calm?(en?'on':'sí'):(en?'off':'no'));
+  $('bCalm').innerHTML=(en?'Calm mode: ':'Modo calma: ')+(S.calm?(en?'on':'sí'):(en?'off':'no'));$('bGreet').innerHTML=(en?'Greeting: ':'Saludo: ')+(S.greet==='m'?(en?'Good morning':'Buenos días'):S.greet==='t'?(en?'Good afternoon':'Buenas tardes'):(en?'automatic':'automático'));
   $('credit').innerHTML=en?'Created by @teacherandcoffee_':'Creación @teacherandcoffee_';
   if(S.calm)document.documentElement.classList.add('calm');else document.documentElement.classList.remove('calm');
   var hasK=(G().kids||[]).length>0;$('bRnd').parentNode.style.display=hasK?'':'none';}
 var _render=render;render=function(f){_render(f);menuLang();};
-on($('bCalm'),function(){S.calm=!S.calm;save();menuLang();renderFall();});
+on($('bCalm'),function(){S.calm=!S.calm;save();menuLang();renderFall();}); on($('bGreet'),function(){S.greet=S.greet==='m'?'t':S.greet==='t'?'':'m';save();render();});
 on($('bRnd'),function(){menu(false);atOpen();setTimeout(atRand,500);});
 on($('bGrp'),function(){menu(false);atOpen();setTimeout(function(){atGroups(0);},300);});
 /* notas del editor pensadas para Primaria */
@@ -2042,7 +2043,7 @@ menuLang();
 var welT=null,welI=null;
 function welcome(){
   var w=$('welcome'),T=TX[S.lang],g=G(),now=new Date(),L=shown(),i,h;
-  var gr=now.getHours()<(S.lang==='en'?12:14)?T.morning:T.afternoon;
+  var gr=greetTx(T,now);
   var dt=S.lang==='en'?'Today is '+T.days[now.getDay()]+' '+ordEn(now.getDate())+' '+T.months[now.getMonth()]:'Hoy es '+T.days[now.getDay()]+', '+now.getDate()+' de '+T.months[now.getMonth()];
   w.style.backgroundImage='url('+bgImg()+')';
   h='<div class="shade" style="'+shadeBg('#8f6bff')+'"></div>'+raySvg+floats()+'<div class="glow" style="top:300px"></div>'+
