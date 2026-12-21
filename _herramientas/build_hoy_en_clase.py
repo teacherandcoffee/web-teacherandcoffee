@@ -75,8 +75,7 @@ main=f'''<main id="inicio">
       </div>
       <div class="hx-me" aria-hidden="false">
         {hero_photo}
-        <img class="hx-photo" src="../assets/jose-panel.webp" alt="José, de Teacher &amp; Coffee" width="875" height="1000">
-        <span class="stk stk-nice" aria-hidden="true">¡Hasta se sabe<br>los cumples!</span>
+        <img class="hx-photo" src="../assets/jose-juegos.webp" alt="José, de Teacher &amp; Coffee" width="1156" height="1000">
       </div>
     </div>
   </section>
