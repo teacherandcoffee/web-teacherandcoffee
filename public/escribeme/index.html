@@ -8,14 +8,12 @@ a.b{display:inline-block;margin:6px;padding:15px 24px;border-radius:999px;backgr
 button{margin-top:14px;padding:10px 18px;border-radius:999px;border:2px solid #6236d6;background:#fff;color:#6236d6;font-weight:800;font-size:15px;cursor:pointer}</style></head>
 <body><div class="c"><img src="/favicon.svg" width="72" height="72" alt="">
 <h1>¡Escríbeme! 💛</h1>
-<p>Si no se ha abierto tu correo, pulsa el botón o copia mi dirección.</p>
-<a class="b" id="mail" href="mailto:infoteacherandcoffee@gmail.com">✉️ Escribir un correo</a>
-<p style="margin-top:22px"><span class="m" id="addr">infoteacherandcoffee@gmail.com</span><br><button type="button" id="copy">Copiar correo</button></p>
+<p>Te contesto encantado.</p>
+<p style="margin-top:8px"><span class="m" id="addr">infoteacherandcoffee@gmail.com</span><br><button type="button" id="copy">Copiar correo</button></p>
 </div>
 <script>
 (function(){
   var to="infoteacherandcoffee@gmail.com";
-  setTimeout(function(){ location.href="mailto:"+to; },150);
   document.getElementById("copy").addEventListener("click",function(){
     var b=this;
     function ok(){ b.textContent="¡Copiado!"; }
