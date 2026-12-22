@@ -379,7 +379,7 @@ for(var j=0;j<R.length;j++){var st=R[j].style;if(!st)continue;if(/infinite/.test
 <section class="screen on" id="title" onclick="snd('ok');openHQ()">
   <div class="tape t1"><b>ZONA DE INVESTIGACIÓN · NO PASAR</b></div>
   <div class="radar" style="left:-120px;top:520px"></div><div class="radar" style="right:-160px;top:120px;width:640px;height:640px"></div>
-  <div class="tlogo"><div class="k">ACCESO AUTORIZADO</div><img class="tshield" id="tShield" alt=""><h1>CÓDIGO <span>LUPA</span></h1><div class="sub">EXPEDIENTES · 5.º Y 6.º</div></div>
+  <div class="tlogo"><div class="k">ACCESO AUTORIZADO</div><img class="tshield" id="tShield" alt=""><h1>CÓDIGO <span>LUPA</span></h1><div class="sub">EXPEDIENTES</div></div>
   <div class="press"><button class="btn y pulse">▶ Entrar en la agencia</button></div>
   <div class="tchips" id="tChips"></div>
   <div class="tape t2"><b>CASOS ABIERTOS · SE BUSCAN AGENTES</b></div>
@@ -425,7 +425,7 @@ for(var j=0;j<R.length;j++){var st=R[j].style;if(!st)continue;if(/infinite/.test
 <div class="ov" id="ovRes"><div class="res" id="rBox"></div></div>
 <div class="ov" id="ovRec"><div class="recon" id="recBox"></div></div>
 <div class="ov" id="ovGuia" onclick="closeOv()"><div class="recon guia"><div class="rk">GUÍA RÁPIDA · 15-30 MINUTOS</div><h4>Cómo jugar en clase</h4><ol>
-<li><b>Elegid nivel</b>: Agente (5.º), Inspector (5.º-6.º) o Élite (6.º). Empezad por AG-01.</li>
+<li><b>Elegid nivel</b>: Agente, Inspector o Élite (de más fácil a más difícil). Empezad por AG-01.</li>
 <li><b>Repartid roles</b> (rotan en cada caso): <b>lector/a</b> (lee las pruebas en voz alta), <b>agente del plano</b> (mueve las fichas en la pizarra), <b>secretario/a</b> (apunta en el cuaderno quién es quién) y el resto, <b>analistas</b>: antes de mover una ficha, la clase vota con la mano.</li>
 <li><b>Interrogatorio</b>: tocad a cada sospechoso. En Inspector y Élite, apuntad la profesión de cada uno: las pruebas hablan de lo que hacen.</li>
 <li><b>Tablero</b>: una prueba cada vez. El escáner comprueba lo colocado pocas veces: obliga a pensar antes de probar.</li>
@@ -592,7 +592,7 @@ function avHTML(k,cl,nv){var A=PEO[k],im=IMG['por_'+k],fg=(nv&&IMG['sus_'+k+'_s'
  var a=J('jT','hola','jt');if(a)$('title').appendChild(a);var b=J('jB','explica','jb');if(b){$('brief').appendChild(b);$('brief').classList.add('conj')}var c=J('jR','celebra','jr');if(c)$('ovRes').appendChild(c)})();
 /* central */
 function openHQ(){go('hq');var okA=store('cl_ok')||{},tot=0;[1,2,3].forEach(function(l){expedientes(l).forEach(function(c){if(okA[c.id])tot++})});$('sombra').innerHTML=tot>=18?'<b>¡Habéis descubierto quién es LA SOMBRA!</b> Era quien organizaba todos los robos… y ahora trabaja para la agencia.':'<b>OPERACIÓN SOMBRA</b> · Alguien organiza todos estos robos. Cerrad los 18 expedientes para descubrir quién es: <b>'+tot+'/18</b>';var n=nDone();$('hRank').innerHTML='RANGO: <b>'+rankOf(n)+'</b> · '+n+' casos';var tb=$('lvTabs');tb.innerHTML='';var ok=store('cl_ok')||{};
- [1,2,3].forEach(function(lv){var L=LV[lv],ex=expedientes(lv),dn=ex.filter(function(c){return ok[c.id]}).length,b=el('button','lvt'+(lv==LVL?' on':''),"<div class='lc'>NIVEL "+lv+" · "+L.cu+"</div><div class='ln'>"+(IMG['ins_'+['','bronce','plata','oro'][lv]]?"<img class='lbadge' src='"+IMG['ins_'+['','bronce','plata','oro'][lv]]+"'>":"<span>■</span> ")+L.nm+"</div><div class='ld'>"+L.d+"</div><div class='lp'>"+dn+"/6 RESUELTOS · "+L.nS+" SOSPECHOSOS</div>");
+ [1,2,3].forEach(function(lv){var L=LV[lv],ex=expedientes(lv),dn=ex.filter(function(c){return ok[c.id]}).length,b=el('button','lvt'+(lv==LVL?' on':''),"<div class='lc'>NIVEL "+lv+"</div><div class='ln'>"+(IMG['ins_'+['','bronce','plata','oro'][lv]]?"<img class='lbadge' src='"+IMG['ins_'+['','bronce','plata','oro'][lv]]+"'>":"<span>■</span> ")+L.nm+"</div><div class='ld'>"+L.d+"</div><div class='lp'>"+dn+"/6 RESUELTOS · "+L.nS+" SOSPECHOSOS</div>");
   b.style.setProperty('--c',L.c);b.onclick=function(){snd('tap');LVL=lv;openHQ()};tb.appendChild(b)});
  var tm=$('tmRow');tm.innerHTML='';[[0,'Toda la clase'],[2,'2 equipos'],[3,'3'],[4,'4']].forEach(function(x){var b=el('button','btn sm'+(TEAMS.n==x[0]?' on':''),x[1]);b.onclick=function(){TEAMS={n:x[0],pts:[0,0,0,0].slice(0,x[0]),cur:null};snd('tap');openHQ()};tm.appendChild(b)});
  var ti=$('tiRow');ti.innerHTML='';[[1,'Con récord'],[0,'Sin tiempo']].forEach(function(x){var b=el('button','btn sm'+(TIMER==x[0]?' on':''),x[1]);b.onclick=function(){TIMER=x[0];snd('tap');openHQ()};ti.appendChild(b)});
