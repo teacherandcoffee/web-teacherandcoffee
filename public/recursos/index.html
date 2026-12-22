@@ -1152,6 +1152,7 @@ footer .ft-legal a{font-weight:600;color:var(--muted)}
 #formacion{padding:32px 0!important}
 #contacto{padding-top:16px!important}
 @media (max-width:700px){.hx-card{padding-top:86px!important}}
+.ft-vis{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 18px;border-radius:999px;background:var(--caramel-soft);color:var(--teal);font-size:14px;font-weight:600;line-height:1.2}.ft-vis b{font-weight:800;color:var(--caramel);font-variant-numeric:tabular-nums}.ft-vis[hidden]{display:none}
 </style>
 <style>
 /* ===== Página de juegos ===== */
@@ -1354,6 +1355,7 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
     <span class="ft-brand"><b>Teacher &amp; Coffee</b> · De profe a profe</span>
     <a class="ft-ig" href="https://www.instagram.com/teacherandcoffee_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@teacherandcoffee_</a>
     <span class="ft-c">© 2026 Teacher &amp; Coffee</span>
+    <p class="ft-vis" id="ftVis" hidden><span aria-hidden="true">👀</span><span id="ftVisT"></span></p>
     <nav class="ft-legal" aria-label="Legal"><a href="/legal/aviso-legal/">Aviso legal</a><a href="/legal/privacidad/">Privacidad</a><a href="/legal/cookies/">Cookies</a><a href="/legal/condiciones-de-uso/">Condiciones de uso</a></nav>
   </div>
 </footer>
@@ -1395,6 +1397,25 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
     a.addEventListener('click', function(){ if(window.tcSetStage) window.tcSetStage(a.getAttribute('data-stage-link')); });
   });
 
+})();
+</script>
+<script>
+/* Contador visible: total de visitas de toda la web (GoatCounter, sin cookies). Si no hay dato, no se ve nada.
+   Oculto hasta llegar a MIN visitas (decisión de JR, 22 dic). */
+(function(){
+  var box = document.getElementById('ftVis'); if(!box || !window.fetch) return;
+  fetch('https://teacherandcoffee.goatcounter.com/counter/TOTAL.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    var n = d && parseInt(String(d.count).replace(/\D/g,''), 10);
+    var MIN = 1000;
+    if(!n || n < MIN) return;
+    var t = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    var b = document.createElement('b'); b.textContent = t;
+    var s = document.getElementById('ftVisT');
+    s.appendChild(document.createTextNode(n === 1 ? 'Ya va ' : 'Ya van '));
+    s.appendChild(b);
+    s.appendChild(document.createTextNode(n === 1 ? ' visita' : ' visitas'));
+    box.hidden = false;
+  }).catch(function(){});
 })();
 </script>
 <script>
