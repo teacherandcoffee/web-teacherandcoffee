@@ -27,7 +27,9 @@ def page(slug,title,body):
     h=f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Teacher &amp; Coffee</title><meta name="robots" content="noindex">
-<link href="/fonts/f4.css" rel="stylesheet"><style>{CSS}</style></head>
+<link href="/fonts/f4.css" rel="stylesheet"><style>{CSS}</style>
+<script data-goatcounter="https://teacherandcoffee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
 <body><header class="top"><div class="w"><a href="/">← Teacher &amp; Coffee</a><h1>{title}</h1></div></header>
 <main><div class="card">{body}<p class="upd">Última actualización: {D['FECHA']}.</p></div></main>{LINKS}</body></html>'''
     os.makedirs(f'{OUT}/legal/{slug}',exist_ok=True); open(f'{OUT}/legal/{slug}/index.html','w',encoding='utf-8').write(h)
