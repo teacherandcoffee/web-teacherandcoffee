@@ -583,6 +583,12 @@ img.icn{height:1.15em;width:auto;vertical-align:middle;margin:-.15em .1em 0;filt
 .birds,.bird{display:none!important}
 .bfly span{animation:none!important}
 .rc{animation:none!important}
+/* parpadeo sin fundido (en la pizarra se veía como un brillo) */
+.pet .body img{transition:none!important}
+/* 22-dic JR: sin subtítulo, ¡A JUGAR! en el centro */
+#title .mid{top:30px!important}
+#title .press{left:0!important;right:0!important;top:190px!important;bottom:auto!important;text-align:center}
+#title .tcole{top:345px!important;left:485px!important;width:950px!important;height:506px!important}
 .screen.on{animation:none!important}.iris{display:none!important}
 .ov{background:#30206e!important}#ovFin{background:#a8dca0!important}
 .rays{width:2400px!important;height:2400px!important;margin:-1200px 0 0 -1200px!important}
@@ -598,7 +604,7 @@ for(var j=0;j<R.length;j++){var st=R[j].style;if(!st)continue;if(/infinite/.test
 
 <section class="screen on" id="title" onclick="snd('ok');openMenu()">
   <div class="sun"></div><div class="tcole" id="tCole"></div>
-  <div class="mid"><div class="bigl">&#128269;</div><div class="big">El Club <span>de la Lupa</span></div><div class="tag2">Misterios de lectura y l&oacute;gica &middot; Infantil (5 a&ntilde;os) y de 1.&ordm; a 4.&ordm; de Primaria</div></div>
+  <div class="mid"><div class="bigl">&#128269;</div><div class="big">El Club <span>de la Lupa</span></div></div>
   <div id="trow"></div>
   <div class="press"><button class="btn y pulse">&#9654; &iexcl;A JUGAR!</button></div>
 </section>
