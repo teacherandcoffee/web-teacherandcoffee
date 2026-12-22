@@ -38,6 +38,8 @@ cards=''.join(card(*x) for x in ED)
 CSS='''<style>
 /* ===== Página Hoy en clase (mismo estilo que /juegos/) ===== */
 #ediciones{background:#f6f3ff;padding-top:64px}
+.hx-proof{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;background:#e9f99a;color:#2a1f6e;font-weight:700;font-size:15.5px;line-height:1.25;padding:9px 18px;border-radius:999px;box-shadow:0 12px 26px -14px rgba(0,0,0,.45)}.hx-proof b{font-weight:800}
+@media (max-width:640px){.hx-proof{order:2;display:block;align-self:center;width:fit-content;max-width:92%;margin:2px auto 8px;font-size:14px;padding:8px 18px;text-align:center;text-wrap:balance}.hx-proof>span:first-child{margin-right:6px}}
 #ediciones h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#2a1f6e}
 #ediciones h2 .accent{color:#6236d6}
 .gx-sub{font-size:18px;color:#5b5486;margin-top:10px;max-width:62ch}
@@ -63,6 +65,7 @@ main=f'''<main id="inicio">
       <div class="hx-copy">
         <h1 class="in in2">Hoy en clase, <em>de profe a profe</em></h1>
         <p class="hx-lede in in3">El panel de gestión de aula para la pizarra digital. Como las Morning Slides, pero interactivo.</p>
+        <p class="hx-proof in in3"><span aria-hidden="true">💛</span><span>Más de <b>150 docentes</b> ya han pedido este panel</span></p>
         <div class="hx-ctas in in3">
           <a class="pbtn light" href="#ediciones">Elegir mi edición <span class="arw">↓</span></a>
         </div>

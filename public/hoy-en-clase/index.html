@@ -1153,10 +1153,13 @@ footer .ft-legal a{font-weight:600;color:var(--muted)}
 #formacion{padding:32px 0!important}
 #contacto{padding-top:16px!important}
 @media (max-width:700px){.hx-card{padding-top:86px!important}}
+.ft-vis{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 18px;border-radius:999px;background:var(--caramel-soft);color:var(--teal);font-size:14px;font-weight:600;line-height:1.2}.ft-vis b{font-weight:800;color:var(--caramel);font-variant-numeric:tabular-nums}.ft-vis[hidden]{display:none}
 </style>
 <style>
 /* ===== Página Hoy en clase (mismo estilo que /juegos/) ===== */
 #ediciones{background:#f6f3ff;padding-top:64px}
+.hx-proof{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;background:#e9f99a;color:#2a1f6e;font-weight:700;font-size:15.5px;line-height:1.25;padding:9px 18px;border-radius:999px;box-shadow:0 12px 26px -14px rgba(0,0,0,.45)}.hx-proof b{font-weight:800}
+@media (max-width:640px){.hx-proof{order:2;display:block;align-self:center;width:fit-content;max-width:92%;margin:2px auto 8px;font-size:14px;padding:8px 18px;text-align:center;text-wrap:balance}.hx-proof>span:first-child{margin-right:6px}}
 #ediciones h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#2a1f6e}
 #ediciones h2 .accent{color:#6236d6}
 .gx-sub{font-size:18px;color:#5b5486;margin-top:10px;max-width:62ch}
@@ -1194,6 +1197,7 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
       <div class="hx-copy">
         <h1 class="in in2">Hoy en clase, <em>de profe a profe</em></h1>
         <p class="hx-lede in in3">El panel de gestión de aula para la pizarra digital. Como las Morning Slides, pero interactivo.</p>
+        <p class="hx-proof in in3"><span aria-hidden="true">💛</span><span>Más de <b>150 docentes</b> ya han pedido este panel</span></p>
         <div class="hx-ctas in in3">
           <a class="pbtn light" href="#ediciones">Elegir mi edición <span class="arw">↓</span></a>
         </div>
@@ -1235,6 +1239,7 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
     <span class="ft-brand"><b>Teacher &amp; Coffee</b> · De profe a profe</span>
     <a class="ft-ig" href="https://www.instagram.com/teacherandcoffee_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@teacherandcoffee_</a>
     <span class="ft-c">© 2026 Teacher &amp; Coffee</span>
+    <p class="ft-vis" id="ftVis" hidden><span aria-hidden="true">👀</span><span id="ftVisT"></span></p>
     <nav class="ft-legal" aria-label="Legal"><a href="/legal/aviso-legal/">Aviso legal</a><a href="/legal/privacidad/">Privacidad</a><a href="/legal/cookies/">Cookies</a><a href="/legal/condiciones-de-uso/">Condiciones de uso</a></nav>
   </div>
 </footer>
@@ -1276,5 +1281,24 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
     a.addEventListener('click', function(){ if(window.tcSetStage) window.tcSetStage(a.getAttribute('data-stage-link')); });
   });
 
+})();
+</script>
+<script>
+/* Contador visible: total de visitas de toda la web (GoatCounter, sin cookies). Si no hay dato, no se ve nada.
+   Oculto hasta llegar a MIN visitas (decisión de JR, 22 dic). */
+(function(){
+  var box = document.getElementById('ftVis'); if(!box || !window.fetch) return;
+  fetch('https://teacherandcoffee.goatcounter.com/counter/TOTAL.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    var n = d && parseInt(String(d.count).replace(/\D/g,''), 10);
+    var MIN = 1000;
+    if(!n || n < MIN) return;
+    var t = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    var b = document.createElement('b'); b.textContent = t;
+    var s = document.getElementById('ftVisT');
+    s.appendChild(document.createTextNode(n === 1 ? 'Ya va ' : 'Ya van '));
+    s.appendChild(b);
+    s.appendChild(document.createTextNode(n === 1 ? ' visita' : ' visitas'));
+    box.hidden = false;
+  }).catch(function(){});
 })();
 </script>
