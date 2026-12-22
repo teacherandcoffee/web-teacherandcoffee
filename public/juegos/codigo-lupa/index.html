@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="es"><head><!--OG--><meta name="robots" content="noindex, nofollow"><meta property="og:title" content="Código Lupa · Expedientes de comprensión lectora"><meta property="og:description" content="Agentes secretos que resuelven casos leyendo, para 5.º y 6.º de Primaria. Creación @teacherandcoffee_"><meta property="og:type" content="website"><meta property="og:url" content="https://teacherandcoffee.com/juegos/codigo-lupa/"><meta property="og:image" content="https://teacherandcoffee.com/assets/og/codigo-lupa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--/OG--><meta charset="utf-8">
+<html lang="es"><head>
+<!--OG--><meta name="robots" content="noindex, nofollow"><meta property="og:title" content="Código Lupa · Expedientes de comprensión lectora"><meta property="og:description" content="Agentes secretos que resuelven casos leyendo, para 5.º y 6.º de Primaria. Creación @teacherandcoffee_"><meta property="og:type" content="website"><meta property="og:url" content="https://teacherandcoffee.com/juegos/codigo-lupa/"><meta property="og:image" content="https://teacherandcoffee.com/assets/og/codigo-lupa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--/OG--><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Código Lupa · Expedientes</title>
 <link href="/fonts/f6.css" rel="stylesheet">
@@ -360,8 +361,17 @@ img.jefa{position:absolute;pointer-events:none;z-index:3;transform-origin:50% 10
 .uiart #ovClue .card{background:none;border:0;border-radius:0;box-shadow:none;border-image:var(--ui_tira) 26 fill/52px stretch;filter:drop-shadow(0 16px 18px rgba(0,0,0,.55));position:relative}
 .uiart #ovClue .card:after{content:"";position:absolute;left:34px;top:-30px;width:60px;height:144px;background:var(--ui_clip) 0 0/100% 100% no-repeat}
 .fichas{display:flex!important;flex-wrap:wrap;justify-content:center;width:1760px}.fichas .fch{width:560px}
-</style><script data-goatcounter="https://teacherandcoffee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</head>
+
+/* 22-dic Newline: estable aunque se mueva menos (la pizarra perdía trozos) */
+.screen.on{animation:none!important}.sweep,.radar:after{display:none!important}
+.rc,.recon li,.card{animation:none!important}
+.ov,.overlay{backdrop-filter:none!important}
+img.jefa{filter:none!important}
+</style><script>/* 22-dic Newline: sin animaciones infinitas */
+document.addEventListener('animationend',function(e){if(/^(pop|slidein|fadein)$/.test(e.animationName)&&e.target.style)e.target.style.animation='none'},true);
+(function(){for(var i=0;i<document.styleSheets.length;i++){var R;try{R=document.styleSheets[i].cssRules}catch(e){continue}
+for(var j=0;j<R.length;j++){var st=R[j].style;if(!st)continue;if(/infinite/.test(st.animation||'')||st.animationIterationCount=='infinite')st.animation='none'}}})();
+</script><script data-goatcounter="https://teacherandcoffee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head>
 <body>
 <div id="stage">
 <div class="grid"></div><div class="sweep"></div>
