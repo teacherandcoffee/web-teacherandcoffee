@@ -1354,12 +1354,14 @@ footer .ft-legal a{font-weight:600;color:var(--muted)}
 })();
 </script>
 <script>
-/* Contador visible: total de visitas de toda la web (GoatCounter, sin cookies). Si no hay dato, no se ve nada. */
+/* Contador visible: total de visitas de toda la web (GoatCounter, sin cookies). Si no hay dato, no se ve nada.
+   Oculto hasta llegar a MIN visitas (decisión de JR, 22 dic). */
 (function(){
   var box = document.getElementById('ftVis'); if(!box || !window.fetch) return;
   fetch('https://teacherandcoffee.goatcounter.com/counter/TOTAL.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     var n = d && parseInt(String(d.count).replace(/\D/g,''), 10);
-    if(!n) return;
+    var MIN = 1000;
+    if(!n || n < MIN) return;
     var t = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     var b = document.createElement('b'); b.textContent = t;
     var s = document.getElementById('ftVisT');
