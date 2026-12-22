@@ -1282,19 +1282,17 @@ a.gx-card:hover .gx-btn{background:#2a1f6e}
 </script>
 <script>
 /* Contador visible: total de visitas de toda la web (GoatCounter, sin cookies). Si no hay dato, no se ve nada.
-   Oculto hasta llegar a MIN visitas (decisión de JR, 22 dic). */
+   Solo en la portada (decisión de JR, 22 dic). */
 (function(){
-  var box = document.getElementById('ftVis'); if(!box || !window.fetch) return;
+  var box = document.getElementById('ftVis'); if(!box || !window.fetch || !/^\/(index\.html)?$/.test(location.pathname)) return;
   fetch('https://teacherandcoffee.goatcounter.com/counter/TOTAL.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     var n = d && parseInt(String(d.count).replace(/\D/g,''), 10);
-    var MIN = 1000;
-    if(!n || n < MIN) return;
+    if(!n) return;
     var t = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     var b = document.createElement('b'); b.textContent = t;
     var s = document.getElementById('ftVisT');
-    s.appendChild(document.createTextNode(n === 1 ? 'Ya va ' : 'Ya van '));
+    s.appendChild(document.createTextNode('Número de visitas: '));
     s.appendChild(b);
-    s.appendChild(document.createTextNode(n === 1 ? ' visita' : ' visitas'));
     box.hidden = false;
   }).catch(function(){});
 })();
